@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>देवा अपार्टमेंट पोर्टल | सेक्टर 49, नोएडा</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #1f2937; padding-bottom: 50px; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 14px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .head-row { max-width: 750px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 1.15rem; }
+    .sub { margin: 2px 0 0; font-size: 0.75rem; color: #dbeafe; }
+    .btn-group { display: flex; gap: 6px; }
+    .btn-call { background: #10b981; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; }
+    .btn-admin { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .pin-box { max-width: 750px; margin: 10px auto 0; background: #fff; padding: 10px; border-radius: 10px; display: none; gap: 6px; }
+    .pin-box input { flex: 1; padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; font-weight: bold; }
+    .container { max-width: 750px; margin: 12px auto; padding: 0 12px; }
+    .alert { background: #fef3c7; border: 2px solid #f59e0b; color: #78350f; padding: 12px; border-radius: 12px; margin-bottom: 12px; font-size: 0.85rem; }
+    .clock-card { background: #0f172a; color: #fff; padding: 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+    .tab-btn { background: #fff; color: #1f2937; border: 1px solid #d1d5db; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .panel { display: none; background: #fff; padding: 14px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .panel.active { display: block; }
+    .motor-card { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .sw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .sw-btn { background: #f9fafb; border: 1px solid #d1d5db; padding: 12px; border-radius: 12px; text-align: left; cursor: pointer; }
+    .sw-btn.on { background: #ecfdf5; border: 2px solid #10b981; }
+    .toggle-pill { padding: 10px 18px; border-radius: 10px; border: none; font-weight: 800; color: #fff; background: #6b7280; cursor: pointer; font-size: 0.9rem; }
+    .toggle-pill.on { background: #059669; }
+    .cam-card { border: 1px solid #e5e7eb; padding: 12px; border-radius: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-bottom: 12px; }
+    .sum-box { padding: 8px; border-radius: 10px; border: 1px solid #e5e7eb; background: #f9fafb; }
+    .res-item { border: 1px solid #e5e7eb; padding: 12px; border-radius: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .res-item.paid { background: #ecfdf5; border-color: #a7f3d0; }
+    .badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+    .b-flat { background: #e0e7ff; color: #1e40af; }
+    .b-paid { background: #d1fae5; color: #065f46; }
+    .b-due { background: #fee2e2; color: #991b1b; }
+    .action-btn { padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; display: inline-block; }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .form-row input, .form-row select { width: 100%; padding: 9px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; }
+    .btn-primary { width: 100%; background: #1d4ed8; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="head-row">
+    <div>
+      <h1>🏢 देवा अपार्टमेंट (Dev Apartment)</h1>
+      <p class="sub">गली नं. 3, हनुमान विहार, बरौला, सेक्टर 49, नोएडा</p>
+    </div>
+    <div class="btn-group">
+      <a href="tel:+919891357562" class="btn-call">📞 कॉल</a>
+      <button type="button" id="adminBtn" class="btn-admin" onclick="togglePin()">🔒 Admin</button>
+    </div>
+  </div>
+  <div id="pinBox" class="pin-box">
+    <input type="tel" id="pinInput" maxlength="6" placeholder="Admin PIN डालें (4427)">
+    <button type="button" onclick="checkPin()" style="background:#10b981;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;">Unlock</button>
+    <button type="button" onclick="togglePin()" style="background:#e5e7eb;border:none;padding:8px 12px;border-radius:8px;font-weight:700;">✕</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="alert" id="alertBox">🔔 मासिक मेंटेनेंस सूचना लोड हो रही है...</div>
+
+  <div class="clock-card">
+    <div>
+      <div style="font-size:0.72rem;color:#93c5fd;">🕒 लाइव समय (Noida)</div>
+      <div id="clockTime" style="font-size:1.35rem;font-weight:800;">--:--:--</div>
+      <div id="clockDate" style="font-size:0.75rem;color:#cbd5e1;">--</div>
+    </div>
+    <div style="text-align:right;background:rgba(255,255,255,0.1);padding:8px 12px;border-radius:10px;">
+      <div style="font-size:0.72rem;color:#fcd34d;">🌤️ नोएडा मौसम</div>
+      <div id="tempBox" style="font-size:1.1rem;font-weight:700;">18°C</div>
+    </div>
+  </div>
+
+  <!-- नेविगेशन टैब्स -->
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="showTab('tabSwitch', this)">⚡ मोटर व स्विच</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabCam', this)">📹 CCTV कैमरा</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabBill', this)">🧾 मासिक बिल (11)</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabCalc', this)">🧮 कैलकुलेटर</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabContact', this)">📞 UPI व संपर्क</button>
+  </div>
+
+  <!-- टैब 1: स्मार्ट स्विच और 2 HP मोटर -->
+  <div id="tabSwitch" class="panel active">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>⚡ मोटर और लाइट कंट्रोल</strong>
+      <span id="lockStatus" class="badge" style="background:#fef3c7;color:#92400e;">👁️ View Only (PIN: 4427)</span>
+    </div>
+
+    <div class="motor-card">
+      <div>
+        <strong style="color:#1e3a8a;">💧 2 HP पानी की मोटर</strong>
+        <div style="font-size:0.75rem;color:#4b5563;">Tapo P110 Smart Plug • सुबह 7–9, शाम 6–8</div>
+        <div id="motorTxt" style="font-size:0.82rem;font-weight:700;margin-top:4px;color:#4b5563;">स्थिति: बंद (OFF)</div>
+      </div>
+      <button type="button" id="motorBtn" class="toggle-pill" onclick="toggleSw('motor')">OFF</button>
+    </div>
+
+    <div class="sw-grid">
+      <button type="button" id="sw1Btn" class="sw-btn" onclick="toggleSw('sw1')">
+        <small style="color:#6b7280;display:block;">टच स्विच 1</small>
+        <strong>💡 पार्किंग / मेन गेट</strong>
+        <div id="sw1Txt" style="font-size:0.78rem;font-weight:700;margin-top:4px;color:#6b7280;">● बंद (OFF)</div>
+      </button>
+      <button type="button" id="sw2Btn" class="sw-btn" onclick="toggleSw('sw2')">
+        <small style="color:#6b7280;display:block;">टच स्विच 2</small>
+        <strong>🔆 सीढ़ी / कॉरिडोर</strong>
+        <div id="sw2Txt" style="font-size:0.78rem;font-weight:700;margin-top:4px;color:#6b7280;">● बंद (OFF)</div>
+      </button>
+      <button type="button" id="sw3Btn" class="sw-btn" onclick="toggleSw('sw3')">
+        <small style="color:#6b7280;display:block;">टच स्विच 3</small>
+        <strong>🏮 छत / बैकसाइड</strong>
+        <div id="sw3Txt" style="font-size:0.78rem;font-weight:700;margin-top:4px;color:#6b7280;">● बंद (OFF)</div>
+      </button>
+      <button type="button" id="sw4Btn" class="sw-btn" onclick="toggleSw('sw4')">
+        <small style="color:#6b7280;display:block;">टच स्विच 4</small>
+        <strong>🔌 इन्वर्टर / अतिरिक्त</strong>
+        <div id="sw4Txt" style="font-size:0.78rem;font-weight:700;margin-top:4px;color:#6b7280;">● बंद (OFF)</div>
+      </button>
+    </div>
+    <p style="font-size:0.75rem;color:#6b7280;margin:10px 0 0;">सर्वर: <code>dev-apartment-bridge.onrender.com</code></p>
+  </div>
+
+  <!-- टैब 2: CCTV कैमरा -->
+  <div id="tabCam" class="panel">
+    <h3 style="margin-top:0;">📹 बिल्डिंग सुरक्षा कैमरे (CP Plus Wi-Fi)</h3>
+    <div class="cam-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>🎥 कैमरा 1: मेन गेट व गली</strong>
+        <span class="badge b-paid">● लाइव</span>
+      </div>
+      <p style="font-size:0.8rem;color:#4b5563;margin:6px 0;">ग्राउंड फ्लोर पार्किंग व मुख्य प्रवेश द्वार निगरानी</p>
+    </div>
+    <div class="cam-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>🎥 कैमरा 2: पार्किंग व मोटर एरिया</strong>
+        <span class="badge b-paid">● लाइव</span>
+      </div>
+      <p style="font-size:0.8rem;color:#4b5563;margin:6px 0;">2 HP मोटर, वाहन पार्किंग व सीढ़ी मार्ग निगरानी</p>
+    </div>
+    <p style="font-size:0.78rem;color:#6b7280;">लाइव वीडियो देखने के लिए अपने फोन में <b>ezyKam+ / CP Plus</b> ऐप खोलें।</p>
+  </div>
+
+  <!-- टैब 3: बिलिंग -->
+  <div id="tabBill" class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+      <div>
+        <strong style="font-size:1rem;">मासिक मेंटेनेंस बिल</strong><br>
+        <small style="color:#6b7280;">माह: <b id="monthLabel">दिसंबर 2026</b></small>
+      </div>
+      <div id="adminTools" style="display:none;gap:6px;">
+        <button type="button" onclick="splitAll()" class="action-btn" style="background:#059669;color:#fff;">⚙️ बराबर बाँटें</button>
+        <button type="button" onclick="newMonth()" class="action-btn" style="background:#d97706;color:#fff;">🔄 नया महीना</button>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="sum-box"><small>कुल बिल</small><div id="sumTotal" style="font-weight:800;">₹0</div></div>
+      <div class="sum-box" style="background:#ecfdf5;"><small>जमा</small><div id="sumPaid" style="font-weight:800;color:#059669;">₹0</div></div>
+      <div class="sum-box" style="background:#fef2f2;"><small>बकाया</small><div id="sumDue" style="font-weight:800;color:#dc2626;">₹0</div></div>
+    </div>
+
+    <div id="resList"></div>
+  </div>
+
+  <!-- टैब 4: कैलकुलेटर -->
+  <div id="tabCalc" class="panel">
+    <h3 style="margin-top:0;">🧮 मोटर रीडिंग व खर्च कैलकुलेटर</h3>
+    <div class="form-row">
+      <label>निवासी चुनें</label>
+      <select id="calcSelect"></select>
+    </div>
+    <div class="form-row">
+      <label>पिछली रीडिंग</label>
+      <input type="number" id="prevR" placeholder="उदा. 100">
+    </div>
+    <div class="form-row">
+      <label>वर्तमान रीडिंग</label>
+      <input type="number" id="currR" placeholder="उदा. 145">
+    </div>
+    <div class="form-row">
+      <label>प्रति यूनिट दर (₹)</label>
+      <input type="number" id="rateR" value="10">
+    </div>
+    <div class="form-row">
+      <label>रिपेयर / फिक्स चार्ज (₹)</label>
+      <input type="number" id="fixR" value="200">
+    </div>
+    <button type="button" class="btn-primary" onclick="calcBill()">बिल कैलकुलेट करें</button>
+    <div id="calcOut" style="display:none;margin-top:12px;padding:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;line-height:1.6;"></div>
+  </div>
+
+  <!-- टैब 5: संपर्क और UPI -->
+  <div id="tabContact" class="panel">
+    <h3 style="margin-top:0;">विष्णु दत्त तिवारी (मेंटेनेंस व्यवस्थापक)</h3>
+    <p style="font-size:0.85rem;color:#4b5563;">फ्लैट नं. 01, देवा अपार्टमेंट, सेक्टर 49, नोएडा</p>
+    <p>📞 मोबाइल: <a href="tel:+919891357562" style="font-weight:800;color:#059669;">9891357562</a></p>
+    <p>💳 UPI ID: <strong style="color:#1d4ed8;">9891357562@ptsbi</strong></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+      <a href="tel:+919891357562" class="action-btn" style="background:#2563eb;color:#fff;padding:10px 14px;">📞 कॉल करें</a>
+      <a href="https://wa.me/919891357562" target="_blank" class="action-btn" style="background:#16a34a;color:#fff;padding:10px 14px;">💬 WhatsApp</a>
+      <a href="upi://pay?pa=9891357562@ptsbi&pn=Vishnu%20Datt%20Tiwari&cu=INR" class="action-btn" style="background:#059669;color:#fff;padding:10px 14px;">💸 UPI Pay</a>
+    </div>
+    <div style="text-align:center;background:#f9fafb;padding:12px;border-radius:10px;border:1px solid #e5e7eb;">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi%3A%2F%2Fpay%3Fpa%3D9891357562%40ptsbi%26pn%3DVishnu%2520Datt%2520Tiwari%26cu%3DINR" alt="UPI QR">
+      <div style="font-size:0.78rem;color:#6b7280;margin-top:4px;">स्कैन करके पेमेंट करें</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var months = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+  var isAdmin = false;
+  var swState = JSON.parse(localStorage.getItem("dev_sw")) || { motor: false, sw1: false, sw2: false, sw3: false, sw4: false };
+  var billMonth = localStorage.getItem("dev_m") || "दिसंबर 2026";
+  var data = JSON.parse(localStorage.getItem("dev_res")) || [
+    { flat: "F-01", name: "विष्णु दत्त तिवारी", phone: "9891357562", amt: 591, paid: false },
+    { flat: "F-02", name: "बलराम जी (B.S. Chauhan)", phone: "", amt: 482, paid: false },
+    { flat: "F-03", name: "अंकुर श्रीवास्तव", phone: "", amt: 482, paid: true },
+    { flat: "F-04", name: "सुमित सिंह", phone: "", amt: 482, paid: false },
+    { flat: "F-05", name: "अनुज राय", phone: "", amt: 591, paid: false },
+    { flat: "F-06", name: "अंकित पांडे", phone: "", amt: 941, paid: false },
+    { flat: "F-07", name: "दीक्षित जी", phone: "", amt: 591, paid: false },
+    { flat: "F-08", name: "राजेंद्र गोसाई", phone: "", amt: 591, paid: false },
+    { flat: "F-09", name: "सचिन ठाकुर", phone: "", amt: 591, paid: false },
+    { flat: "F-10", name: "मुकेश रावत", phone: "", amt: 591, paid: false },
+    { flat: "F-11", name: "अलीमुद्दीन हुसैन", phone: "", amt: 591, paid: false }
+  ];
+
+  function updateTime() {
+    var d = new Date();
+    var day = d.getDate();
+    var m = months[d.getMonth()];
+    document.getElementById("clockTime").innerText = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase();
+    document.getElementById("clockDate").innerText = day + " " + m + " " + d.getFullYear();
+    var ab = document.getElementById("alertBox");
+    if (day >= 1 && day <= 10) {
+      ab.innerHTML = "🔔 <b>मेंटेनेंस अलर्ट (1–10 तारीख़):</b> आज " + day + " " + m + " है। कृपया 10 तारीख़ तक बिल जमा करें।";
+    } else {
+      ab.innerHTML = "⚠️ <b>बकाया सूचना:</b> आज " + day + " " + m + " है। बकाया निवासी शीघ्र भुगतान करें।";
+    }
+  }
+  setInterval(updateTime, 1000);
+  updateTime();
+
+  function showTab(id, btn) {
+    var panels = document.querySelectorAll(".panel");
+    for (var i = 0; i < panels.length; i++) panels[i].classList.remove("active");
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
+    document.getElementById(id).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function togglePin() {
+    if (isAdmin) {
+      isAdmin = false;
+      document.getElementById("adminBtn").innerText = "🔒 Admin";
+      document.getElementById("lockStatus").innerText = "👁️ View Only (PIN: 4427)";
+      document.getElementById("adminTools").style.display = "none";
+      drawList();
+      return;
+    }
+    var box = document.getElementById("pinBox");
+    box.style.display = (box.style.display === "flex") ? "none" : "flex";
+  }
+
+  function checkPin() {
+    if (document.getElementById("pinInput").value.trim() === "4427") {
+      isAdmin = true;
+      document.getElementById("pinBox").style.display = "none";
+      document.getElementById("adminBtn").innerText = "🔓 Logout";
+      document.getElementById("lockStatus").innerText = "✅ Admin Unlocked";
+      document.getElementById("adminTools").style.display = "flex";
+      drawList();
+    } else {
+      alert("गलत PIN! 4427 डालें।");
+    }
+  }
+
+  function toggleSw(key) {
+    if (!isAdmin) {
+      alert("स्विच चलाने के लिए पहले ऊपर Admin दबाकर PIN (4427) डालें।");
+      togglePin();
+      return;
+    }
+    swState[key] = !swState[key];
+    localStorage.setItem("dev_sw", JSON.stringify(swState));
+    drawSwitches();
+    fetch("https://dev-apartment-bridge.onrender.com/toggle", {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId: key, state: swState[key] })
+    }).catch(function() {});
+  }
+
+  function drawSwitches() {
+    var mBtn = document.getElementById("motorBtn");
+    var mTxt = document.getElementById("motorTxt");
+    if (swState.motor) {
+      mBtn.innerText = "ON"; mBtn.classList.add("on");
+      mTxt.innerText = "स्थिति: चालू (ON)"; mTxt.style.color = "#059669";
+    } else {
+      mBtn.innerText = "OFF"; mBtn.classList.remove("on");
+      mTxt.innerText = "स्थिति: बंद (OFF)"; mTxt.style.color = "#4b5563";
+    }
+    var list = ["sw1", "sw2", "sw3", "sw4"];
+    for (var i = 0; i < list.length; i++) {
+      var k = list[i];
+      var b = document.getElementById(k + "Btn");
+      var t = document.getElementById(k + "Txt");
+      if (swState[k]) {
+        b.classList.add("on"); t.innerText = "● चालू (ON)"; t.style.color = "#059669";
+      } else {
+        b.classList.remove("on"); t.innerText = "● बंद (OFF)"; t.style.color = "#6b7280";
+      }
+    }
+  }
+
+  function saveAll() {
+    localStorage.setItem("dev_res", JSON.stringify(data));
+    localStorage.setItem("dev_m", billMonth);
+  }
+
+  function toggleStatus(idx) {
+    data[idx].paid = !data[idx].paid;
+    saveAll(); drawList();
+  }
+
+  function editItem(idx) {
+    var r = data[idx];
+    var n = prompt("निवासी का नाम:", r.name); if (n === null) return;
+    var a = prompt("बिल राशि (₹):", r.amt); if (a === null) return;
+    var p = prompt("WhatsApp नंबर:", r.phone || ""); if (p === null) return;
+    data[idx] = { flat: r.flat, name: n.trim() || r.name, amt: parseFloat(a) || 0, phone: p.replace(/\D/g, "").slice(-10), paid: r.paid };
+    saveAll(); drawList();
+  }
+
+  function splitAll() {
+    var t = parseFloat(prompt("कुल खर्च (₹) लिखें:", "3200"));
+    if (!t || t <= 0) return;
+    var per = Math.ceil(t / data.length);
+    if (confirm("हर निवासी के लिए ₹" + per + " सेट करें?")) {
+      for (var i = 0; i < data.length; i++) data[i].amt = per;
+      saveAll(); drawList();
+    }
+  }
+
+  function newMonth() {
+    var d = new Date();
+    var m = prompt("नए महीने का नाम:", months[d.getMonth()] + " " + d.getFullYear());
+    if (!m) return;
+    if (confirm(m + " के लिए सभी को बकाया (Pending) करें?")) {
+      billMonth = m.trim();
+      for (var i = 0; i < data.length; i++) data[i].paid = false;
+      saveAll(); drawList();
+    }
+  }
+
+  function calcBill() {
+    var n = document.getElementById("calcSelect").value;
+    var p = parseFloat(document.getElementById("prevR").value) || 0;
+    var c = parseFloat(document.getElementById("currR").value) || 0;
+    var r = parseFloat(document.getElementByI
