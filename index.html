@@ -42,12 +42,26 @@ input,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:9px;m
 <div class="wrap">
   <div id="mAlert" class="box" style="background:#fef3c7;color:#78350f;font-size:.82rem;font-weight:700"></div>
 
-  <div class="tabs">
+  <div class="tabs"><button type="button" class="tab" onclick="tab('pScan',this)">📷 स्कैनर</button>
+    
     <button type="button" class="tab active" onclick="tab('p1',this)">🧾 बिल (11)</button>
     <button type="button" class="tab" onclick="tab('p2',this)">📒 खर्च व नोटिस</button>
     <button type="button" class="tab" onclick="tab('p3',this)">🧮 कैलकुलेटर</button>
     <button type="button" class="tab" onclick="tab('p4',this)">📞 UPI व संपर्क</button>
+  </div>  <div id="pScan" class="box panel">
+    <strong>📷 बिल रसीद स्कैनर</strong>
+    <label for="bCam" class="btn" style="background:#eff6ff;color:#1d4ed8;border:2px dashed #2563eb;width:100%;justify-content:center;padding:16px;margin:10px 0">📸 बिल की फ़ोटो खींचें / चुनें</label>
+    <input type="file" id="bCam" accept="image/*" capture="environment" style="display:none" onchange="scanBill(event)">
+    <img id="bImg" style="display:none;max-height:150px;margin:0 auto 8px;border-radius:8px">
+    <div id="bSt" style="display:none;background:#fef3c7;color:#92400e;padding:8px;border-radius:8px;font-size:.82rem;font-weight:700;margin-bottom:8px"></div>
+    <input type="text" id="sTit" placeholder="बिल का नाम (उदा. बिजली बिल)">
+    <input type="number" id="sAmt" placeholder="स्कैन राशि (₹)">
+    <div class="row">
+      <button type="button" class="btn" style="background:#2563eb;color:#fff;flex:1;justify-content:center" onclick="saveScan(false)">💾 खर्च में जोड़ें</button>
+      <button type="button" class="btn" style="background:#059669;color:#fff;flex:1;justify-content:center" onclick="saveScan(true)">⚡ जोड़ें व 11 में बाँटें</button>
+    </div>
   </div>
+  
 
   <div id="p1" class="box panel active">
     <div class="row" style="margin-bottom:10px">
@@ -118,7 +132,30 @@ function togglePin(){if(adm){adm=false;document.getElementById("admBtn").innerTe
 function checkPin(){if(document.getElementById("pinIn").value.trim()==="4427"){adm=true;document.getElementById("pinBox").style.display="none";document.getElementById("admBtn").innerText="🔓 Logout";document.getElementById("stLbl").innerText="✅ Admin";document.getElementById("admTools").style.display="flex";document.getElementById("nBtn").style.display="inline-flex";document.getElementById("expAddBox").style.display="block";render();}else{alert("गलत PIN! 4427 डालें।");}}
 function addExp(){var t=document.getElementById("eTitle").value.trim(),a=parseFloat(document.getElementById("eAmt").value)||0;if(!t||a<=0)return alert("नाम व राशि लिखें");var d=new Date();ex.unshift({title:t,amt:a,date:d.getDate()+" "+M[d.getMonth()]});document.getElementById("eTitle").value="";document.getElementById("eAmt").value="";save();render();}
 function delExp(i){if(confirm("हटाएं?")){ex.splice(i,1);save();render();}}
-function editNotice(){var n=prompt("नोटिस:",nt);if(n){nt=n.trim();save();render();}}
+function editNotice(){var n=prompt("नोटिस:",nt);if(n){nt=n.trim();save();render();}}function scanBill(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var rd=new FileReader();rd.onload=function(e){var im=document.getElementById("bImg");im.src=e.target.result;im.style.display="block";};rd.readAsDataURL(f);
+  var st=document.getElementById("bSt");st.style.display="block";st.innerText="⏳ रसीद पढ़ी जा रही है...";
+  function runOCR(){
+    Tesseract.recognize(f,"eng").then(function(res){
+      var tx=res.data.text||"",m=tx.match(/(?:total|net|payable|amount|rs\.?|₹)\s*[:\-]?\s*([0-9,]+(?:\.[0-9]{1,2})?)/i),a=m?Math.round(parseFloat(m[1].replace(/,/g,""))):0;
+      if(!document.getElementById("sTit").value)document.getElementById("sTit").value="स्कैन बिल";
+      if(a>0)document.getElementById("sAmt").value=a;
+      st.innerText=a>0?"✅ राशि ₹"+a+" पहचानी गई!":"⚠️ राशि साफ़ नहीं दिखी, नीचे लिख दें।";
+    });
+  }
+  if(window.Tesseract)runOCR();
+  else{var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=runOCR;document.body.appendChild(s);}
+}
+function saveScan(sp){
+  if(!adm){alert("पहले Admin (4427) खोलें।");togglePin();return;}
+  var t=document.getElementById("sTit").value.trim()||"बिल्डिंग खर्च",a=parseFloat(document.getElementById("sAmt").value)||0;
+  if(a<=0)return alert("सही राशि लिखें");
+  var d=new Date();ex.unshift({title:t,amt:a,date:d.getDate()+" "+M[d.getMonth()]});
+  if(sp){var per=Math.ceil(a/dt.length);if(confirm("सभी 11 फ्लैट में ₹"+per+" सेट करें?"))dt.forEach(function(r){r.amt=per;});}
+  save();render();document.getElementById("sTit").value="";document.getElementById("sAmt").value="";alert("✅ खर्च जुड़ गया!");
+        }
+                                                                                
 function addPh(i){var p=prompt(dt[i].name+" का मोबाइल नंबर:");if(!p)return;var c=p.replace(/\D/g,"").slice(-10);if(c.length<10)return alert("10 अंक डालें");dt[i].phone=c;save();render();location.href="tel:+91"+c;}
 function togSt(i){dt[i].paid=!dt[i].paid;save();render();}
 function edIt(i){var r=dt[i],n=prompt("नाम:",r.name);if(n===null)return;var a=prompt("राशि:",r.amt);if(a===null)return;var p=prompt("मोबाइल:",r.phone||"");if(p===null)return;dt[i]={flat:r.flat,name:n.trim()||r.name,amt:parseFloat(a)||0,phone:p.replace(/\D/g,"").slice(-10),paid:r.paid};save();render();}
