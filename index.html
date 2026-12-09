@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>देवा अपार्टमेंट पोर्टल | सेक्टर 49, नोएडा</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f3f4f6; }
+    .card { background: #ffffff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    button, a { cursor: pointer; touch-action: manipulation; }
+  </style>
+</head>
+<body class="pb-16 text-gray-800">
+
+  <!-- हेडर -->
+  <header class="bg-gradient-to-r from-indigo-800 to-blue-600 text-white p-4 shadow-md sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto flex justify-between items-center gap-2">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold">🏢 देवा अपार्टमेंट (Dev Apartment)</h1>
+        <p class="text-xs text-blue-100">गली नं. 3, हनुमान विहार, बरौला, सेक्टर 49, नोएडा</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="tel:+919891357562" class="bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl shadow">
+          📞 कॉल
+        </a>
+        <button type="button" id="adminBtn" onclick="openPinBox()" class="bg-white/20 text-white text-xs font-bold px-3 py-2 rounded-xl border border-white/40">
+          🔒 Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin PIN बॉक्स -->
+    <div id="pinBox" class="hidden max-w-3xl mx-auto mt-3 bg-white text-gray-900 p-3 rounded-xl shadow-lg flex items-center gap-2">
+      <input id="pinInput" type="tel" maxlength="6" placeholder="Admin PIN डालें (4427)" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-bold" />
+      <button type="button" onclick="verifyPin()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg">Unlock</button>
+      <button type="button" onclick="closePinBox()" class="bg-gray-200 text-gray-700 text-xs font-bold px-3 py-2.5 rounded-lg">✕</button>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto p-3.5 space-y-4">
+
+    <!-- 1 से 10 तारीख़ अलर्ट -->
+    <div id="dateAlertBanner" class="p-3.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-950 flex items-start gap-2.5">
+      <span class="text-xl">🔔</span>
+      <div class="text-xs sm:text-sm">
+        <p id="dateAlertTitle" class="font-bold text-amber-900">मासिक मेंटेनेंस सूचना</p>
+        <p id="dateAlertMsg" class="mt-0.5 text-amber-800"></p>
+      </div>
+    </div>
+
+    <!-- लाइव समय और मौसम -->
+    <section class="card p-3.5 bg-slate-900 text-white flex flex-wrap justify-between items-center gap-2">
+      <div>
+        <div class="text-[11px] text-indigo-300 font-semibold">🕒 लाइव समय (Noida)</div>
+        <div id="liveClockTime" class="text-xl sm:text-2xl font-extrabold">--:--:--</div>
+        <div id="liveClockDate" class="text-xs text-blue-200">लोड हो रहा है...</div>
+      </div>
+      <div class="bg-white/10 rounded-xl px-3 py-2 text-right">
+        <div class="text-[11px] text-amber-300">🌤️ नोएडा मौसम</div>
+        <div id="weatherTemp" class="text-lg font-bold">--°C</div>
+        <div id="weatherDesc" class="text-[11px] text-gray-200">लोड हो रहा है...</div>
+      </div>
+    </section>
+
+    <!-- नेविगेशन टैब्स -->
+    <div class="flex gap-1.5 overflow-x-auto pb-1">
+      <button type="button" onclick="switchTab('tabBilling', this)" class="tab-btn bg-indigo-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0">🧾 मासिक बिल (11)</button>
+      <button type="button" onclick="switchTab('tabCalc', this)" class="tab-btn bg-white text-gray-800 border text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0">🧮 रीडिंग कैलकुलेटर</button>
+      <button type="button" onclick="switchTab('tabContact', this)" class="tab-btn bg-white text-gray-800 border text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0">📞 UPI व संपर्क</button>
+    </div>
+
+    <!-- टैब 1: 11 निवासियों का मासिक बिल -->
+    <section id="tabBilling" class="tab-panel card p-4 border border-gray-200">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">🧾 मासिक मेंटेनेंस बिल (11 निवासी)</h2>
+          <p class="text-xs text-gray-500">माह: <span id="billMonthLabel" class="font-semibold text-gray-700">दिसंबर 2026</span></p>
+        </div>
+        <div id="adminBillControls" class="hidden flex flex-wrap gap-1.5">
+          <button type="button" onclick="autoSplitExpense()" class="text-xs bg-emerald-600 text-white font-bold px-2.5 py-1.5 rounded-lg">⚙️ बराबर बाँटें</button>
+          <button type="button" onclick="startNewMonthCycle()" class="text-xs bg-amber-500 text-white font-bold px-2.5 py-1.5 rounded-lg">🔄 नया महीना</button>
+          <button type="button" onclick="changeBillingMonth()" class="text-xs bg-indigo-50 text-indigo-700 font-semibold px-2.5 py-1.5 rounded-lg border">📅 नाम बदलें</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+        <div class="bg-gray-50 p-2 rounded-xl border"><p class="text-[11px] text-gray-500">कुल बिल</p><p id="totalBilledText" class="text-sm font-bold">₹0</p></div>
+        <div class="bg-emerald-50 p-2 rounded-xl border border-emerald-200"><p class="text-[11px] text-emerald-700">जमा</p><p id="totalPaidText" class="text-sm font-bold text-emerald-700">₹0</p></div>
+        <div class="bg-rose-50 p-2 rounded-xl border border-rose-200"><p class="text-[11px] text-rose-700">बकाया</p><p id="totalDueText" class="text-sm font-bold text-rose-700">₹0</p></div>
+      </div>
+
+      <div id="residentsContainer" class="space-y-2"></div>
+    </section>
+
+    <!-- टैब 2: रीडिंग और स्लैब कैलकुलेटर -->
+    <section id="tabCalc" class="tab-panel hidden card p-4 border border-gray-200 space-y-3">
+      <h2 class="text-base font-bold text-gray-900">🧮 मोटर रीडिंग व खर्च कैलकुलेटर</h2>
+      <div>
+        <label class="text-xs font-bold block mb-1">निवासी चुनें</label>
+        <select id="calcResidentSelect" class="w-full border rounded-lg p-2 text-sm"></select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-xs font-bold block mb-1">पिछली रीडिंग</label>
+          <input type="number" id="prevRead" placeholder="100" class="w-full border rounded-lg p-2 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">वर्तमान रीडिंग</label>
+          <input type="number" id="currRead" placeholder="145" class="w-full border rounded-lg p-2 text-sm" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-xs font-bold block mb-1">प्रति यूनिट दर (₹)</label>
+          <input type="number" id="unitRate" value="10" class="w-full border rounded-lg p-2 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">रिपेयर / फिक्स चार्ज (₹)</label>
+          <input type="number" id="fixedMaint" value="200" class="w-full border rounded-lg p-2 text-sm" />
+        </div>
+      </div>
+      <button type="button" onclick="calculateSlabBill()" class="w-full bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-sm">बिल कैलकुलेट करें</button>
+      <div id="billOutput" class="hidden p-3 bg-blue-50 border border-blue-200 rounded-xl text-sm space-y-1"></div>
+    </section>
+
+    <!-- टैब 3: व्यवस्थापक संपर्क व UPI -->
+    <section id="tabContact" class="tab-panel hidden card p-4 border border-emerald-200 bg-emerald-50/40">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1.5 text-center sm:text-left">
+          <h2 class="text-base font-bold text-gray-900">विष्णु दत्त तिवारी (मेंटेनेंस व्यवस्थापक)</h2>
+          <p class="text-xs text-gray-600">फ्लैट नं. 01, देवा अपार्टमेंट, सेक्टर 49, नोएडा</p>
+          <p class="text-sm">📞 मोबाइल: <a href="tel:+919891357562" class="font-bold text-emerald-700 underline">9891357562</a></p>
+          <p class="text-sm">UPI ID: <strong class="text-indigo-700 select-all">9891357562@ptsbi</strong></p>
+          <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2">
+            <a href="tel:+919891357562" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">📞 कॉल करें</a>
+            <a href="https://wa.me/919891357562" target="_blank" class="bg-green-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">💬 WhatsApp</a>
+            <button type="button" onclick="copyUpiId()" class="bg-white border text-gray-800 text-xs font-bold px-3 py-2 rounded-xl">📋 UPI कॉपी</button>
+            <a href="upi://pay?pa=9891357562@ptsbi&pn=Vishnu%20Datt%20Tiwari&cu=INR" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">💸 Pay करें</a>
+          </div>
+        </div>
+        <div class="bg-white p-2 rounded-xl border text-center">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=upi%3A%2F%2Fpay%3Fpa%3D9891357562%40ptsbi%26pn%3DVishnu%2520Datt%2520Tiwari%26cu%3DINR" alt="UPI QR" class="w-28 h-28 mx-auto" />
+          <p class="text-[11px] text-gray-500 mt-1">स्कैन करके पेमेंट करें</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-gray-500 px-4">
+    मेंटेनेंस व्यवस्थापक: <b>विष्णु दत्त तिवारी</b> • <a href="tel:+919891357562" class="text-indigo-700 font-bold">9891357562</a>
+  </footer>
+
+  <script>
+    const hindiMonths = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+
+    (function() {
+      const today = new Date();
+      const day = today.getDate();
+      const m = hindiMonths[today.getMonth()];
+      const title = document.getElementById("dateAlertTitle");
+      const msg = document.getElementById("dateAlertMsg");
+      if (day >= 1 && day <= 10) {
+        title.innerText = "🔔 मेंटेनेंस अलर्ट: आज " + day + " " + m + " है (1–10 तारीख़)";
+        msg.innerHTML = "कृपया <b>10 " + m + "</b> तक अपना मासिक मेंटेनेंस जमा कर दें। संपर्क: <b>9891357562</b>";
+      } else {
+        title.innerText = "⚠️ बकाया सूचना: आज " + day + " " + m + " है";
+        msg.innerHTML = "जिन निवासियों का <b>" + m + "</b> का बिल बकाया है, वे शीघ्र भुगतान करें। संपर्क: <b>9891357562</b>";
+      }
+    })();
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClockTime").innerText = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase();
+      document.getElementById("liveClockDate").innerText = now.toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=28.5672&longitude=77.3756&current=temperature_2m,weather_code")
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d && d.current) {
+          document.getElementById("weatherTemp").innerText = Math.round(d.current.temperature_2m) + "°C";
+          document.getElementById("weatherDesc").innerText = "नोएडा लाइव";
+        }
+      }).catch(function() {});
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.add("hidden"); });
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.className = "tab-btn bg-white text-gray-800 border text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0";
+      });
+      document.getElementById(tabId).classList.remove("hidden");
+      btn.className = "tab-btn bg-indigo-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0";
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB4am9oHjk-oJIKtHBMMdABcpakYleUZog",
+      authDomain: "dev-apartment-noida.firebaseapp.com",
+      databaseURL: "https://dev-apartment-noida-default-rtdb.firebaseio.com",
+      projectId: "dev-apartment-noida",
+      storageBucket: "dev-apartment-noida.firebasestorage.app",
+      messagingSenderId: "271713783286",
+      appId: "1:271713783286:web:24938b396b74cd7acc0bd7"
+    };
+
+    const ADMIN_PIN = "4427";
+    let isAdmin = false;
+    let db = null;
+
+    const defaultResidents = [
+      { id: 1, flat: "F-01", name: "विष्णु दत्त तिवारी", phone: "9891357562", amount: 591, paid: false },
+      { id: 2, flat: "F-02", name: "बलराम जी (B.S. Chauhan)", phone: "", amount: 482, paid: false },
+      { id: 3, flat: "F-03", name: "अंकुर श्रीवास्तव", phone: "", amount: 482, paid: true },
+      { id: 4, flat: "F-04", name: "सुमित सिंह", phone: "", amount: 482, paid: false },
+      { id: 5, flat: "F-05", name: "अनुज राय", phone: "", amount: 591, paid: false },
+      { id: 6, flat: "F-06", name: "अंकित पांडे", phone: "", amount: 941, paid: false },
+      { id: 7, flat: "F-07", name: "दीक्षित जी", phone: "", amount: 591, paid: false },
+      { id: 8, flat: "F-08", name: "राजेंद्र गोसाई", phone: "", amount: 591, paid: false },
+      { id: 9, flat: "F-09", name: "सचिन ठाकुर", phone: "", amount: 591, paid: false },
+      { id: 10, flat: "F-10", name: "मुकेश रावत", phone: "", amount: 591, paid: false },
+      { id: 11, flat: "F-11", name: "अलीमुद्दीन हुसैन", phone: "", amount: 591, paid: false }
+    ];
+
+    let residents = JSON.parse(localStorage.getItem("dev_apt_residents_v2")) || defaultResidents;
+    let billMonth = localStorage.getItem("dev_apt_month") || "दिसंबर 2026";
+
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      db.ref("billing").on("value", function(snap) {
+        const val = snap.val();
+        if (val && Array.isArray(val.residents)) residents = val.residents;
+        if (val && val.month) billMonth = val.month;
+        renderResidents();
+      });
+    } catch (e) {}
+
+    function openPinBox() {
+      if (isAdmin) {
+        isAdmin = false;
+        document.getElementById("adminBtn").innerText = "🔒 Admin";
+        document.getElementById("adminBillControls").classList.add("hidden");
+        renderResidents();
+        return;
+      }
+      document.getElementById("pinBox").classList.remove("hidden");
+      document.getElementById("pinInput").focus();
+    }
+    function closePinBox() { document.getElementById("pinBox").classList.add("hidden"); }
+    function verifyPin() {
+      if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
+        isAdmin = true;
+        closePinBox();
+        document.getElementById("adminBtn").innerText = "🔓 Logout";
+        document.getElementById("adminBillControls").classList.remove("hidden");
+        renderResidents();
+      } else { alert("गलत PIN! 4427 डालें।"); }
+    }
+
+    function saveBillingData() {
+      localStorage.setItem("dev_apt_residents_v2", JSON.stringify(residents));
+      localStorage.setItem("dev_apt_month", billMonth);
+      if (db) db.ref("billing").set({ month: billMonth, residents: residents });
+    }
+
+    function autoSplitExpense() {
+      const total = parseFloat(prompt("कुल रिपेयर/बिजली खर्च (₹) लिखें:", "3200"));
+      if (!total || total <= 0) return;
+      const per = Math.ceil(total / residents.length);
+      if (confirm("प्रति निवासी ₹" + per + " सेट करें?")) {
+        residents = residents.map(function(r) { return Object.assign({}, r, { amount: per }); });
+        saveBillingData(); renderResidents();
+      }
+    }
+
+    function startNewMonthCycle() {
+      const now = new Date();
+      const autoM = hindiMonths[now.getMonth()] + " " + now.getFullYear();
+      const m = prompt("नए महीने का नाम लिखें:", autoM);
+      if (!m || !m.trim()) return;
+      if (confirm(m.trim() + " के लिए सभी का स्टेटस बकाया (Pending) करें?")) {
+        billMonth = m.trim();
+        residents = residents.map(function(r) { return Object.assign({}, r, { paid: false }); });
+        saveBillingData(); renderResidents();
+      }
+    }
+
+    function changeBillingMonth() {
+      const m = prompt("नया महीना लिखें:", billMonth);
+      if (m && m.trim()) { billMonth = m.trim(); saveBillingData(); renderResidents(); }
+    }
+
+    function togglePaid(idx) {
+      residents[idx].paid = !residents[idx].paid;
+      saveBillingData(); renderResidents();
+    }
+
+    function editResident(idx) {
+      const r = residents[idx];
+      const n = prompt("नाम:", r.name); if (n === null) return;
+      const a = prompt("राशि (₹):", r.amount); if (a === null) return;
+      const p = prompt("WhatsApp नंबर:", r.phone || ""); if (p === null) return;
+      residents[idx] = Object.assign({}, r, { name: n.trim() || r.name, amount: parseFloat(a) || 0, phone: p.replace(/\D/g, "").slice(-10) });
+      saveBillingData(); renderResidents();
+    }
+
+    function copyUpiId() {
+      navigator.clipboard.writeText("9891357562@ptsbi");
+      alert("UPI ID कॉपी हो गई: 9891357562@ptsbi");
+    }
+
+    function calculateSlabBill() {
+      const name = document.getElementById("calcResidentSelect").value;
+      const prev = parseFloat(document.getElementById("prevRead").value) || 0;
+      const curr = parseFloat(document.getElementById("currRead").value) || 0;
+      const rate = parseFloat(document.getElementById("unitRate").value) || 0;
+      const fixed = parseFloat(document.getElementById("fixedMaint").value) || 0;
+      if (curr < prev) { alert("वर्तमान रीडिंग पिछली रीडिंग से कम नहीं हो सकती!"); return; }
+      const used = curr - prev;
+      const total = (used * rate) + fixed;
+      const out = document.getElementById("billOutput");
+      out.classList.remove("hidden");
+      out.innerHTML = "<strong>निवासी:</strong> " + name + "<br><strong>कुल खपत:</strong> " + used + " यूनिट<br><strong>कुल देय राशि:</strong> <span class='text-indigo-800 font-bold'>₹" + total.toFixed(2) + "</span>";
+    }
+
+    function renderResidents() {
+      document.getElementById("billMonthLabel").innerText = billMonth;
+      const container = document.getElementById("residentsContainer");
+      const sel = document.getElementById("calcResidentSelect");
+      container.innerHTML = "";
+      sel.innerHTML = "";
+      let billed = 0, paid = 0;
+
+      residents.forEach(function(r, idx) {
+        const amt = Number(r.amount) || 0;
+        billed += amt;
+        if (r.paid) paid += amt;
+        sel.innerHTML += "<option value='" + r.name + "'>" + (idx + 1) + ". " + r.name + "</option>";
+
+        const upi = "upi://pay?pa=9891357562@ptsbi&pn=Vishnu%20Datt%20Tiwari&am=" + amt + "&cu=INR";
+        const waMsg = encodeURIComponent("नमस्ते " + r.name + ",\nदेवा अपार्टमेंट का *" + billMonth + "* का मेंटेनेंस बिल *₹" + amt + "* है।\nUPI ID: *9891357562@ptsbi* (विष्णु दत्त तिवारी - 9891357562)");
+        const waUrl = r.phone ? "https://wa.me/91" + r.phone + "?text=" + waMsg : "https://wa.me/?text=" + waMsg;
+
+        let adminBtns = "";
+        if (isAdmin) {
+          adminBtns = "<button type='button' onclick='togglePaid(" + idx + ")' class='bg-gray-800 text-white text-xs px-2 py-1.5 rounded-lg'>" + (r.paid ? "Unpaid" : "Paid") + "</button> " +
+                      "<button type='button' onclick='editResident(" + idx + ")' class='bg-amber-500 text-white text-xs px-2 py-1.5 rounded-lg'>✏️</button>";
+        }
+
+        container.innerHTML +=
+          "<div class='p-3 rounded-xl border " + (r.paid ? "border-emerald-200 bg-emerald-50/40" : "border-gray-200 bg-white") + " flex flex-wrap items-center justify-between gap-2'>" +
+            "<div>" +
+              "<span class='text-xs font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded'>" + r.flat + "</span>" +
+              "<span class='font-bold text-sm ml-1'>" + r.name + "</span>" +
+              "<div class='mt-1'>" +
+                "<span class='font-bold text-sm'>₹" + amt + "</span>" +
+                "<span class='text-[11px] font-semibold px-2 py-0.5 rounded-full ml-1 " + (r.paid ? "bg-emerald
