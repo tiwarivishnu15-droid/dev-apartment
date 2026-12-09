@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>देवा अपार्टमेंट पोर्टल | सेक्टर 49, नोएडा</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; padding-bottom: 30px; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 680px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 1.08rem; }
+    .sub { margin: 2px 0 0; font-size: 0.74rem; color: #dbeafe; }
+    .btn-group { display: flex; gap: 6px; }
+    .btn-call, .btn-admin { padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .btn-call { background: #10b981; color: #fff; }
+    .btn-admin { background: #fbbf24; color: #111827; }
+    .pin-box { display: none; gap: 6px; max-width: 680px; margin: 10px auto 0; }
+    .pin-box input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.9rem; }
+    .container { max-width: 680px; margin: 12px auto; padding: 0 12px; }
+    .alert { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; color: #78350f; margin-bottom: 10px; }
+    .clock-card { background: #0f172a; color: #fff; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .tab-btn { background: #fff; border: 1px solid #cbd5e1; color: #334155; padding: 9px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .tab-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .panel { display: none; background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .panel.active { display: block; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
+    .sum-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; }
+    .sum-box small { font-size: 0.72rem; color: #64748b; }
+    .res-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .res-item.paid { background: #f0fdf4; border-color: #bbf7d0; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+    .b-flat { background: #e0e7ff; color: #1e40af; }
+    .b-paid { background: #dcfce7; color: #166534; }
+    .b-due { background: #fee2e2; color: #991b1b; }
+    .action-btn { padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; display: inline-block; }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .form-row input, .form-row select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
+    .btn-primary { width: 100%; padding: 11px; background: #1d4ed8; color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .motor-card { padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="head-row">
+    <div>
+      <h1>🏢 देवा अपार्टमेंट (Dev Apartment)</h1>
+      <p class="sub">गली नं. 3, हनुमान विहार, बरौला, सेक्टर 49, नोएडा</p>
+    </div>
+    <div class="btn-group">
+      <a href="tel:+919891357562" class="btn-call">📞 कॉल</a>
+      <button type="button" id="adminBtn" class="btn-admin" onclick="togglePin()">🔒 Admin</button>
+    </div>
+  </div>
+  <div id="pinBox" class="pin-box">
+    <input type="tel" id="pinInput" maxlength="6" placeholder="Admin PIN डालें (4427)">
+    <button type="button" onclick="checkPin()" style="background:#10b981;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;">Unlock</button>
+    <button type="button" onclick="togglePin()" style="background:#e5e7eb;border:none;padding:8px 12px;border-radius:8px;font-weight:700;">✕</button>
+  </div>
+</header>
+
+<div class="container">
+  <div style="background:linear-gradient(135deg,#9a3412,#c2410c);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;border:2px solid #fdba74;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:0.78rem;font-weight:700;color:#fed7aa;">🪔 आज का त्योहार / विशेष दिवस</span>
+      <button type="button" id="editTyoharBtn" onclick="editTyohar()" class="action-btn" style="display:none;background:#fef08a;color:#7c2d12;padding:3px 8px;">✏️ बदलें</button>
+    </div>
+    <div id="tyoharBigText" style="font-size:1.32rem;font-weight:900;line-height:1.35;margin-top:6px;">लोड हो रहा है...</div>
+    <div id="tyoharSubText" style="font-size:0.82rem;color:#ffedd5;margin-top:4px;font-weight:600;"></div>
+  </div>
+
+  <div id="waterWarnCard" style="background:#eff6ff;border:2px solid #3b82f6;border-radius:14px;padding:12px 14px;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <strong style="color:#1e3a8a;font-size:0.95rem;">💧 जल संरक्षण व स्वच्छता चेतावनी</strong>
+      <button type="button" id="toggleRedWarnBtn" onclick="toggleWaterEmergency()" class="action-btn" style="display:none;background:#dc2626;color:#fff;padding:4px 8px;">🚨 रेड अलर्ट</button>
+    </div>
+    <div id="waterWarnText" style="font-size:0.9rem;font-weight:700;color:#1e40af;margin-top:6px;line-height:1.45;">
+      कृपया उपयोग के तुरंत बाद नल व मेन वॉल्व अच्छी तरह बंद करें। खुला नल या टपकता फ़्लश टैंक पूरी बिल्डिंग का पानी ख़त्म कर देता है। स्वच्छ देवा अपार्टमेंट, स्वस्थ परिवार!
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:6px;">
+      <button type="button" onclick="pledgeWaterCheck()" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">✅ मैंने अपने फ्लैट के नल व वॉल्व चेक किए</button>
+      <span id="pledgeCountTxt" style="font-size:0.78rem;font-weight:800;color:#0369a1;">सहयोग: 0 / 11 फ्लैट</span>
+    </div>
+  </div>
+
+  <div class="alert" id="alertBox">🔔 मासिक मेंटेनेंस सूचना लोड हो रही है...</div>
+
+  <div class="clock-card">
+    <div>
+      <div style="font-size:0.72rem;color:#93c5fd;">🕒 लाइव समय (Noida)</div>
+      <div id="clockTime" style="font-size:1.35rem;font-weight:800;">--:--:--</div>
+      <div id="clockDate" style="font-size:0.75rem;color:#cbd5e1;">--</div>
+    </div>
+    <div style="text-align:right;background:rgba(255,255,255,0.1);padding:8px 12px;border-radius:10px;">
+      <div style="font-size:0.72rem;color:#fcd34d;">☀️ 3 kW सोलर बचत</div>
+      <div id="headerSolarSave" style="font-size:1.05rem;font-weight:800;color:#6ee7b7;">₹2,380 / माह</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="showTab('tabBill', this)">🧾 मासिक बिल (11)</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabScan', this)">📷 बिल स्कैनर</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabNotice', this)">☀️ सोलर व खर्च</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabCalc', this)">🧮 कैलकुलेटर</button>
+    <button type="button" class="tab-btn" onclick="showTab('tabContact', this)">📞 UPI व संपर्क</button>
+  </div>
+
+  <div id="tabBill" class="panel active">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+      <div>
+        <strong style="font-size:1rem;">मासिक मेंटेनेंस बिल (11 फ्लैट)</strong><br>
+        <small style="color:#6b7280;">माह: <b id="monthLabel">दिसंबर 2026</b> • <span id="lockStatus" style="color:#92400e;font-weight:700;">👁️ View Only</span></small>
+      </div>
+      <div id="adminTools" style="display:none;gap:6px;flex-wrap:wrap;">
+        <button type="button" onclick="splitAll()" class="action-btn" style="background:#059669;color:#fff;">⚙️ बराबर बाँटें</button>
+        <button type="button" onclick="newMonth()" class="action-btn" style="background:#d97706;color:#fff;">🔄 नया महीना</button>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="sum-box"><small>कुल बिल</small><div id="sumTotal" style="font-weight:800;">₹0</div></div>
+      <div class="sum-box" style="background:#ecfdf5;"><small>जमा</small><div id="sumPaid" style="font-weight:800;color:#059669;">₹0</div></div>
+      <div class="sum-box" style="background:#fef2f2;"><small>बकाया</small><div id="sumDue" style="font-weight:800;color:#dc2626;">₹0</div></div>
+    </div>
+    <div id="resList"></div>
+  </div>
+  
