@@ -1,0 +1,131 @@
+  <div id="tabScan" class="panel">
+    <h3 style="margin-top:0;">📷 स्मार्ट बिल रसीद स्कैनर (Automatic)</h3>
+    <p style="font-size:0.82rem;color:#4b5563;margin-top:0;">बिजली बिल, मोटर रिपेयर या सफ़ाई रसीद की फ़ोटो लें—यह अपने आप राशि (₹) पढ़कर खर्च खाते में जोड़ देगा।</p>
+    <label for="billPhoto" style="display:block;background:#eff6ff;border:2px dashed #2563eb;border-radius:14px;padding:18px;text-align:center;cursor:pointer;margin-bottom:12px;">
+      <div style="font-size:1.8rem;">📸</div>
+      <strong style="color:#1d4ed8;">बिल की फ़ोटो खींचें या चुनें</strong>
+      <input type="file" id="billPhoto" accept="image/*" capture="environment" style="display:none;" onchange="scanReceipt(event)">
+    </label>
+    <div id="scanPreviewBox" style="display:none;text-align:center;margin-bottom:12px;"><img id="scanPreview" style="max-height:170px;border-radius:10px;border:1px solid #d1d5db;" alt="Bill"></div>
+    <div id="scanStatus" style="display:none;padding:10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:0.84rem;font-weight:700;margin-bottom:12px;">⏳ स्कैन हो रहा है...</div>
+    <div class="form-row"><label>बिल का विवरण</label><input type="text" id="scanTitle" placeholder="उदा. दिसंबर कॉमन बिजली बिल"></div>
+    <div class="form-row"><label>स्कैन की गई कुल राशि (₹)</label><input type="number" id="scanAmount" placeholder="0"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button type="button" class="btn-primary" style="flex:1;" onclick="saveScannedExpense(false)">💾 खर्च खाते में जोड़ें</button>
+      <button type="button" class="btn-primary" style="flex:1;background:#059669;" onclick="saveScannedExpense(true)">⚡ जोड़ें और 11 फ्लैट में बाँटें</button>
+    </div>
+  </div>
+
+  <div id="tabNotice" class="panel">
+    <div style="background:linear-gradient(135deg,#065f46,#047857);color:#fff;border-radius:14px;padding:14px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:0.98rem;">☀️ 3 kW रूफ़टॉप सोलर (PM सूर्य घर)</strong>
+          <div style="font-size:0.75rem;color:#a7f3d0;">ऑन-ग्रिड नेट-मीटरिंग • कॉमन लोड बचत</div>
+        </div>
+        <button type="button" id="editSolarBtn" onclick="editSolar()" class="action-btn" style="display:none;background:#fbbf24;color:#111827;">✏️ अपडेट</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;">
+        <div style="background:rgba(255,255,255,0.12);padding:8px;border-radius:10px;"><small style="color:#d1fae5;font-size:0.7rem;">मासिक यूनिट</small><div id="solarUnitsTxt" style="font-weight:800;">340 kWh</div></div>
+        <div style="background:rgba(255,255,255,0.12);padding:8px;border-radius:10px;"><small style="color:#d1fae5;font-size:0.7rem;">दर (₹/यूनिट)</small><div id="solarRateTxt" style="font-weight:800;">₹7</div></div>
+        <div style="background:rgba(255,255,255,0.18);padding:8px;border-radius:10px;"><small style="color:#fef08a;font-size:0.7rem;">कुल बचत</small><div id="solarSaveTxt" style="font-weight:800;color:#fde047;">₹2,380</div></div>
+      </div>
+    </div>
+
+    <div class="motor-card" style="background:#eff6ff;border-color:#bfdbfe;">
+      <strong style="color:#1e3a8a;">💧 पानी सप्लाई व वॉल्व नियम</strong>
+      <div style="font-size:0.84rem;color:#1f2937;margin-top:4px;">🌅 सुबह: <b>7:00 AM – 9:00 AM</b> | 🌇 शाम: <b>6:00 PM – 8:00 PM</b><br>⚠️ पानी भरने के बाद मेन वॉल्व व नल तुरंत बंद करें।</div>
+    </div>
+
+    <div style="background:#fefce8;border:1px solid #fde047;border-radius:12px;padding:12px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#854d0e;">📢 बिल्डिंग नोटिस बोर्ड</strong>
+        <button type="button" id="editNoticeBtn" onclick="editNotice()" class="action-btn" style="display:none;background:#ca8a04;color:#fff;">✏️ बदलें</button>
+      </div>
+      <p id="noticeText" style="font-size:0.85rem;color:#374151;margin:8px 0 0;line-height:1.5;">कृपया सभी निवासी प्रत्येक माह की 10 तारीख़ तक अपना मेंटेनेंस शुल्क जमा करें।</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>📒 मासिक खर्च खाता (Expense Ledger)</strong>
+      <strong id="expTotalBadge" style="color:#dc2626;">कुल: ₹0</strong>
+    </div>
+    <div id="expenseList"></div>
+  </div>
+
+  <div id="tabCalc" class="panel">
+    <h3 style="margin-top:0;">🧮 रीडिंग व खर्च कैलकुलेटर</h3>
+    <div class="form-row"><label>निवासी चुनें</label><select id="calcSelect"></select></div>
+    <div class="form-row"><label>पिछली रीडिंग</label><input type="number" id="prevR" placeholder="100"></div>
+    <div class="form-row"><label>वर्तमान रीडिंग</label><input type="number" id="currR" placeholder="145"></div>
+    <div class="form-row"><label>प्रति यूनिट दर (₹)</label><input type="number" id="rateR" value="10"></div>
+    <div class="form-row"><label>रिपेयर / फिक्स चार्ज (₹)</label><input type="number" id="fixR" value="200"></div>
+    <button type="button" class="btn-primary" onclick="calcBill()">बिल कैलकुलेट करें</button>
+    <div id="calcOut" style="display:none;margin-top:12px;padding:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;line-height:1.6;"></div>
+  </div>
+
+  <div id="tabContact" class="panel">
+    <h3 style="margin-top:0;">विष्णु दत्त तिवारी (मेंटेनेंस व्यवस्थापक)</h3>
+    <p style="font-size:0.85rem;color:#4b5563;">फ्लैट नं. 01, देवा अपार्टमेंट, हनुमान विहार, सेक्टर 49, नोएडा</p>
+    <p>📞 मोबाइल: <a href="tel:+919891357562" style="font-weight:800;color:#059669;">9891357562</a></p>
+    <p>💳 UPI ID: <strong style="color:#1d4ed8;">9891357562@ptsbi</strong></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+      <a href="tel:+919891357562" class="action-btn" style="background:#2563eb;color:#fff;padding:10px 14px;">📞 कॉल करें</a>
+      <a href="https://wa.me/919891357562" target="_blank" class="action-btn" style="background:#16a34a;color:#fff;padding:10px 14px;">💬 WhatsApp</a>
+      <a href="upi://pay?pa=9891357562@ptsbi&pn=Vishnu%20Datt%20Tiwari&cu=INR" class="action-btn" style="background:#059669;color:#fff;padding:10px 14px;">💸 UPI Pay</a>
+    </div>
+    <div style="text-align:center;background:#f9fafb;padding:12px;border-radius:10px;border:1px solid #e5e7eb;">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi%3A%2F%2Fpay%3Fpa%3D9891357562%40ptsbi%26pn%3DVishnu%2520Datt%2520Tiwari%26cu%3DINR" alt="UPI QR">
+      <div style="font-size:0.78rem;color:#6b7280;margin-top:4px;">स्कैन करके पेमेंट करें • इमरजेंसी: 112 / 100 / 108</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+var months=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],isAdmin=false,db=null;
+var billMonth=localStorage.getItem("dev_m")||"दिसंबर 2026";
+var noticeMsg=localStorage.getItem("dev_notice")||"कृपया सभी निवासी प्रत्येक माह की 10 तारीख़ तक अपना मेंटेनेंस शुल्क जमा करें।";
+var customTyohar=JSON.parse(localStorage.getItem("dev_tyohar"))||{date:"",text:""};
+var waterAlert=JSON.parse(localStorage.getItem("dev_water"))||{emergency:false,msg:"",pledges:0};
+var solarData=JSON.parse(localStorage.getItem("dev_solar"))||{units:340,rate:7};
+var expenses=JSON.parse(localStorage.getItem("dev_exp"))||[{title:"सफ़ाई व कॉमन मेंटेनेंस",amt:1500,date:"01 दिसंबर"}];
+var data=JSON.parse(localStorage.getItem("dev_res"))||[
+  {flat:"F-01",name:"विष्णु दत्त तिवारी",phone:"9891357562",amt:591,paid:false},
+  {flat:"F-02",name:"बलराम जी (B.S. Chauhan)",phone:"",amt:482,paid:false},
+  {flat:"F-03",name:"अंकुर श्रीवास्तव",phone:"",amt:482,paid:true},
+  {flat:"F-04",name:"सुमित सिंह",phone:"",amt:482,paid:false},
+  {flat:"F-05",name:"अनुज राय",phone:"",amt:591,paid:false},
+  {flat:"F-06",name:"अंकित पांडे",phone:"",amt:941,paid:false},
+  {flat:"F-07",name:"दीक्षित जी",phone:"",amt:591,paid:false},
+  {flat:"F-08",name:"राजेंद्र गोसाई",phone:"",amt:591,paid:false},
+  {flat:"F-09",name:"सचिन ठाकुर",phone:"",amt:591,paid:false},
+  {flat:"F-10",name:"मुकेश रावत",phone:"",amt:591,paid:false},
+  {flat:"F-11",name:"अलीमुद्दीन हुसैन",phone:"",amt:591,paid:false}
+];
+var tyoharList={"12-08":"🚩 मार्गशीर्ष अमावस्या","12-10":"🌙 चंद्र दर्शन / शुभ गुरुवार","12-14":"🐘 विनायक चतुर्थी व्रत","12-15":"🔱 विवाह पंचमी","12-20":"🙏 मोक्षदा एकादशी / गीता जयंती","12-23":"🌕 मार्गशीर्ष पूर्णिमा","12-25":"🎄 क्रिसमस / सुशासन दिवस","01-01":"🎉 नव वर्ष 2027 की हार्दिक शुभकामनाएँ!","01-14":"🪁 मकर संक्रांति / खिचड़ी पर्व","01-26":"🇮🇳 गणतंत्र दिवस","02-11":"📚 बसंत पंचमी","03-06":"🔱 महाशिवरात्रि","03-23":"🎨 होली (धुलेंडी)","04-07":"🏹 श्री राम नवमी","04-13":"🚩 हनुमान जन्मोत्सव","08-15":"🇮🇳 स्वतंत्रता दिवस","08-27":"🧶 रक्षाबंधन","09-04":"🦚 श्री कृष्ण जन्माष्टमी","10-20":"🏹 विजयादशमी (दशहरा)","11-08":"🪔 दीपावली महापर्व","11-14":"☀️ छठ महापर्व"};
+var dailyQuotes=["🙏 स्वच्छ देवा अपार्टमेंट, स्वस्थ परिवार — गंदगी न फैलाएँ।","💧 जल ही जीवन है — टंकी भरने पर मोटर व नल तुरंत बंद करें।","☀️ सौर ऊर्जा अपनाएँ — बिजली बचाएँ, खर्च घटाएँ।","🤝 आपसी सहयोग से ही अपार्टमेंट परिवार बनता है।"];
+function updateTyoharBanner(){var d=new Date(),mm=String(d.getMonth()+1).padStart(2,"0"),dd=String(d.getDate()).padStart(2,"0"),key=mm+"-"+dd,todayStr=d.getFullYear()+"-"+key,b=document.getElementById("tyoharBigText"),s=document.getElementById("tyoharSubText");if(customTyohar.date===todayStr&&customTyohar.text){b.innerText=customTyohar.text;s.innerText="📅 आज: "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();return;}if(tyoharList[key]){b.innerText=tyoharList[key];s.innerText="✨ देवा अपार्टमेंट परिवार की ओर से हार्दिक शुभकामनाएँ!";}else{var days=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];b.innerText="📅 शुभ "+days[d.getDay()]+" • "+d.getDate()+" "+months[d.getMonth()];s.innerText=dailyQuotes[d.getDate()%dailyQuotes.length];}}
+function editTyohar(){if(!isAdmin)return;var d=new Date(),todayStr=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),t=prompt("आज का त्योहार संदेश लिखें:",document.getElementById("tyoharBigText").innerText);if(t!==null&&t.trim()){customTyohar={date:todayStr,text:t.trim()};saveAll();updateTyoharBanner();}}
+function drawWaterBanner(){var c=document.getElementById("waterWarnCard"),t=document.getElementById("waterWarnText"),p=document.getElementById("pledgeCountTxt");if(waterAlert.emergency){c.style.background="#fef2f2";c.style.borderColor="#dc2626";t.style.color="#991b1b";t.innerText=waterAlert.msg||"🚨 इमरजेंसी: किसी फ्लैट का नल या वॉल्व खुला है, कृपया तुरंत बंद करें!";}else{c.style.background="#eff6ff";c.style.borderColor="#3b82f6";t.style.color="#1e40af";t.innerText="कृपया उपयोग के तुरंत बाद नल व मेन वॉल्व अच्छी तरह बंद करें। खुला नल या टपकता फ़्लश टैंक पूरी बिल्डिंग का पानी ख़त्म कर देता है। स्वच्छ देवा अपार्टमेंट, स्वस्थ परिवार!";}p.innerText="सहयोग: "+(waterAlert.pledges||0)+" / 11 फ्लैट";}
+function toggleWaterEmergency(){if(!isAdmin)return;if(!waterAlert.emergency){var m=prompt("इमरजेंसी पानी चेतावनी लिखें:","🚨 इमरजेंसी: किसी फ्लैट का नल या वॉल्व खुला है, कृपया तुरंत जांच कर बंद करें!");if(m===null)return;waterAlert.emergency=true;waterAlert.msg=m.trim();}else{waterAlert.emergency=false;}saveAll();drawWaterBanner();}
+function pledgeWaterCheck(){if(localStorage.getItem("dev_pledged_today")===new Date().toDateString()){alert("✅ आपने आज के लिए जल संरक्षण जांच दर्ज कर दी है, धन्यवाद!");return;}waterAlert.pledges=Math.min(11,(waterAlert.pledges||0)+1);localStorage.setItem("dev_pledged_today",new Date().toDateString());saveAll();drawWaterBanner();alert("🙏 धन्यवाद! पानी बचाने में सहयोग के लिए आभार।");}
+try{firebase.initializeApp({apiKey:"AIzaSyB4am9oHjk-oJIKtHBMMdABcpakYleUZog",authDomain:"dev-apartment-noida.firebaseapp.com",projectId:"dev-apartment-noida"});db=firebase.firestore();db.collection("apartment_controls").doc("billing_data").onSnapshot(function(doc){if(doc.exists){var v=doc.data();if(Array.isArray(v.residents))data=v.residents;if(v.month)billMonth=v.month;if(v.notice)noticeMsg=v.notice;if(v.tyohar)customTyohar=v.tyohar;if(v.water)waterAlert=v.water;if(v.solar)solarData=v.solar;if(Array.isArray(v.expenses))expenses=v.expenses;drawList();drawExpenses();updateTyoharBanner();drawWaterBanner();}});}catch(e){}
+function updateTime(){var d=new Date(),day=d.getDate(),m=months[d.getMonth()];document.getElementById("clockTime").innerText=d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).toUpperCase();document.getElementById("clockDate").innerText=day+" "+m+" "+d.getFullYear();document.getElementById("alertBox").innerHTML=(day>=1&&day<=10)?"🔔 <b>मेंटेनेंस अलर्ट (1–10 तारीख़):</b> आज "+day+" "+m+" है। कृपया 10 तारीख़ तक बिल जमा करें।":"⚠️ <b>बकाया सूचना:</b> आज "+day+" "+m+" है। बकाया निवासी शीघ्र भुगतान करें।";updateTyoharBanner();}
+setInterval(updateTime,1000);updateTime();
+function showTab(id,btn){document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active");});document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});document.getElementById(id).classList.add("active");btn.classList.add("active");}
+function togglePin(){if(isAdmin){isAdmin=false;document.getElementById("adminBtn").innerText="🔒 Admin";document.getElementById("lockStatus").innerText="👁️ View Only";["adminTools","editNoticeBtn","editSolarBtn","editTyoharBtn","toggleRedWarnBtn"].forEach(function(id){document.getElementById(id).style.display="none";});drawList();drawExpenses();return;}var box=document.getElementById("pinBox");box.style.display=(box.style.display==="flex")?"none":"flex";}
+function checkPin(){if(document.getElementById("pinInput").value.trim()==="4427"){isAdmin=true;document.getElementById("pinBox").style.display="none";document.getElementById("adminBtn").innerText="🔓 Logout";document.getElementById("lockStatus").innerText="✅ Admin Unlocked";document.getElementById("adminTools").style.display="flex";["editNoticeBtn","editSolarBtn","editTyoharBtn","toggleRedWarnBtn"].forEach(function(id){document.getElementById(id).style.display="inline-block";});drawList();drawExpenses();}else{alert("गलत PIN! 4427 डालें।");}}
+function saveAll(){localStorage.setItem("dev_res",JSON.stringify(data));localStorage.setItem("dev_m",billMonth);localStorage.setItem("dev_notice",noticeMsg);localStorage.setItem("dev_tyohar",JSON.stringify(customTyohar));localStorage.setItem("dev_water",JSON.stringify(waterAlert));localStorage.setItem("dev_solar",JSON.stringify(solarData));localStorage.setItem("dev_exp",JSON.stringify(expenses));if(db){db.collection("apartment_controls").doc("billing_data").set({month:billMonth,notice:noticeMsg,tyohar:customTyohar,water:waterAlert,solar:solarData,residents:data,expenses:expenses},{merge:true});}}
+function scanReceipt(event){var file=event.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(e){document.getElementById("scanPreview").src=e.target.result;document.getElementById("scanPreviewBox").style.display="block";};reader.readAsDataURL(file);var st=document.getElementById("scanStatus");st.style.display="block";st.style.background="#fef3c7";st.style.color="#92400e";st.innerText="⏳ रसीद स्कैन हो रही है, कृपया 5–10 सेकंड रुकें...";Tesseract.recognize(file,"eng").then(function(res){var text=res.data.text||"",amt=0,m=text.match(/(?:total|net\s*amount|payable|grand\s*total|amount|rs\.?|₹)\s*[:\-]?\s*([0-9,]+(?:\.[0-9]{1,2})?)/i);if(m){amt=Math.round(parseFloat(m[1].replace(/,/g,"")));}else{var nums=(text.match(/\b[0-9]{2,6}(?:\.[0-9]{1,2})?\b/g)||[]).map(Number).filter(function(n){return n>=50&&n<=200000;});if(nums.length)amt=Math.round(Math.max.apply(null,nums));}if(!document.getElementById("scanTitle").value)document.getElementById("scanTitle").value=/uppcl|pvvnl|electricity|power/i.test(text)?"कॉमन बिजली बिल (PVVNL)":"स्कैन किया गया बिल";if(amt>0)document.getElementById("scanAmount").value=amt;st.style.background="#dcfce7";st.style.color="#166534";st.innerText=amt>0?"✅ स्कैन पूरा! राशि ₹"+amt+" पहचानी गई।":"⚠️ राशि साफ़ नहीं दिखी, कृपया नीचे लिख दें।";}).catch(function(){st.style.background="#fee2e2";st.style.color="#991b1b";st.innerText="❌ स्कैन नहीं हो पाया, कृपया राशि नीचे लिखें।";});}
+function saveScannedExpense(alsoSplit){if(!isAdmin){alert("सेव करने के लिए पहले ऊपर Admin दबाकर PIN (4427) डालें।");togglePin();return;}var title=document.getElementById("scanTitle").value.trim()||"अन्य बिल्डिंग खर्च",amt=parseFloat(document.getElementById("scanAmount").value)||0;if(amt<=0){alert("कृपया सही राशि (₹) लिखें।");return;}var d=new Date();expenses.unshift({title:title,amt:amt,date:d.getDate()+" "+months[d.getMonth()]});if(alsoSplit){var per=Math.ceil(amt/data.length);if(confirm("खर्च जुड़ गया। क्या सभी 11 फ्लैट्स में प्रति फ्लैट ₹"+per+" सेट करें?"))data.forEach(function(r){r.amt=per;});}saveAll();drawExpenses();drawList();document.getElementById("scanTitle").value="";document.getElementById("scanAmount").value="";alert("✅ खर्च खाते में जुड़ गया!");}
+function delExpense(i){if(isAdmin&&confirm("हटाएं?")){expenses.splice(i,1);saveAll();drawExpenses();}}
+function editSolar(){if(!isAdmin)return;var u=prompt("सोलर यूनिट (kWh):",solarData.units);if(u===null)return;var r=prompt("दर (₹/यूनिट):",solarData.rate);if(r===null)return;solarData={units:parseFloat(u)||0,rate:parseFloat(r)||7};saveAll();drawExpenses();}
+function drawExpenses(){var u=solarData.units||0,r=solarData.rate||7,s=Math.round(u*r);document.getElementById("solarUnitsTxt").innerText=u+" kWh";document.getElementById("solarRateTxt").innerText="₹"+r;document.getElementById("solarSaveTxt").innerText="₹"+s.toLocaleString("en-IN");document.getElementById("headerSolarSave").innerText="₹"+s.toLocaleString("en-IN")+" / माह";document.getElementById("noticeText").innerText=noticeMsg;var box=document.getElementById("expenseList"),tot=0;box.innerHTML="";expenses.forEach(function(e,i){tot+=e.amt;var del=isAdmin?" <button type='button' onclick='delExpense("+i+")' class='action-btn' style='background:#dc2626;color:#fff;padding:3px 7px;'>✕</button>":"";box.innerHTML+="<div class='res-item'><div><b>"+e.title+"</b><div style='font-size:0.75rem;color:#6b7280;'>तारीख़: "+e.date+"</div></div><div><b style='color:#dc2626;'>₹"+e.amt+"</b>"+del+"</div></div>";});document.getElementById("expTotalBadge").innerText="कुल: ₹"+tot;}
+function editNotice(){if(!isAdmin)return;var n=prompt("नया नोटिस लिखें:",noticeMsg);if(n!==null&&n.trim()){noticeMsg=n.trim();saveAll();drawExpenses();}}
+function addPhoneQuick(idx){var r=data[idx],p=prompt(r.name+" ("+r.flat+") का 10 अंकों का मोबाइल नंबर डालें:");if(!p)return;var clean=p.replace(/\D/g,"").slice(-10);if(clean.length<10){alert("कृपया सही 10 अंकों का नंबर डालें।");return;}data[idx].phone=clean;saveAll();drawList();window.location.href="tel:+91"+clean;}
+function toggleStatus(idx){data[idx].paid=!data[idx].paid;saveAll();drawList();}
+function editItem(idx){var r=data[idx],n=prompt("नाम:",r.name);if(n===null)return;var a=prompt("बिल राशि (₹):",r.amt);if(a===null)return;var p=prompt("मोबाइल नंबर:",r.phone||"");if(p===null)return;data[idx]={flat:r.flat,name:n.trim()||r.name,amt:parseFloat(a)||0,phone:p.replace(/\D/g,"").slice(-10),paid:r.paid};saveAll();drawList();}
+function splitAll(){var t=parseFloat(prompt("कुल खर्च (₹):","3200"));if(!t||t<=0)return;var per=Math.ceil(t/data.length);if(confirm("हर फ्लैट के लिए ₹"+per+" सेट करें?")){data.forEach(function(r){r.amt=per;});saveAll();drawList();}}
+function newMonth(){var d=new Date(),m=prompt("नए महीने का नाम:",months[d.getMonth()]+" "+d.getFullYear());if(m&&confirm(m+" के लिए सभी को बकाया करें?")){billMon
