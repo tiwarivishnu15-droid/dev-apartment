@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>देवा अपार्टमेंट | सेक्टर 49, नोएडा</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:30px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:16px;border-radius:0 0 22px 22px}
+.wrap{max-width:640px;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 12px;border-radius:10px;border:none;font-weight:700;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;text-align:center}
+.stat{background:rgba(255,255,255,.12);padding:9px 8px;border-radius:12px}
+.box{background:#fff;border-radius:16px;padding:14px;margin:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs{display:flex;gap:6px;margin:10px 12px;overflow-x:auto}
+.tab{background:#fff;border:1px solid #cbd5e1;padding:9px 12px;border-radius:10px;font-weight:700;font-size:.8rem;white-space:nowrap;cursor:pointer}
+.tab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.panel{display:none}.panel.active{display:block}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;text-align:center}
+.kpi div{background:#f8fafc;padding:8px;border-radius:10px;border:1px solid #e2e8f0}
+.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.item.paid{background:#f0fdf4;border-color:#bbf7d0}
+.call{width:28px;height:28px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:none;cursor:pointer;margin-left:5px}
+input,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:9px;margin:4px 0 10px;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="row">
+    <div><h2 style="margin:0;font-size:1.2rem">🏢 देवा अपार्टमेंट</h2><small style="color:#cbd5e1">हनुमान विहार, सेक्टर 49, नोएडा (11 फ्लैट्स)</small></div>
+    <div><a href="tel:+919891357562" class="btn" style="background:#10b981;color:#fff">📞 कॉल</a> <button type="button" id="admBtn" class="btn" style="background:#fbbf24;color:#111" onclick="togglePin()">🔒 Admin</button></div>
+  </div>
+  <div id="pinBox" style="display:none;margin-top:10px;gap:6px"><input type="tel" id="pinIn" maxlength="4" placeholder="PIN (4427)" style="margin:0;text-align:center"><button type="button" class="btn" style="background:#10b981;color:#fff" onclick="checkPin()">Unlock</button></div>
+  <div class="stats">
+    <div class="stat"><small style="color:#93c5fd">🕒 लाइव समय</small><div id="clk" style="font-weight:800;font-size:1.05rem">--:--</div><small id="dt">--</small></div>
+    <div class="stat"><small style="color:#7dd3fc">🌡️ नोएडा मौसम</small><div id="tmp" style="font-weight:800;font-size:1.05rem">--°C</div><small id="wdesc">तापमान</small></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div id="mAlert" class="box" style="background:#fef3c7;color:#78350f;font-size:.82rem;font-weight:700"></div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" onclick="tab('p1',this)">🧾 बिल (11)</button>
+    <button type="button" class="tab" onclick="tab('p2',this)">📒 खर्च व नोटिस</button>
+    <button type="button" class="tab" onclick="tab('p3',this)">🧮 कैलकुलेटर</button>
+    <button type="button" class="tab" onclick="tab('p4',this)">📞 UPI व संपर्क</button>
+  </div>
+
+  <div id="p1" class="box panel active">
+    <div class="row" style="margin-bottom:10px">
+      <div><strong id="mLbl">दिसंबर 2026</strong> • <small id="stLbl" style="color:#b45309;font-weight:700">👁️ View Only</small></div>
+      <div id="admTools" style="display:none;gap:5px"><button type="button" class="btn" style="background:#059669;color:#fff" onclick="splitAll()">⚙️ बराबर बाँटें</button><button type="button" class="btn" style="background:#d97706;color:#fff" onclick="newMonth()">🔄 नया माह</button></div>
+    </div>
+    <div class="kpi"><div><small>कुल बिल</small><b id="sTot">₹0</b></div><div><small>जमा</small><b id="sPd" style="color:#059669">₹0</b></div><div><small>बकाया</small><b id="sDu" style="color:#e11d48">₹0</b></div></div>
+    <div id="list"></div>
+  </div>
+
+  <div id="p2" class="box panel">
+    <div class="row"><strong>📢 नोटिस:</strong><button type="button" id="nBtn" class="btn" style="display:none;background:#fbbf24" onclick="editNotice()">✏️</button></div>
+    <p id="nTxt" style="font-size:.85rem;margin:4px 0 12px"></p>
+    <div id="expAddBox" style="display:none;background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:10px">
+      <input type="text" id="eTitle" placeholder="खर्च का नाम (जैसे: बिजली बिल / सफ़ाई)">
+      <input type="number" id="eAmt" placeholder="राशि (₹)">
+      <button type="button" class="btn" style="background:#2563eb;color:#fff;width:100%;justify-content:center" onclick="addExp()">➕ खर्च जोड़ें</button>
+    </div>
+    <div class="row" style="margin-bottom:8px"><strong>📒 मासिक खर्च खाता</strong><b id="eTot" style="color:#e11d48">कुल: ₹0</b></div>
+    <div id="eList"></div>
+  </div>
+
+  <div id="p3" class="box panel">
+    <strong>🧮 मीटर रीडिंग कैलकुलेटर</strong>
+    <select id="cSel"></select>
+    <input type="number" id="r1" placeholder="पिछली रीडिंग">
+    <input type="number" id="r2" placeholder="वर्तमान रीडिंग">
+    <input type="number" id="rt" value="10" placeholder="दर (₹/यूनिट)">
+    <input type="number" id="fx" value="200" placeholder="फिक्स चार्ज (₹)">
+    <button type="button" class="btn" style="background:#2563eb;color:#fff;width:100%;justify-content:center" onclick="calc()">कैलकुलेट करें</button>
+    <div id="cOut" style="display:none;margin-top:10px;padding:10px;background:#eff6ff;border-radius:10px"></div>
+  </div>
+
+  <div id="p4" class="box panel">
+    <strong>विष्णु दत्त तिवारी (मेंटेनेंस व्यवस्थापक)</strong>
+    <p style="font-size:.85rem">📞 <a href="tel:+919891357562">9891357562</a> • 💳 <b>9891357562@ptsbi</b></p>
+    <a href="upi://pay?pa=9891357562@ptsbi&pn=Vishnu%20Datt%20Tiwari&cu=INR" class="btn" style="background:#059669;color:#fff">💸 Direct UPI Pay</a>
+    <div style="text-align:center;margin-top:12px"><img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi%3A%2F%2Fpay%3Fpa%3D9891357562%40ptsbi%26pn%3DVishnu%2520Datt%2520Tiwari%26cu%3DINR" alt="QR"></div>
+  </div>
+      </div>
+      
