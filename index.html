@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>देवा अपार्टमेंट | सेक्टर 49, नोएडा</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    .hero {
+      background: radial-gradient(circle at top right, #1e40af, #0f172a 70%);
+      color: #fff;
+      padding: 18px 16px 26px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    }
+    .hero-inner { max-width: 680px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; color: #bae6fd; font-weight: 700;
+    }
+    .hero h1 { margin: 6px 0 2px; font-size: 1.32rem; font-weight: 900; letter-spacing: -0.2px; }
+    .hero .addr { margin: 0; font-size: 0.78rem; color: #cbd5e1; }
+    .top-actions { display: flex; gap: 8px; }
+    .pill-btn {
+      padding: 9px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 800;
+      text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.15s ease;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-call { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.35); }
+    .pill-admin { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #111827; box-shadow: 0 4px 12px rgba(245,158,11,0.35); }
+
+    .pin-drawer {
+      display: none; gap: 8px; margin-top: 14px;
+      background: rgba(255,255,255,0.12); padding: 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .pin-drawer input {
+      flex: 1; padding: 10px 12px; border-radius: 10px; border: none;
+      font-weight: 800; font-size: 0.95rem; text-align: center; letter-spacing: 2px;
+    }
+
+    .glass-strip {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-top: 16px;
+    }
+    .glass-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .glass-label { font-size: 0.72rem; color: #93c5fd; font-weight: 700; }
+    .glass-val { font-size: 1.32rem; font-weight: 900; margin-top: 2px; color: #fff; }
+    .glass-sub { font-size: 0.74rem; color: #e2e8f0; margin-top: 2px; }
+
+    .container { max-width: 680px; margin: -12px auto 0; padding: 0 14px; }
+
+    .tyohar-card {
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: #fff; border-radius: 18px; padding: 15px 16px; margin-bottom: 12px;
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.25);
+      border: 1px solid rgba(255,255,255,0.25);
+      position: relative; overflow: hidden;
+    }
+    .tyohar-tag { font-size: 0.75rem; font-weight: 800; color: #ffedd5; text-transform: uppercase; letter-spacing: 0.5px; }
+    .tyohar-big { font-size: 1.35rem; font-weight: 900; line-height: 1.35; margin-top: 5px; }
+    .tyohar-sub { font-size: 0.8rem; color: #fed7aa; margin-top: 4px; font-weight: 600; }
+
+    .water-card {
+      background: #ffffff; border-radius: 18px; padding: 14px 16px; margin-bottom: 12px;
+      border: 1px solid #bae6fd; box-shadow: var(--shadow);
+      border-left: 6px solid #0284c7;
+    }
+    .water-card.emergency {
+      background: #fff1f2; border-color: #fda4af; border-left-color: #e11d48;
+    }
+    .water-title { font-size: 0.96rem; font-weight: 900; color: #0369a1; display: flex; justify-content: space-between; align-items: center; }
+    .water-card.emergency .water-title { color: #be123c; }
+    .water-body { font-size: 0.88rem; font-weight: 600; color: #1e293b; margin-top: 6px; line-height: 1.5; }
+    .water-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; flex-wrap: wrap; }
+    .pledge-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; border: none;
+      border-radius: 10px; padding: 8px 13px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .pledge-pill { background: #e0f2fe; color: #0369a1; padding: 5px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
+
+    .due-strip {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 1px solid #f59e0b; border-radius: 14px; padding: 10px 14px;
+      font-size: 0.82rem; color: #78350f; margin-bottom: 14px; font-weight: 600;
+    }
+
+    .nav-wrap {
+      display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: #fff; border: 1px solid var(--border); color: #475569;
+      padding: 10px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 800;
+      white-space: nowrap; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      transition: all 0.15s ease;
+    }
+    .nav-tab.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card-box {
+      background: var(--card); border-radius: 18px; padding: 16px;
+      box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 14px;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .kpi { border-radius: 14px; padding: 10px 8px; text-align: center; border: 1px solid var(--border); background: #f8fafc; }
+    .kpi.paid { background: #ecfdf5; border-color: #a7f3d0; }
+    .kpi.due { background: #fff1f2; border-color: #fecdd3; }
+    .kpi small { font-size: 0.72rem; font-weight: 700; color: var(--muted); display: block; }
+    .kpi strong { font-size: 1.05rem; font-weight: 900; margin-top: 2px; display: block; }
+
+    .res-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
+    .res-card.is-paid { background: #f0fdf4; border-color: #bbf7d0; }
+    .flat-chip {
+      background: #1e293b; color: #fff; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 7px; display: inline-block;
+    }
+    .res-name { font-size: 0.96rem; font-weight: 800; color: #0f172a; margin-left: 4px; }
+    .call-circle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%; margin-left: 6px;
+      background: #dbeafe; color: #1d4ed8; text-decoration: none; font-size: 0.88rem;
+      border: none; cursor: pointer; vertical-align: middle;
+    }
+    .call-circle.empty { background: #f1f5f9; color: #64748b; border: 1px dashed #94a3b8; }
+    .amt-row { margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+    .amt-val { font-size: 1.05rem; font-weight: 900; color: #0f172a; }
+    .st-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+    .st-paid { background: #dcfce7; color: #166534; }
+    .st-due { background: #fee2e2; color: #991b1b; }
+
+    .btn-sm {
+      padding: 7px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
+      text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-upi { background: #2563eb; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #111827; }
+    .btn-red { background: #e11d48; color: #fff; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 800; color: #334155; margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      font-size: 0.95rem; background: #f8fafc;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #2563eb; background: #fff; }
+    .cta-btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: none; font-size: 0.92rem;
+      font-weight: 800; cursor: pointer; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+    }
+    .cta-green { background: linear-gradient(135deg, #10b981, #059669); }
+
+    .solar-banner {
+      background: linear-gradient(135deg, #064e3b, #047857); color: #fff;
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 10px 20px rgba(4, 120, 87, 0.22);
+    }
+    .solar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; text-align: center; }
+    .solar-cell { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px 6px; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="top-bar">
+      <div>
+        <span class="brand-badge">🏢 सेक्टर 49, नोएडा • 11 फ्लैट्स</span>
+        <h1>देवा अपार्टमेंट पोर्टल</h1>
+        <p class="addr">गली नं. 3, हनुमान विहार, बरौला</p>
+      </div>
+      <div class="top-actions">
+        <a href="tel:+919891357562" class="pill-btn pill-call">📞 कॉल</a>
+        <button type="button" id="adminBtn" class="pill-btn pill-admin" onclick="togglePin()">🔒 Admin</button>
+      </div>
+    </div>
+
+    <div id="pinBox" class="pin-drawer">
+      <input type="tel" id="pinInput" maxlength="6" placeholder="PIN (4427)">
+      <button type="button" onclick="checkPin()" class="pill-btn pill-call">Unlock</button>
+      <button type="button" onclick="togglePin()" class="pill-btn" style="background:#e2e8f0;color:#0f172a;">✕</button>
+    </div>
+
+    <div class="glass-strip">
+      <div class="glass-box">
+        <div class="glass-label">🕒 लाइव समय (Noida)</div>
+        <div id="clockTime" class="glass-val">--:--:--</div>
+        <div id="clockDate" class="glass-sub">--</div>
+      </div>
+      <div class="glass-box" style="text-align:right;">
+        <div class="glass-label" style="color:#fde68a;">☀️ 3 kW सोलर बचत</div>
+        <div id="headerSolarSave" class="glass-val" style="color:#6ee7b7;">₹2,380</div>
+        <div class="glass-sub">PM सूर्य घर • प्रति माह</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tyohar-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tyohar-tag">🪔 आज का त्योहार / विशेष दिवस</span>
+      <button type="button" id="editTyoharBtn" onclick="editTyohar()" class="btn-sm" style="display:none;background:#fef08a;color:#7c2d12;padding:4px 9px;">✏️ बदलें</button>
+    </div>
+    <div id="tyoharBigText" class="tyohar-big">शुभ बुधवार • 9 दिसंबर</div>
+    <div id="tyoharSubText" class="tyohar-sub">🙏 स्वच्छ देवा अपार्टमेंट, स्वस्थ परिवार — गंदगी न फैलाएँ।</div>
+  </div>
+
+  <div id="waterWarnCard" class="water-card">
+    <div class="water-title">
+      <span>💧 जल संरक्षण व स्वच्छता चेतावनी</span>
+      <button type="button" id="toggleRedWarnBtn" onclick="toggleWaterEmergency()" class="btn-sm btn-red" style="display:none;padding:4px 9px;">🚨 रेड अलर्ट</button>
+    </div>
+    <div id="waterWarnText" class="water-body">
+      कृपया उपयोग के तुरंत बाद नल व मेन वॉल्व अच्छी तरह बंद करें। खुला नल या टपकता फ़्लश टैंक पूरी बिल्डिंग का पानी ख़त्म कर देता है। स्वच्छ देवा अपार्टमेंट, स्वस्थ परिवार!
+    </div>
+    <div class="water-foot">
+      <button type="button" onclick="pledgeWaterCheck()" class="pledge-btn">✅ मैंने नल व वॉल्व चेक किए</button>
+      <span id="pledgeCountTxt" class="pledge-pill">सहयोग: 0 / 11 फ्लैट</span>
+    </div>
+  </div>
+
+  <div class="due-strip" id="alertBox">🔔 मासिक मेंटेनेंस सूचना लोड हो रही है...</div>
+
+  <div class="nav-wrap">
+    <button type="button" class="nav-tab active" onclick="showTab('tabBill', this)">🧾 मासिक बिल (11)</button>
+    <button type="button" class="nav-tab" onclick="showTab('tabScan', this)">📷 बिल स्कैनर</button>
+    <button type="button" class="nav-tab" onclick="showTab('tabNotice', this)">☀️ सोलर व खर्च</button>
+    <button type="button" class="nav-tab" onclick="showTab('tabCalc', this)">🧮 कैलकुलेटर</button>
+    <button type="button" class="nav-tab" onclick="showTab('tabContact', this)">📞 UPI व संपर्क</button>
+  </div>
+
+  <div id="tabBill" class="panel active">
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong style="font-size:1.05rem;">मासिक मेंटेनेंस खाता</strong><br>
+          <small style="color:#64748b;">माह: <b id="monthLabel" style="color:#0f172a;">दिसंबर 2026</b> • <span id="lockStatus" style="color:#b45309;font-weight:800;">👁️ View Only</span></small>
+        </div>
+        <div id="adminTools" style="display:none;gap:6px;flex-wrap:wrap;">
+          <button type="button" onclick="splitAll()" class="btn-sm" style="background:#059669;color:#fff;">⚙️ बराबर बाँटें</button>
+          <button type="button" onclick="newMonth()" class="btn-sm btn-amber">🔄 नया महीना</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><small>कुल बिल</small><strong id="sumTotal">₹0</strong></div>
+        <div class="kpi paid"><small>जमा (Paid)</small><strong id="sumPaid" style="color:#059669;">₹0</strong></div>
+        <div class="kpi due"><small>बकाया (Due)</small><strong id="sumDue" style="color:#e11d48;">₹0</strong></div>
+      </div>
+
+      <div id="resList"></div>
+    </div>
+  </div>
+
+  <div id="tabScan" class="panel">
+    <div class="card-box">
+      <h3 style="margin:0 0 6px;font-size:1.08rem;">📷 स्मार्ट बिल रसीद स्कैनर</h3>
+      <p style="font-size:0.82rem;color:#475569;margin:0 0 14px;">बिजली बिल, मोटर रिपेयर या सफ़ाई रसीद की फ़ोटो लें—यह अपने आप राशि (₹) पढ़कर खर्च खाते में जोड़ देगा।</p>
+
+      <label for="billPhoto" style="display:block;background:#eff6ff;border:2px dashed #2563eb;border-radius:16px;padding:20px;text-align:center;cursor:pointer;margin-bottom:14px;">
+        <div style="font-size:2rem;">📸</div>
+        <strong style="color:#1d4ed8;font-size:0.95rem;">बिल की फ़ोटो खींचें या चुनें</strong>
+        <div style="font-size:0.76rem;color:#64748b;margin-top:4px;">Camera या Gallery से रसीद अपलोड करें</div>
+        <input type="file" id="billPhoto" accept="image/*" capture="environment" style="display:none;" onchange="scanReceipt(event)">
+      </label>
+
+      <div id="scanPreviewBox" style="display:none;text-align:center;margin-bottom:12px;">
+        <img id="scanPreview" style="max-height:180px;border-radius:12px;border:1px solid #cbd5e1;" alt="Bill">
+      </div>
+
+      <div id="scanStatus" style="display:none;padding:11px;border-radius:12px;background:#fef3c7;color:#92400e;font-size:0.84rem;font-weight:700;margin-bottom:12px;">⏳ स्कैन हो रहा है...</div>
+
+      <div class="field"><label>बिल का विवरण</label><input type="text" id="scanTitle" placeholder="उदा. दिसंबर कॉमन बिजली बिल"></div>
+      <div class="field"><label>स्कैन की गई कुल राशि (₹)</label><input type="number" id="scanAmount" placeholder="0"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        <button type="button" class="cta-btn" onclick="saveScannedExpense(false)">💾 खर्च खाते में जोड़ें</button>
+        <button type="button" class="cta-btn cta-green" onclick="saveScannedExpense(true)">⚡ जोड़ें व 11 फ्लैट बाँटें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tabNotice" class="panel">
+    <div class="solar-banner">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:1.02rem;">☀️ 3 kW रूफ़टॉप सोलर (PM सूर्य घर)</strong>
+          <div style="font-size:0.76rem;color:#a7f3d0;">ऑन-ग्रिड नेट-मीटरिंग • कॉमन लोड बचत</div>
+        </div>
+        <button type="button" id="editSolarBtn" onclick="editSolar()" class="btn-sm btn-amber" style="display:none;">✏️ अपडेट</button>
+      </div>
+      <div class="solar-grid">
+        <div class="solar-cell"><small style="color:#d1fae5;font-size:0.72rem;">मासिक यूनिट</small><div id="solarUnitsTxt" style="font-weight:900;font-size:1.02rem;margin-top:2px;">340 kWh</div></div>
+        <div class="solar-cell"><small style="color:#d1fae5;font-size:0.72rem;">दर (₹/यूनिट)</small><div id="solarRateTxt" style="font-weight:900;font-size:1.02rem;margin-top:2px;">₹7</div></div>
+        <div class="solar-cell" style="background:rgba(255,255,255,0.2);"><small style="color:#fef08a;font-size:0.72rem;">कुल बचत</small><div id="solarSaveTxt" style="font-weight:900;font-size:1.05rem;color:#fde047;margin-top:2px;">₹2,380</div></div>
+      </div>
+    </div>
+
+    <div class="card-box" style="background:#f0f9ff;border-color:#bae6fd;">
+      <strong style="color:#0369a1;font-size:0.96rem;">💧 पानी सप्लाई व वॉल्व नियम</strong>
+      <div style="font-size:0.86rem;color:#1e293b;margin-top:6px;line-height:1.55;">
+        🌅 सुबह: <b>7:00 AM – 9:00 AM</b> &nbsp;|&nbsp; 🌇 शाम: <b>6:00 PM – 8:00 PM</b><br>
+        ⚠️ पानी भरने के बाद मेन वॉल्व व नल तुरंत बंद करें।
+      </div>
+    </div>
+
+    <div class="card-box" style="background:#fefce8;border-color:#fde047;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#854d0e;font-size:0.96rem;">📢 बिल्डिंग नोटिस बोर्ड</strong>
+        <button type="button" id="editNoticeBtn" onclick="editNotice()" class="btn-sm btn-amber" style="display:none;">✏️ बदलें</button>
+      </div>
+      <p id="noticeText" style="font-size:0.88rem;color:#334155;margin:8px 0 0;line-height:1.55;">कृपया सभी निवासी प्रत्येक माह की 10 तारीख़ तक अपना मेंटेनेंस शुल्क जमा करें।</p>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:0.98rem;">📒 मासिक खर्च खाता (Expense Ledger)</strong>
+        <span id="expTotalBadge" style="background:#fee2e2;color:#b91c1c;padding:4px 10px;border-radius:99px;font-size:0.8rem;font-weight:800;">कुल: ₹0</span>
+      </div>
+      <div id="expenseList"></div>
+    </div>
+  </div>
+
+  <div id="tabCalc" class="panel">
+    <div class="card-box">
+      <h3 style="margin:0 0 12px;font-size:1.05rem;">🧮 रीडिंग व खर्च कैलकुलेटर</h3>
+      <div class="field"><label>निवासी चुनें</label><select id="calcSelect"></select></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field"><label>पिछली रीडिंग</label><input type="number" id="prevR" placeholder="100"></div>
+        <div class="field"><label>वर्तमान रीडिंग</label><input type="number" id="cur
