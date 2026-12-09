@@ -1,0 +1,41 @@
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var M=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],adm=false,db=null;
+var bm=localStorage.getItem("dev_m")||"दिसंबर 2026",nt=localStorage.getItem("dev_notice")||"कृपया 10 तारीख़ तक मेंटेनेंस शुल्क जमा करें।";
+var ex=JSON.parse(localStorage.getItem("dev_exp"))||[{title:"सफ़ाई व कॉमन खर्च",amt:1500,date:"01 दिसंबर"}];
+var dt=JSON.parse(localStorage.getItem("dev_res"))||[
+{flat:"F-01",name:"विष्णु दत्त तिवारी",phone:"9891357562",amt:591,paid:false},{flat:"F-02",name:"बलराम जी (B.S. Chauhan)",phone:"",amt:482,paid:false},
+{flat:"F-03",name:"अंकुर श्रीवास्तव",phone:"",amt:482,paid:true},{flat:"F-04",name:"सुमित सिंह",phone:"",amt:482,paid:false},
+{flat:"F-05",name:"पाल जी",phone:"",amt:591,paid:false},{flat:"F-06",name:"अंकित पांडे",phone:"",amt:941,paid:false},
+{flat:"F-07",name:"दीक्षित जी",phone:"",amt:591,paid:false},{flat:"F-08",name:"राजेंद्र गोसाई",phone:"",amt:591,paid:false},
+{flat:"F-09",name:"सचिन ठाकुर",phone:"",amt:591,paid:false},{flat:"F-10",name:"मुकेश रावत",phone:"",amt:591,paid:false},{flat:"F-11",name:"अलीमुद्दीन हुसैन",phone:"",amt:591,paid:false}
+];
+fetch("https://api.open-meteo.com/v1/forecast?latitude=28.57&longitude=77.37&current_weather=true").then(r=>r.json()).then(w=>{if(w.current_weather){var t=Math.round(w.current_weather.temperature);document.getElementById("tmp").innerText=t+"°C";document.getElementById("wdesc").innerText=t<=16?"❄️ ठंड":"🌤️ सामान्य";}}).catch(()=>{});
+try{firebase.initializeApp({apiKey:"AIzaSyB4am9oHjk-oJIKtHBMMdABcpakYleUZog",authDomain:"dev-apartment-noida.firebaseapp.com",projectId:"dev-apartment-noida"});db=firebase.firestore();db.collection("apartment_controls").doc("billing_data").onSnapshot(d=>{if(d.exists){var v=d.data();if(v.residents)dt=v.residents;if(v.month)bm=v.month;if(v.notice)nt=v.notice;if(v.expenses)ex=v.expenses;render();}});}catch(e){}
+function save(){localStorage.setItem("dev_res",JSON.stringify(dt));localStorage.setItem("dev_m",bm);localStorage.setItem("dev_notice",nt);localStorage.setItem("dev_exp",JSON.stringify(ex));if(db)db.collection("apartment_controls").doc("billing_data").set({month:bm,notice:nt,residents:dt,expenses:ex},{merge:true});}
+function tick(){var d=new Date(),day=d.getDate();document.getElementById("clk").innerText=d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true}).toUpperCase();document.getElementById("dt").innerText=day+" "+M[d.getMonth()];document.getElementById("mAlert").innerText=day<=10?"🔔 1–10 तारीख़ अलर्ट: कृपया 10 तारीख़ तक बिल जमा करें।":"⚠️ आज "+day+" "+M[d.getMonth()]+" है। बकाया निवासी शीघ्र जमा करें।";}
+setInterval(tick,1000);tick();
+function tab(id,b){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");b.classList.add("active");}
+function togglePin(){if(adm){adm=false;document.getElementById("admBtn").innerText="🔒 Admin";document.getElementById("stLbl").innerText="👁️ View Only";["admTools","nBtn","expAddBox"].forEach(i=>document.getElementById(i).style.display="none");render();return;}var b=document.getElementById("pinBox");b.style.display=b.style.display==="flex"?"none":"flex";}
+function checkPin(){if(document.getElementById("pinIn").value.trim()==="4427"){adm=true;document.getElementById("pinBox").style.display="none";document.getElementById("admBtn").innerText="🔓 Logout";document.getElementById("stLbl").innerText="✅ Admin";document.getElementById("admTools").style.display="flex";document.getElementById("nBtn").style.display="inline-flex";document.getElementById("expAddBox").style.display="block";render();}else alert("गलत PIN! 4427 डालें।");}
+function addExp(){var t=document.getElementById("eTitle").value.trim(),a=parseFloat(document.getElementById("eAmt").value)||0;if(!t||a<=0)return alert("नाम व राशि लिखें");var d=new Date();ex.unshift({title:t,amt:a,date:d.getDate()+" "+M[d.getMonth()]});document.getElementById("eTitle").value="";document.getElementById("eAmt").value="";save();render();}
+function delExp(i){if(confirm("हटाएं?")){ex.splice(i,1);save();render();}}
+function editNotice(){var n=prompt("नोटिस:",nt);if(n){nt=n.trim();save();render();}}
+function addPh(i){var p=prompt(dt[i].name+" का मोबाइल नंबर:");if(!p)return;var c=p.replace(/\D/g,"").slice(-10);if(c.length<10)return alert("10 अंक डालें");dt[i].phone=c;save();render();location.href="tel:+91"+c;}
+function togSt(i){dt[i].paid=!dt[i].paid;save();render();}
+function edIt(i){var r=dt[i],n=prompt("नाम:",r.name);if(n===null)return;var a=prompt("राशि:",r.amt);if(a===null)return;var p=prompt("मोबाइल:",r.phone||"");if(p===null)return;dt[i]={flat:r.flat,name:n.trim()||r.name,amt:parseFloat(a)||0,phone:p.replace(/\D/g,"").slice(-10),paid:r.paid};save();render();}
+function splitAll(){var t=parseFloat(prompt("कुल खर्च (₹):","3200"));if(!t||t<=0)return;var per=Math.ceil(t/dt.length);if(confirm("प्रति फ्लैट ₹"+per+" सेट करें?")){dt.forEach(r=>r.amt=per);save();render();}}
+function newMonth(){var d=new Date(),m=prompt("नया महीना:",M[d.getMonth()]+" "+d.getFullYear());if(m&&confirm(m+" शुरू करें?")){bm=m.trim();dt.forEach(r=>r.paid=false);save();render();}}
+function calc(){var u=(parseFloat(document.getElementById("r2").value)||0)-(parseFloat(document.getElementById("r1").value)||0),tot=(u*(parseFloat(document.getElementById("rt").value)||0))+(parseFloat(document.getElementById("fx").value)||0),o=document.getElementById("cOut");if(u<0)return alert("रीडिंग गलत है");o.style.display="block";o.innerHTML="खपत: <b>"+u+" यूनिट</b> • कुल राशि: <b>₹"+tot+"</b>";}
+function render(){
+  document.getElementById("nTxt").innerText=nt;document.getElementById("mLbl").innerText=bm;
+  var eb=document.getElementById("eList"),et=0;eb.innerHTML="";ex.forEach((e,i)=>{et+=e.amt;eb.innerHTML+="<div class='item'><div><b>"+e.title+"</b><br><small>"+e.date+"</small></div><div><b>₹"+e.amt+"</b>"+(adm?" <button class='btn' style='background:#e11d48;color:#fff;padding:2px 7px' onclick='delExp("+i+")'>✕</button>":"")+"</div></div>";});document.getElementById("eTot").innerText="कुल: ₹"+et;
+  var lb=document.getElementById("list"),slc=document.getElementById("cSel"),tot=0,pd=0;lb.innerHTML="";slc.innerHTML="";
+  dt.forEach((r,i)=>{tot+=r.amt;if(r.paid)pd+=r.amt;slc.innerHTML+="<option>"+r.name+"</option>";var upi="upi://pay?pa=9891357562@ptsbi&pn=Vishnu%20Datt%20Tiwari&am="+r.amt+"&cu=INR",msg=encodeURIComponent("नमस्ते "+r.name+", देवा अपार्टमेंट का "+bm+" का बिल ₹"+r.amt+" है। UPI: 9891357562@ptsbi"),wurl=r.phone?"https://wa.me/91"+r.phone+"?text="+msg:"https://wa.me/?text="+msg,cl=r.phone?"<a href='tel:+91"+r.phone+"' class='call'>📞</a>":"<button type='button' class='call' style='background:#f1f5f9;color:#64748b' onclick='addPh("+i+")'>📞</button>",ad=adm?" <button class='btn' style='background:#334155;color:#fff' onclick='togSt("+i+")'>"+(r.paid?"Unpaid":"Paid")+"</button> <button class='btn' style='background:#f59e0b' onclick='edIt("+i+")'>✏️</button>":"";lb.innerHTML+="<div class='item "+(r.paid?"paid":"")+"'><div><b style='background:#1e293b;color:#fff;padding:2px 6px;border-radius:5px;font-size:.72rem'>"+r.flat+"</b> <b>"+r.name+"</b>"+cl+"<div style='margin-top:4px'><b>₹"+r.amt+"</b> <small style='font-weight:700;color:"+(r.paid?"#166534":"#991b1b")+"'>"+(r.paid?"✅ जमा":"⏳ बकाया")+"</small></div></div><div>"+(!r.paid?"<a href='"+upi+"' class='btn' style='background:#2563eb;color:#fff'>Pay ₹"+r.amt+"</a> ":"")+"<a href='"+wurl+"' target='_blank' class='btn' style='background:#16a34a;color:#fff'>WhatsApp</a>"+ad+"</div></div>";});
+  document.getElementById("sTot").innerText="₹"+tot;document.getElementById("sPd").innerText="₹"+pd;document.getElementById("sDu").innerText="₹"+(tot-pd);
+}
+render();
+</script>
+</body>
+</html>
