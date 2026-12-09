@@ -1,0 +1,113 @@
+  <div id="tabScan" class="panel">
+    <h3 style="margin-top:0;">📷 स्मार्ट बिल रसीद स्कैनर (Automatic)</h3>
+    <p style="font-size:0.82rem;color:#4b5563;margin-top:0;">बिजली बिल, मोटर रिपेयर या सफ़ाई रसीद की फ़ोटो लें—यह अपने आप राशि (₹) पढ़कर खर्च खाते में जोड़ देगा।</p>
+
+    <label for="billPhoto" style="display:block;background:#eff6ff;border:2px dashed #2563eb;border-radius:14px;padding:18px;text-align:center;cursor:pointer;margin-bottom:12px;">
+      <div style="font-size:1.8rem;">📸</div>
+      <strong style="color:#1d4ed8;">बिल की फ़ोटो खींचें या चुनें</strong>
+      <div style="font-size:0.75rem;color:#6b7280;margin-top:4px;">Camera या Gallery से रसीद अपलोड करें</div>
+      <input type="file" id="billPhoto" accept="image/*" capture="environment" style="display:none;" onchange="scanReceipt(event)">
+    </label>
+
+    <div id="scanPreviewBox" style="display:none;text-align:center;margin-bottom:12px;">
+      <img id="scanPreview" style="max-height:170px;border-radius:10px;border:1px solid #d1d5db;" alt="Bill Preview">
+    </div>
+
+    <div id="scanStatus" style="display:none;padding:10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:0.84rem;font-weight:700;margin-bottom:12px;">⏳ बिल पढ़ा जा रहा है, कृपया 5–10 सेकंड रुकें...</div>
+
+    <div class="form-row"><label>बिल का विवरण (जैसे: कॉमन बिजली बिल / मोटर रिपेयर)</label><input type="text" id="scanTitle" placeholder="उदा. दिसंबर कॉमन बिजली बिल"></div>
+    <div class="form-row"><label>स्कैन की गई कुल राशि (₹)</label><input type="number" id="scanAmount" placeholder="0"></div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button type="button" class="btn-primary" style="flex:1;" onclick="saveScannedExpense(false)">💾 खर्च खाते में जोड़ें</button>
+      <button type="button" class="btn-primary" style="flex:1;background:#059669;" onclick="saveScannedExpense(true)">⚡ जोड़ें और 11 फ्लैट में बाँटें</button>
+    </div>
+
+    <details style="margin-top:12px;font-size:0.78rem;color:#6b7280;">
+      <summary style="cursor:pointer;">स्कैन किया गया पूरा टेक्स्ट देखें</summary>
+      <pre id="rawOcrText" style="white-space:pre-wrap;background:#f3f4f6;padding:8px;border-radius:8px;margin-top:6px;"></pre>
+    </details>
+  </div>
+
+  <div id="tabNotice" class="panel">
+    <div style="background:linear-gradient(135deg,#065f46,#047857);color:#fff;border-radius:14px;padding:14px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:0.98rem;">☀️ 3 kW रूफ़टॉप सोलर (PM सूर्य घर)</strong>
+          <div style="font-size:0.75rem;color:#a7f3d0;">ऑन-ग्रिड नेट-मीटरिंग • कॉमन लोड बचत</div>
+        </div>
+        <button type="button" id="editSolarBtn" onclick="editSolar()" class="action-btn" style="display:none;background:#fbbf24;color:#111827;">✏️ अपडेट</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;">
+        <div style="background:rgba(255,255,255,0.12);padding:8px;border-radius:10px;">
+          <small style="color:#d1fae5;font-size:0.7rem;">मासिक यूनिट</small>
+          <div id="solarUnitsTxt" style="font-weight:800;font-size:1rem;">340 kWh</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);padding:8px;border-radius:10px;">
+          <small style="color:#d1fae5;font-size:0.7rem;">दर (₹/यूनिट)</small>
+          <div id="solarRateTxt" style="font-weight:800;font-size:1rem;">₹7</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.18);padding:8px;border-radius:10px;">
+          <small style="color:#fef08a;font-size:0.7rem;">कुल बचत</small>
+          <div id="solarSaveTxt" style="font-weight:800;font-size:1rem;color:#fde047;">₹2,380</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="motor-card" style="background:#eff6ff;border-color:#bfdbfe;">
+      <div>
+        <strong style="color:#1e3a8a;">💧 पानी सप्लाई व वॉल्व नियम</strong>
+        <div style="font-size:0.84rem;color:#1f2937;margin-top:4px;">🌅 सुबह: <b>7:00 AM – 9:00 AM</b> | 🌇 शाम: <b>6:00 PM – 8:00 PM</b><br>⚠️ पानी भरने के बाद मेन वॉल्व व नल तुरंत बंद करें।</div>
+      </div>
+    </div>
+
+    <div style="background:#fefce8;border:1px solid #fde047;border-radius:12px;padding:12px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#854d0e;">📢 बिल्डिंग नोटिस बोर्ड</strong>
+        <button type="button" id="editNoticeBtn" onclick="editNotice()" class="action-btn" style="display:none;background:#ca8a04;color:#fff;">✏️ बदलें</button>
+      </div>
+      <p id="noticeText" style="font-size:0.85rem;color:#374151;margin:8px 0 0;line-height:1.5;">कृपया सभी निवासी प्रत्येक माह की 10 तारीख़ तक अपना मेंटेनेंस शुल्क जमा करें।</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>📒 मासिक खर्च खाता (Expense Ledger)</strong>
+      <strong id="expTotalBadge" style="color:#dc2626;">कुल: ₹0</strong>
+    </div>
+    <div id="expenseList"></div>
+  </div>
+
+  <div id="tabCalc" class="panel">
+    <h3 style="margin-top:0;">🧮 रीडिंग व खर्च कैलकुलेटर</h3>
+    <div class="form-row"><label>निवासी चुनें</label><select id="calcSelect"></select></div>
+    <div class="form-row"><label>पिछली रीडिंग</label><input type="number" id="prevR" placeholder="उदा. 100"></div>
+    <div class="form-row"><label>वर्तमान रीडिंग</label><input type="number" id="currR" placeholder="उदा. 145"></div>
+    <div class="form-row"><label>प्रति यूनिट दर (₹)</label><input type="number" id="rateR" value="10"></div>
+    <div class="form-row"><label>रिपेयर / फिक्स चार्ज (₹)</label><input type="number" id="fixR" value="200"></div>
+    <button type="button" class="btn-primary" onclick="calcBill()">बिल कैलकुलेट करें</button>
+    <div id="calcOut" style="display:none;margin-top:12px;padding:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;line-height:1.6;"></div>
+  </div>
+
+  <div id="tabContact" class="panel">
+    <h3 style="margin-top:0;">विष्णु दत्त तिवारी (मेंटेनेंस व्यवस्थापक)</h3>
+    <p style="font-size:0.85rem;color:#4b5563;">फ्लैट नं. 01, देवा अपार्टमेंट, हनुमान विहार, सेक्टर 49, नोएडा</p>
+    <p>📞 मोबाइल: <a href="tel:+919891357562" style="font-weight:800;color:#059669;">9891357562</a></p>
+    <p>💳 UPI ID: <strong style="color:#1d4ed8;">9891357562@ptsbi</strong></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+      <a href="tel:+919891357562" class="action-btn" style="background:#2563eb;color:#fff;padding:10px 14px;">📞 कॉल करें</a>
+      <a href="https://wa.me/919891357562" target="_blank" class="action-btn" style="background:#16a34a;color:#fff;padding:10px 14px;">💬 WhatsApp</a>
+      <a href="upi://pay?pa=9891357562@ptsbi&pn=Vishnu%20Datt%20Tiwari&cu=INR" class="action-btn" style="background:#059669;color:#fff;padding:10px 14px;">💸 UPI Pay</a>
+    </div>
+    <div style="text-align:center;background:#f9fafb;padding:12px;border-radius:10px;border:1px solid #e5e7eb;">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi%3A%2F%2Fpay%3Fpa%3D9891357562%40ptsbi%26pn%3DVishnu%2520Datt%2520Tiwari%26cu%3DINR" alt="UPI QR">
+      <div style="font-size:0.78rem;color:#6b7280;margin-top:4px;">स्कैन करके पेमेंट करें • इमरजेंसी: 112 / 100 / 108</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+  
