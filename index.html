@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>देवा अपार्टमेंट</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f3f4f6;font-size:13px;padding-bottom:60px}
+.hdr{background:#1e3a8a;color:#fff;padding:10px;text-align:center}.tabs{display:flex;background:#fff;border-bottom:1px solid #ddd}
+.tab{flex:1;padding:9px 2px;border:0;background:0;font-weight:700;color:#666}.tab.act{color:#1d4ed8;border-bottom:3px solid #1d4ed8}
+.box{padding:8px;max-width:550px;margin:auto}.cd{background:#fff;padding:8px;margin-bottom:7px;border-radius:8px;border-left:4px solid #dc2626}
+.cd.paid{border-left-color:#16a34a}.cd.pend{border-left-color:#f59e0b}.rw{display:flex;justify-content:space-between;align-items:center}
+.btn{padding:5px 8px;border:0;border-radius:5px;color:#fff;font-size:11px;font-weight:700}.b1{background:#2563eb}.b2{background:#16a34a}.b3{background:#d97706}.b4{background:#dc2626}
+input,select{width:100%;padding:7px;margin:4px 0;border:1px solid #ccc;border-radius:5px}.hide{display:none}
+.gb{height:6px;background:#e5e7eb;border-radius:3px;margin-top:3px}.gf{height:100%;background:#16a34a}
+</style>
+</head>
+<body>
+<div class="hdr"><b>🏢 देवा अपार्टमेंट • Sec 49</b><div id="ck" style="font-size:11px"></div></div>
+<div class="rw" style="background:#fff;padding:6px 10px;border-bottom:1px solid #ddd">
+  <b id="sv">🔱 सेवा: F-01, F-02</b>
+  <div><button class="btn" style="background:#334155" onclick="adm()">🔒 एडमिन</button> <button class="btn b4 hide ad" onclick="rst()">🔄 नया माह</button></div>
+</div>
+<div class="tabs">
+  <button class="tab act" onclick="tb('b',this)">🧾 बिल</button>
+  <button class="tab" onclick="tb('l',this)">💡 लाइट</button>
+  <button class="tab" onclick="tb('e',this)">📒 खर्च</button>
+  <button class="tab" onclick="tb('m',this)">🧮 मोटर</button>
+</div>
+<div class="box">
+  <div id="t-b"><div id="fl"></div><div class="cd" style="border-color:#eab308"><b>⭐ सहयोग सूची:</b><div id="rl"></div></div></div>
+  <div id="t-l" class="hide">
+    <div class="cd" style="border-color:#eab308"><select id="sf"></select><div id="sg" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div></div>
+    <div class="cd" style="border-color:#16a34a"><b>📊 लाइट लॉग व ग्राफ़:</b><div id="sl"></div></div>
+  </div>
+  <div id="t-e" class="hide">
+    <div class="cd" style="border-color:#16a34a">
+      <input id="ed" placeholder="काम का नाम"><input id="ea" type="number" placeholder="राशि ₹">
+      <input type="file" accept="image/*" capture="environment">
+      <button class="btn b2" style="width:100%;padding:8px" onclick="addE()">➕ खर्च जोड़ें (÷11)</button>
+    </div><div class="cd" style="border-color:#64748b"><b>खर्च सूची:</b><div id="el"></div></div>
+  </div>
+  <div id="t-m" class="hide">
+    <div class="cd" style="border-color:#2563eb"><b>🚰 Tapo मोटर यूनिट:</b>
+      <input id="mu" type="number" placeholder="कुल यूनिट (kWh)"><input id="mr" type="number" value="7">
+      <button class="btn b1" style="width:100%;padding:8px" onclick="addM()">⚡ 11 फ्लैट्स में जोड़ें</button>
+    </div>
+  </div>
+</div>
+<script>
+const URL="APNA_GAS_URL",UPI="9891357562@ptsbi",PIN="4427";
+let ia=0,S=JSON.parse(localStorage.getItem("dv3"))||{mi:0,f:[
+  {i:"F-01",n:"विष्णु दत्त तिवारी",p:"9891357562",b:150,e:0,d:0,s:"paid",m:0,y:0},
+  {i:"F-02",n:"अनुज राय",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-03",n:"अंकुर श्रीवास्तव",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-04",n:"राजेंद्र गोसाई",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-05",n:"सचिन ठाकुर",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-06",n:"बलराम जी",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-07",n:"सुमित सिंह",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-08",n:"अंकित पांडे",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-09",n:"दीक्षित जी",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-10",n:"अलीमुद्दीन हुसैन",p:"",b:150,e:0,d:0,s:"due",m:0,y:0},
+  {i:"F-11",n:"मुकेश रावत",p:"",b:150,e:0,d:0,s:"due",m:0,y:0}
+],w:[{n:"मेन गेट",o:0,b:"",t:0},{n:"पार्किंग",o:0,b:"",t:0},{n:"सीढ़ी",o:0,b:"",t:0},{n:"अन्य",o:0,b:"",t:0}],rl:[],wl:[],el:[]};
+function sv(){localStorage.setItem("dv3",JSON.stringify(S));if(URL.startsWith("http"))fetch(URL,{method:"POST",body:JSON.stringify(S)}).catch(()=>{});rn();}
+function tb(x,e){["b","l","e","m"].forEach(k=>document.getElementById("t-"+k).classList.add("hide"));document.getElementById("t-"+x).classList.remove("hide");document.querySelectorAll(".tab").forEach(k=>k.classList.remove("act"));e.classList.add("act");}
+function adm(){if(ia){ia=0;rn();return;}if(prompt("PIN:")===PIN){ia=1;rn();}else alert("गलत PIN");}
+function rw(x){let f=S.f[x];if(f.m>=25)return alert("25 पूरे!");let r=prompt("क्या काम किया?");if(!r)return;f.m++;f.y=Math.min(300,f.y+1);S.rl.unshift(`${f.i}: ${r}`);sv();}
+function sw(x){let u=document.getElementById("sf").value,w=S.w[x],n=Date.now(),t=new Date().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"});if(!w.o){w.o=1;w.b=u;w.t=n;S.wl.unshift({s:w.n,a:"ON",b:u,t:t,m:0});}else{let m=Math.max(1,Math.round((n-w.t)/60000));S.wl.unshift({s:w.n,a:"OFF",b:u,t:t,m:m});w.o=0;w.b="";w.t=0;}sv();}
+function py(x){let f=S.f[x],q=(f.b+f.e)-f.d;if(q<=0)return;f.s="pend";sv();location.href=`upi://pay?pa=${UPI}&pn=Deva&am=${q}&cu=INR`;}
+function ok(x){let f=S.f[x];f.d=f.b+f.e;f.s="paid";sv();}
+function addE(){let d=document.getElementById("ed").value,a=+document.getElementById("ea").value;if(!d||a<=0)return;let q=Math.round(a/11);S.f.forEach(f=>{f.e+=q;if(f.d<f.b+f.e)f.s="due";});S.el.unshift(`${d}: ₹${a} (₹${q}/फ्लैट)`);document.getElementById("ed").value="";document.getElementById("ea").value="";sv();}
+function addM(){let u=+document.getElementById("mu").value,r=+document.getElementById("mr").value||7;if(u<=0)return;let a=Math.round(u*r),q=Math.round(a/11);S.f.forEach(f=>{f.e+=q;if(f.d<f.b+f.e)f.s="due";});S.el.unshift(`मोटर ${u} यूनिट: ₹${a} (₹${q}/फ्लैट)`);document.getElementById("mu").value="";sv();}
+function rst(){if(!confirm("नया माह?"))return;S.mi=(S.mi+2)%11;S.f.forEach(f=>{f.b=150;f.e=0;f.d=0;f.s="due";f.m=0;});S.el=[];sv();}
+function rn(){
+  document.querySelectorAll(".ad").forEach(e=>e.classList.toggle("hide",!ia));
+  document.getElementById("sv").textContent=`🔱 सेवा: ${S.f[S.mi].i}, ${S.f[(S.mi+1)%11].i}`;
+  document.getElementById("fl").innerHTML=S.f.map((f,i)=>{let q=Math.max(0,(f.b+f.e)-f.d);return`<div class="cd ${f.s}"><div class="rw"><div><b>${f.i} ${f.n}</b> ${f.p?`<a href="tel:${f.p}">📞</a>`:""}<div style="font-size:11px">कुल ₹${f.b+f.e} | बाकी <b>₹${q}</b> | ⭐ <b>${f.m}/25</b> (${f.y}/300)</div></div><div><button class="btn b3" onclick="rw(${i})">⭐+1</button> ${q>0?`<button class="btn b1" onclick="py(${i})">Pay</button>`:`✅`} ${ia&&q>0?`<button class="btn b2" onclick="ok(${i})">✔</button>`:""}</div></div></div>`;}).join("");
+  document.getElementById("rl").innerHTML=S.rl.slice(0,10).map(x=>`<div style="font-size:11px">• ${x}</div>`).join("")||"कोई नहीं";
+  let sf=document.getElementById("sf");if(!sf.options.length)sf.innerHTML=S.f.map(f=>`<option value="${f.i}">${f.i} ${f.n}</option>`).join("");
+  document.getElementById("sg").innerHTML=S.w.map((w,i)=>`<div style="border:1px solid #ddd;padding:8px;border-radius:6px;text-align:center;background:${w.o?'#fefce8':'#fff'}"><b>${w.n}</b><div style="font-size:11px;margin:4px 0">${w.o?`🟢 ${w.b} (${Math.max(1,Math.round((Date.now()-w.t)/60000))}m)`:'⚫ बंद'}</div><button class="btn ${w.o?'b4':'b2'}" style="width:100%" onclick="sw(${i})">${w.o?'OFF':'ON'}</button></div>`).join("");
+  document.getElementById("sl").innerHTML=S.wl.slice(0,10).map(l=>`<div style="font-size:11px;margin-top:4px">💡 ${l.s} • <b>${l.b}</b> ${l.a} (${l.t}) ${l.m?`<b>${l.m}m</b><div class="gb"><div class="gf" style="width:${Math.min(100,l.m*2)}%"></div></div>`:""}</div>`).join("")||"कोई लॉग नहीं";
+  document.getElementById("el").innerHTML=S.el.map(x=>`<div style="font-size:11px">• ${x}</div>`).join("")||"कोई खर्च नहीं";
+}
+setInterval(()=>document.getElementById("ck").textContent=new Date().toLocaleTimeString("hi-IN")+" • 🌅06:58 🌇17:26",1000);rn();
+</script>
+</body>
+</html>
