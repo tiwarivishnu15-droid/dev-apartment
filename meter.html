@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>देवा अपार्टमेंट • स्मार्ट मीटर व A4 चार्ट</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
+body{max-width:450px;margin:auto;padding:9px;font-size:12px;color:#291d12;background:#fdf8f3}
+.hd{background:linear-gradient(135deg,#6b1414,#b45309);color:#fff;padding:11px;border-radius:14px;margin-bottom:8px}
+.c{background:#fff;border:1px solid #f3e8d8;border-radius:11px;padding:9px;margin-bottom:7px}
+.p{border-radius:8px;border:0;padding:6px 9px;font-weight:700;font-size:11.5px;cursor:pointer}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+input,select{width:100%;border:1.5px solid #fcd34d;background:#fffdf9;border-radius:7px;padding:6px;font-size:12px;margin-top:3px}
+.h{display:none!important}
+.bo{background:#c2410c;color:#fff}.bg{background:#059669;color:#fff}
+.br{background:#dc2626;color:#fff}.by{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+@page{size:A4;margin:8mm}
+@media print{
+  body{max-width:100%!important;background:#fff!important}
+  .np{display:none!important}
+  #pS{width:100%!important}
+}
+</style>
+</head>
+<body>
+<div class="hd np">
+  <div class="rw">
+    <b style="font-size:14px">🧮 स्मार्ट मीटर व A4 बिलिंग</b>
+    <a href="./" class="p by" style="text-decoration:none">🏠 मुख्य पोर्टल</a>
+  </div>
+  <div style="font-size:10.5px;color:#fde68a;margin-top:3px">देवा अपार्टमेंट (Sec-49) • लाइव क्लाउड सिंक</div>
+</div>
+
+<div class="c np">
+  <div class="g3" style="font-size:10.5px;color:#78350f">
+    <div><b>रेट (₹/u)</b><input id="mRt" type="number" step="0.1" value="7"></div>
+    <div><b>+₹/100u</b><input id="mSt" type="number" step="0.1" value="1"></div>
+    <div><b>फिक्स (₹)</b><input id="mFx" type="number" value="0"></div>
+  </div>
+  <select id="mF" onchange="sM()" style="margin-top:6px"></select>
+  <div id="mR" class="g2" style="margin-top:4px">
+    <input id="mP" type="number" step="0.1" placeholder="पिछली रीडिंग">
+    <input id="mC" type="number" step="0.1" placeholder="नई रीडिंग">
+  </div>
+  <input id="mU" class="h" type="number" step="0.1" placeholder="Tapo P110 कुल यूनिट (kWh)" style="margin-top:6px">
+  <button onclick="cM()" class="p bo" style="width:100%;margin-top:6px">🧮 स्लैब हिसाब निकालें</button>
+  <div id="mO" style="margin-top:6px"></div>
+</div>
+
+<div class="c np rw" style="background:#fffbeb">
+  <b id="st">⏳ डेटा लोड हो रहा है...</b>
+  <div>
+    <button onclick="window.print()" class="p bg">🖨️ A4 PDF</button>
+    <button onclick="dImg()" class="p bo">🖼️ A4 फोटो</button>
+  </div>
+</div>
+
+<div id="pS"></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwVGP3wL2vjRldflghZKPtMPPQ-aS1J5_1GM0R_w86gg0XoJ1J5SOLZYToBMd8t3uc6Tw/exec";
+const G=i=>document.getElementById(i);
+let S=JSON.parse(localStorage.getItem("dv27"))||{m:"दिसंबर 2026",ex:[],fl:[]};
+
+function sy(){
+  fetch(`${API}?action=get&_=${Date.now()}`).then(r=>r.json()).then(d=>{
+    if(d&&d.fl){S=d;localStorage.setItem("dv27",JSON.stringify(S));}
+    init();
+  }).catch(()=>init());
+}
+
+function sv(){
+  localStorage.setItem("dv27",JSON.stringify(S));
+  fetch(`${API}?action=save&data=${encodeURIComponent(JSON.stringify(S))}&_=${Date.now()}`,{mode:'no-cors'}).catch(()=>{});
+  rn();
+}
+
+function init(){
+  if(!mF.options.length){
+    mF.innerHTML=`<option value="tapo">⚡ Tapo P110 मोटर (सीधी यूनिट)</option>`+
+    S.fl.map((f,i)=>`<option value="${i}">${f.id} • ${f.n}</option>`).join("");
+  }
+  sM();rn();
+}
+
+function sM(){
+  let v=mF.value,tp=v=="tapo";
+  mR.classList.toggle("h",tp);mU.classList.toggle("h",!tp);mO.innerHTML="";
+  if(!tp&&S.fl[+v])mP.value=S.fl[+v].mr||"";
+}
+
+function cM(){
+  let tp=mF.value=="tapo";
+  let u=tp?Math.max(0,+mU.value):Math.max(0,+mC.value-+mP.value);
+  let rm=u,rt=Math.max(0,+mRt.value||0),st=Math.max(0,+mSt.value||0),fx=Math.max(0,+mFx.value||0),c=0,bk=[];
+  while(rm>0){
+    let x=Math.min(100,rm);c+=x*rt;
+    bk.push(`${+x.toFixed(1)}×₹${+rt.toFixed(2)}`);
+    rm=+(rm-x).toFixed(2);rt=+(rt+st).toFixed(2);
+  }
+  let t=Math.round(c+fx),s=Math.ceil(t/11),i=tp?0:+mF.value,nr=tp?0:+mC.value;
+  mO.innerHTML=`<div style="background:#fffbeb;padding:7px;border-radius:8px;border:1px solid #fde68a">
+    <div class="rw"><b style="font-size:13px">${+u.toFixed(1)} यूनिट = ₹${t}</b>
+      <div>
+        ${!tp?`<button onclick="addM(${i},${t},0,${+u.toFixed(1)},${nr})" class="p bg">➕ फ्लैट में</button> `:''}
+        <button onclick="addM(${i},${t},${s},${+u.toFixed(1)},${nr})" class="p bo">⚡ 11 में (₹${s})</button>
+      </div>
+    </div>
+    <div style="color:#78350f;margin-top:4px;font-size:11px">स्लैब: ${bk.join(" + ")||"0"}${fx?` + ₹${fx} फिक्स`:""}</div>
+  </div>`;
+}
+
+function addM(i,t,s,u,nr){
+  if(prompt("Admin PIN:")!="4427")return alert("गलत PIN!");
+  if(s){
+    S.fl.forEach(f=>{f.a=Number(f.a)+s;f.d+=`+मोटर(${u}u)₹${s}`;});
+    S.ex=S.ex||[];S.ex.push({t:`⚡Tapo मोटर(${u}u)`,a:t,s});
+  }else{
+    S.fl[i].a=Number(S.fl[i].a)+t;
+    S.fl[i].d+=`+बिजली(${u}u)₹${t}`;
+    if(nr)S.fl[i].mr=nr;
+  }
+  mP.value=mC.value=mU.value=mO.innerHTML="";
+  sv();alert("✅ मुख्य पोर्टल बिल में जुड़ गया!");
+}
+
+function rn(){
+  let td='style="border:1.5px solid #d97706;padding:6px"',dt=new Date().toLocaleDateString('hi-IN');
+  let tot=0,pd=0;S.fl.forEach(f=>{tot+=Number(f.a);if(f.p)pd+=Number(f.a);});
+  st.textContent=`🛕 ${S.m} • कुल: ₹${tot}`;
+  pS.innerHTML=`<div style="border:3px solid #9a3412;border-radius:10px;padding:10px;background:#fffdf9">
+    <div style="background:#7c2d12;color:#fff;padding:9px;border-radius:7px;margin-bottom:7px">
+      <b style="font-size:16px">🛕 देवा अपार्टमेंट (Sec-49, नोएडा)</b>
+      <div style="font-size:11px;color:#fde68a">मासिक रखरखाव व बिजली चार्ट • ${S.m} • ${dt}</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:11px">
+      <tr style="background:#fde68a"><th>फ्लैट व नाम</th><th>विवरण</th><th>⭐</th><th>राशि</th><th>स्थिति</th></tr>
+      ${S.fl.map((f,k)=>`<tr style="background:${k%2?'#fffbeb':'#fff'}"><td ${td}><b>${f.id}</b> ${f.n}</td><td ${td}>${f.d}</td><td ${td}>${f.qp}</td><td ${td}><b>₹${f.a}</b></td><td ${td}><b style="color:${f.p?'#059669':'#dc2626'}">${f.p?'✅':'⏳'}</b></td></tr>`).join("")}
+    </table>
+    <div style="margin-top:6px;padding:6px;background:#fff7ed;border:1px solid #fdba74;border-radius:6px;font-size:11px">
+      <b>कुल बिल: ₹${tot} • जमा: ₹${pd} • शेष: ₹${tot-pd}</b> | खर्च: ${(S.ex||[]).map(e=>`${e.t}₹${e.a}`).join(",")||"कोई नहीं"}
+    </div>
+    <div style="font-size:11px;margin-top:7px;background:#fef3c7;border:1px solid #f59e0b;border-radius:7px;padding:6px">
+      💧 वॉल्व बंद करें (+10⭐) • स्वच्छ रखें (750⭐=₹75 छूट) • <b>UPI: 9891357562@ptsbi</b> (विष्णु दत्त तिवारी • 9891357562)
+    </div>
+    <div style="margin-top:7px;border:2px dashed #b45309;background:#fff7ed;border-radius:8px;padding:7px;text-align:center;font-size:10.5px">
+      <b style="color:#7c2d12;font-size:12px">📲 देवा अपार्टमेंट स्मार्ट डिजिटल पोर्टल (App व ऑटोमेशन)</b><br>
+      ✨ लाइव Tuya स्मार्ट लाइट्स • Tapo मोटर व स्लैब बिलिंग • स्टार रिवॉर्ड • मौसम/AQI • 1-क्लिक UPI व PDF<br>
+      <b>🏢 अपने अपार्टमेंट/व्यवसाय हेतु स्मार्ट ऐप बनवाने के लिए संपर्क करें: श्री विष्णु ट्रेवल्स • 📞 9891357562</b>
+    </div>
+  </div>`;
+}
+
+function dImg(){
+  let c=document.createElement("canvas"),x=c.getContext("2d");
+  let T=(t,a,b,f,cl)=>{if(cl)x.fillStyle=cl;if(f)x.font=f;x.fillText(t,a,b);};
+  let R=(a,b,w,h,cl)=>{x.fillStyle=cl;x.fillRect(a,b,w,h);};
+  c.width=1240;c.height=1754;
+  R(0,0,1240,1754,"#fffdf9");
+  x.strokeStyle="#9a3412";x.lineWidth=8;x.strokeRect(20,20,1200,1714);
+  R(36,36,1168,120,"#7c2d12");
+  T("🛕 देवा अपार्टमेंट (सेक्टर-49, नोएडा)",60,92,"bold 38px sans-serif","#fef08a");
+  T(`मासिक रखरखाव व बिजली विवरण • ${S.m}`,60,134,"23px sans-serif","#fff");
+  let tot=0,pd=0;
+  S.fl.forEach((f,k)=>{
+    tot+=Number(f.a);if(f.p)pd+=Number(f.a);
+    let y=220+k*86;
+    R(45,y-42,1150,78,k%2?"#fffbeb":"#fff");
+    T(`${f.id} ${f.n}`,60,y-4,"bold 24px sans-serif","#291d12");
+    T(f.d.slice(0,55),60,y+24,"19px sans-serif","#78350f");
+    T(`${f.qp}⭐`,780,y+8,"bold 24px sans-serif","#291d12");
+    T(`₹${f.a}`,910,y+8);
+    T(f.p?"✅ जमा":"⏳ बाकी",1040,y+8,0,f.p?"#059669":"#dc2626");
+  });
+  R(45,1180,1150,90,"#fff7ed");
+  T(`कुल: ₹${tot} | जमा: ₹${pd} | शेष: ₹${tot-pd}`,65,1218,"bold 23px sans-serif","#291d12");
+  T(`खर्च: ${((S.ex||[]).map(e=>`${e.t}₹${e.a}`).join(",")||"कोई नहीं").slice(0,85)}`,65,1254,"19px sans-serif");
+  R(45,1300,1150,145,"#fef3c7");
+  T("💧 वॉल्व बंद करें (+10⭐) • परिसर स्वच्छ रखें (750⭐=₹75 छूट)",65,1348,"21px sans-serif","#78350f");
+  T("💳 UPI: 9891357562@ptsbi | विष्णु दत्त तिवारी (📞 9891357562)",65,1405,"bold 24px sans-serif");
+  R(45,1470,1150,220,"#fff7ed");
+  x.strokeStyle="#b45309";x.lineWidth=4;x.strokeRect(45,1470,1150,220);
+  T("📲 देवा अपार्टमेंट स्मार्ट डिजिटल पोर्टल (App व ऑटोमेशन)",65,1520,"bold 25px sans-serif","#7c2d12");
+  T("✨ लाइव Tuya स्मार्ट लाइट्स • Tapo मोटर व स्लैब बिलिंग • स्टार रिवॉर्ड • 1-क्लिक UPI",65,1570,"20px sans-serif","#431407");
+  T("🌤️ लाइव मौसम, AQI व सूर्यास्त टाइमर • पारदर्शी डिजिटल रसीद और मासिक चार्ट",65,1610);
+  T("🏢 अपने अपार्टमेंट/व्यवसाय हेतु स्मार्ट ऐप बनवाने हेतु संपर्क करें: 9891357562",65,1662,"bold 21px sans-serif","#9a3412");
+  let a=document.createElement("a");
+  a.download=`Chart_${S.m}_A4.png`;a.href=c.toDataURL();a.click();
+}
+
+sy();
+</script>
+</body>
+</html><!-- END -->
