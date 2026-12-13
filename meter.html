@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deva Apartment • Smart Meter & A4 Billing</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
+body{max-width:450px;margin:auto;padding:9px;font-size:12px;color:#291d12;background:#fdf8f3}
+.hd{background:linear-gradient(135deg,#6b1414,#b45309);color:#fff;padding:11px;border-radius:14px;margin-bottom:8px}
+.c{background:#fff;border:1px solid #f3e8d8;border-radius:11px;padding:9px;margin-bottom:7px}
+.p{border-radius:8px;border:0;padding:6px 8px;font-weight:700;font-size:11px;cursor:pointer}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+input,select{width:100%;border:1.5px solid #fcd34d;background:#fffdf9;border-radius:7px;padding:6px;font-size:12px;margin-top:3px}
+.h{display:none!important}
+.bo{background:#c2410c;color:#fff}.bg{background:#059669;color:#fff}
+.br{background:#dc2626;color:#fff}.by{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+@page{size:A4;margin:8mm}
+@media print{
+  body{max-width:100%!important;background:#fff!important}
+  .np{display:none!important}
+  #pS{width:100%!important}
+}
+</style>
+</head>
+<body>
+<div class="hd np">
+  <div class="rw">
+    <b style="font-size:14px">🧮 Smart Meter & A4 Billing</b>
+    <a href="./" class="p by" style="text-decoration:none">🏠 Main Portal</a>
+  </div>
+  <div class="rw" style="font-size:10.5px;color:#fde68a;margin-top:4px">
+    <span>Deva Apartment (Sec-49, Noida)</span>
+    <span id="sySt">🔄 Syncing...</span>
+  </div>
+</div>
+
+<div class="c np">
+  <div class="g3" style="font-size:10.5px;color:#78350f">
+    <div><b>Rate (₹/u)</b><input id="mRt" type="number" step="0.1" value="7"></div>
+    <div><b>+₹/100u</b><input id="mSt" type="number" step="0.1" value="1"></div>
+    <div><b>Fixed (₹)</b><input id="mFx" type="number" value="0"></div>
+  </div>
+  <select id="mF" onchange="sM()" style="margin-top:6px"></select>
+  <div id="mR" class="g2" style="margin-top:4px">
+    <input id="mP" type="number" step="0.1" placeholder="Prev Reading">
+    <input id="mC" type="number" step="0.1" placeholder="Curr Reading">
+  </div>
+  <input id="mU" class="h" type="number" step="0.1" placeholder="Tapo P110 Total Units (kWh)" style="margin-top:6px">
+  <div class="g2" style="margin-top:6px">
+    <button onclick="cM()" class="p bo">🧮 Calculate Slab</button>
+    <button onclick="adjC()" class="p by">➖ Credit / Solar</button>
+  </div>
+  <div id="mO" style="margin-top:6px"></div>
+</div>
+
+<div class="c np">
+  <div class="rw" style="margin-bottom:5px">
+    <b id="st">⏳ Loading...</b>
+    <div>
+      <button onclick="selF(-1)" class="p by">📊 Chart</button>
+      <button onclick="window.print()" class="p bg">🖨️ A4 PDF</button>
+      <button onclick="dImg()" class="p bo">🖼️ A4 Photo</button>
+    </div>
+  </div>
+  <div id="qFl" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+</div>
+
+<div id="pS"></div>
+
+<div class="c np" style="margin-top:7px">
+  <div class="rw"><b>📜 Meter Reading Log</b><span style="font-size:10px;color:#78350f">(Click Undo if mistake)</span></div>
+  <div id="mLg" style="font-size:11px;margin-top:4px"></div>
+</div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwVGP3wL2vjRldflghZKPtMPPQ-aS1J5_1GM0R_w86gg0XoJ1J5SOLZYToBMd8t3uc6Tw/exec";
+const G=i=>document.getElementById(i);
+let pi=-1,S=JSON.parse(localStorage.getItem("dv27"))||{m:"Dec 2026",ex:[],ml:[],fl:[]};
+
+function sy(){
+  fetch(`${API}?action=get&_=${Date.now()}`).then(r=>r.json()).then(d=>{
+    if(d&&d.fl){S=d;S.ml=S.ml||[];localStorage.setItem("dv27",JSON.stringify(S));}
+    sySt.textContent="✅ Live Sync";init();
+  }).catch(()=>{sySt.textContent="📴 Offline";init();});
+}
+
+function sv(){
+  localStorage.setItem("dv27",JSON.stringify(S));
+  fetch(`${API}?action=save&data=${encodeURIComponent(JSON.stringify(S))}&_=${Date.now()}`,{mode:'no-cors'}).catch(()=>{});
+  rn();
+}
+
+function init(){
+  if(!mF.options.length){
+    mF.innerHTML=`<option value="tapo">⚡ Tapo P110 Motor (Direct Units)</option>`+
+    S.fl.map((f,i)=>`<option value="${i}">${f.id} • ${f.n}</option>`).join("");
+  }
+  sM();rn();
+}
+
+function sM(){
+  let v=mF.value,tp=v=="tapo";
+  mR.classList.toggle("h",tp);mU.classList.toggle("h",!tp);mO.innerHTML="";
+  if(!tp&&S.fl[+v])mP.value=S.fl[+v].mr||"";
+}
+
+function cM(){
+  let tp=mF.value=="tapo";
+  let u=tp?Math.max(0,+mU.value):Math.max(0,+mC.value-+mP.value);
+  if(!u)return alert("Please enter valid units or current reading!");
+  let rm=u,rt=Math.max(0,+mRt.value||0),st=Math.max(0,+mSt.value||0),fx=Math.max(0,+mFx.value||0),c=0,bk=[];
+  while(rm>0){
+    let x=Math.min(100,rm);c+=x*rt;
+    bk.push(`${+x.toFixed(1)}×₹${+rt.toFixed(2)}`);
+    rm=+(rm-x).toFixed(2);rt=+(rt+st).toFixed(2);
+  }
+  let t=Math.round(c+fx),s=Math.ceil(t/11),i=tp?0:+mF.value,nr=tp?0:+mC.value,pr=tp?0:+mP.value;
+  mO.innerHTML=`<div style="background:#fffbeb;padding:8px;border-radius:8px;border:1px solid #f59e0b">
+    <div class="rw"><b style="font-size:13px">${+u.toFixed(1)} Units = ₹${t}</b>
+      <div>
+        ${!tp?`<button onclick="addM(${i},${t},0,${+u.toFixed(1)},${pr},${nr})" class="p bg">➕ Add Flat</button> `:''}
+        <button onclick="addM(${i},${t},${s},${+u.toFixed(1)},${pr},${nr})" class="p bo">⚡ Split 11 (₹${s})</button>
+      </div>
+    </div>
+    <div style="color:#78350f;margin-top:4px;font-size:11px">Slab: ${bk.join(" + ")||"0"}${fx?` + ₹${fx} Fixed`:""}</div>
+  </div>`;
+}
+
+function addM(i,t,s,u,pr,nr){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  let dt=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  S.ml=S.ml||[];
+  if(s){
+    let tag=`+Motor(${u}u)₹${s}`;
+    S.fl.forEach(f=>{f.a=Number(f.a)+s;f.d+=tag;});
+    S.ex=S.ex||[];S.ex.push({t:`⚡Tapo Motor(${u}u)`,a:t,s});
+    S.ml.unshift({dt,txt:`⚡ Tapo Motor (${u}u) = ₹${t} (₹${s}/flat)`,i:-1,amt:s,tag});
+  }else{
+    let tag=`+Elec(${u}u)₹${t}`,oldR=S.fl[i].mr||pr;
+    S.fl[i].a=Number(S.fl[i].a)+t;S.fl[i].d+=tag;
+    if(nr)S.fl[i].mr=nr;
+    S.ml.unshift({dt,txt:`${S.fl[i].id} ${S.fl[i].n}: ${pr}→${nr} (${u}u) = ₹${t}`,i,amt:t,tag,oldR});
+  }
+  mP.value=mC.value=mU.value=mO.innerHTML="";
+  sv();alert("✅ Added to Main Portal Bill!");
+}
+
+function adjC(){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  let tp=mF.value=="tapo",rs=prompt("Reason (e.g. Solar Credit):","Solar Credit");
+  if(!rs)return;
+  let am=Math.abs(Number(prompt("Amount to deduct (₹):","0")));
+  if(!am)return;
+  let dt=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  S.ml=S.ml||[];
+  if(tp){
+    let s=Math.floor(am/11),tag=`-${rs}₹${s}`;
+    S.fl.forEach(f=>{f.a=Math.max(0,Number(f.a)-s);f.d+=tag;});
+    S.ml.unshift({dt,txt:`☀️ All Flats: ${rs} (-₹${s}/flat)`,i:-1,amt:-s,tag});
+  }else{
+    let i=+mF.value,tag=`-${rs}₹${am}`;
+    S.fl[i].a=Math.max(0,Number(S.fl[i].a)-am);S.fl[i].d+=tag;
+    S.ml.unshift({dt,txt:`☀️ ${S.fl[i].id}: ${rs} (-₹${am})`,i,amt:-am,tag});
+  }
+  sv();
+}
+
+function unM(x){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  let m=S.ml[x];
+  if(m.i<0){
+    S.fl.forEach(f=>{f.a=Math.max(0,Number(f.a)-m.amt);f.d=f.d.replace(m.tag,"");});
+  }else{
+    let f=S.fl[m.i];f.a=Math.max(0,Number(f.a)-m.amt);f.d=f.d.replace(m.tag,"");
+    if(m.oldR!=null)f.mr=m.oldR;
+  }
+  S.ml.splice(x,1);sv();
+}
+
+function wa(i){
+  let f=S.fl[i];
+  let msg=`🕉️ Deva Apartment (${S.m})\n${f.id} • ${f.n}\nTotal Bill: ₹${f.a}\nDetails: ${f.d}\nLast Meter Reading: ${f.mr||0}\nQuarterly ⭐: ${f.qp}/750\nUPI: 9891357562@ptsbi`;
+  window.open(`https://wa.me/${f.ph?'91'+f.ph:''}?text=${encodeURIComponent(msg)}`);
+}
+
+function selF(i){pi=i;rn();}
+
+function rn(){
+  let td='style="border:1.5px solid #d97706;padding:6px"',dt=new Date().toLocaleDateString('en-IN');
+  let tot=0,pd=0;S.fl.forEach(f=>{tot+=Number(f.a);if(f.p)pd+=Number(f.a);});
+  st.textContent=`🛕 ${S.m} • Total: ₹${tot}`;
+  qFl.innerHTML=S.fl.map((f,i)=>`<button onclick="selF(${i})" class="p ${pi==i?'bo':'by'}" style="padding:4px 6px;font-size:10px">${f.id}</button>`).join("");
+  let ft=`<div style="font-size:11px;margin-top:7px;background:#fef3c7;border:1px solid #f59e0b;border-radius:7px;padding:6px">💧 Close water valve after use (+10⭐) • Keep clean (750⭐=₹75 off) • <b>UPI: 9891357562@ptsbi</b> (Vishnu Datt Tiwari • 9891357562)</div>
+  <div style="margin-top:7px;border:2px dashed #b45309;background:#fff7ed;border-radius:8px;padding:7px;text-align:center;font-size:10.5px">
+    <b style="color:#7c2d12;font-size:12px">📲 Deva Apartment Smart Digital Portal (App & Automation)</b><br>
+    ✨ Live Tuya Smart Lights • Tapo Motor & Slab Billing • Star Rewards • Weather/AQI • 1-Click UPI & PDF<br>
+    <b>🏢 Contact for custom Apartment/Business Smart App: Shri Vishnu Travels • 📞 9891357562</b>
+  </div>`;
+  if(pi>=0){
+    let f=S.fl[pi];
+    pS.innerHTML=`<div style="border:3px solid #9a3412;border-radius:10px;padding:11px;background:#fffdf9">
+      <div class="rw" style="background:#7c2d12;color:#fff;padding:9px;border-radius:7px;margin-bottom:7px">
+        <div><b style="font-size:16px">🛕 Deva Apartment (Sec-49, Noida)</b><div style="font-size:11px;color:#fde68a">Electricity & Maintenance Receipt • ${S.m} • ${dt}</div></div>
+        <button onclick="wa(${pi})" class="p bg np">📲 WA</button>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <tr><td ${td}><b>Flat & Resident</b></td><td ${td}><b>${f.id} — ${f.n}</b></td></tr>
+        <tr><td ${td}><b>Meter Reading</b></td><td ${td}>Last Reading: <b>${f.mr||0}</b></td></tr>
+        <tr><td ${td}><b>Bill Breakdown</b></td><td ${td}>${f.d}</td></tr>
+        <tr><td ${td}><b>Star Balance</b></td><td ${td}>${f.qp}/750 ⭐ (Year: ${f.y}/3000)</td></tr>
+        <tr style="background:#fef3c7"><td ${td}><b>Total Payable</b></td><td ${td}><b style="font-size:15px;color:${f.p?'#059669':'#dc2626'}">₹${f.a} (${f.p?'✅ PAID':'⏳ DUE'})</b></td></tr>
+      </table>${ft}
+    </div>`;
+  }else{
+    pS.innerHTML=`<div style="border:3px solid #9a3412;border-radius:10px;padding:10px;background:#fffdf9">
+      <div style="background:#7c2d12;color:#fff;padding:9px;border-radius:7px;margin-bottom:7px">
+        <b style="font-size:16px">🛕 Deva Apartment (Sec-49, Noida)</b>
+        <div style="font-size:11px;color:#fde68a">Monthly Maintenance & Electricity Chart • ${S.m} • ${dt}</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:11px">
+        <tr style="background:#fde68a"><th>Flat & Name</th><th>Details (Reading)</th><th>⭐</th><th>Amount</th><th>Status</th></tr>
+        ${S.fl.map((f,k)=>`<tr style="background:${k%2?'#fffbeb':'#fff'}"><td ${td}><b>${f.id}</b> ${f.n}</td><td ${td}>${f.d}${f.mr?` [R:${f.mr}]`:''}</td><td ${td}>${f.qp}</td><td ${td}><b>₹${f.a}</b></td><td ${td}><b style="color:${f.p?'#059669':'#dc2626'}">${f.p?'✅':'⏳'}</b> <button onclick="wa(${k})" class="np" style="border:0;background:0">📲</button></td></tr>`).join("")}
+      </table>
+      <div style="margin-top:6px;padding:6px;background:#fff7ed;border:1px solid #fdba74;border-radius:6px;font-size:11px">
+        <b>Total Bill: ₹${tot} • Paid: ₹${pd} • Pending: ₹${tot-pd}</b> | Expenses: ${(S.ex||[]).map(e=>`${e.t}₹${e.a}`).join(",")||"None"}
+      </div>${ft}
+    </div>`;
+  }
+  mLg.innerHTML=(S.ml||[]).slice(0,15).map((m,x)=>`<div class="rw" style="padding:4px 0;border-bottom:1px solid #faf6f0"><span><b>${m.dt}:</b> ${m.txt}</span><button onclick="unM(${x})" class="p br" style="padding:3px 6px">↩️</button></div>`).join("")||"No meter readings added yet.";
+}
+
+function dImg(){
+  let c=document.createElement("canvas"),x=c.getContext("2d"),s=pi>=0;
+  let T=(t,a,b,f,cl)=>{if(cl)x.fillStyle=cl;if(f)x.font=f;x.fillText(t,a,b);};
+  let R=(a,b,w,h,cl)=>{x.fillStyle=cl;x.fillRect(a,b,w,h);};
+  c.width=1240;c.height=1754;
+  R(0,0,1240,1754,"#fffdf9");
+  x.strokeStyle="#9a3412";x.lineWidth=8;x.strokeRect(20,20,1200,1714);
+  R(36,36,1168,120,"#7c2d12");
+  T("🛕 Deva Apartment (Sector-49, Noida)",60,92,"bold 38px sans-serif","#fef08a");
+  T(`Monthly Maintenance & Electricity Statement • ${S.m}`,60,134,"23px sans-serif","#fff");
+  if(s){
+    let f=S.fl[pi];
+    T(`Flat: ${f.id} — ${f.n}`,60,235,"bold 34px sans-serif","#291d12");
+    T(`Last Reading: ${f.mr||0}`,60,295,"25px sans-serif");
+    T(`Details: ${f.d}`,60,355);
+    T(`Star Points: ${f.qp}/750 ⭐ (Year: ${f.y}/3000)`,60,415);
+    R(55,465,1130,90,"#fef3c7");
+    T(`Total Payable: ₹${f.a} (${f.p?"✅ PAID":"⏳ DUE"})`,75,524,"bold 38px sans-serif",f.p?"#059669":"#dc2626");
+  }else{
+    let tot=0,pd=0;
+    S.fl.forEach((f,k)=>{
+      tot+=Number(f.a);if(f.p)pd+=Number(f.a);
+      let y=220+k*86;
+      R(45,y-42,1150,78,k%2?"#fffbeb":"#fff");
+      T(`${f.id} ${f.n}`,60,y-4,"bold 24px sans-serif","#291d12");
+      T((f.d+(f.mr?` [R:${f.mr}]`:'')).slice(0,55),60,y+24,"19px sans-serif","#78350f");
+      T(`${f.qp}⭐`,780,y+8,"bold 24px sans-serif","#291d12");
+      T(`₹${f.a}`,910,y+8);
+      T(f.p?"✅ PAID":"⏳ DUE",1040,y+8,0,f.p?"#059669":"#dc2626");
+    });
+    R(45,1180,1150,90,"#fff7ed");
+    T(`Total: ₹${tot} | Paid: ₹${pd} | Pending: ₹${tot-pd}`,65,1218,"bold 23px sans-serif","#291d12");
+    T(`Expenses: ${((S.ex||[]).map(e=>`${e.t}₹${e.a}`).join(",")||"None").slice(0,85)}`,65,1254,"19px sans-serif");
+  }
+  R(45,1300,1150,145,"#fef3c7");
+  T("💧 Close valve after use (+10⭐) • Keep clean (750⭐=₹75 off)",65,1348,"21px sans-serif","#78350f");
+  T("💳 UPI: 9891357562@ptsbi | Vishnu Datt Tiwari (📞 9891357562)",65,1405,"bold 24px sans-serif");
+  R(45,1470,1150,220,"#fff7ed");
+  x.strokeStyle="#b45309";x.lineWidth=4;x.strokeRect(45,1470,1150,220);
+  T("📲 Deva Apartment Smart Digital Portal (App & Automation)",65,1520,"bold 25px sans-serif","#7c2d12");
+  T("✨ Live Tuya Smart Lights • Tapo Motor & Slab Billing • Star Rewards • 1-Click UPI",65,1570,"20px sans-serif","#431407");
+  T("🌤️ Live Weather, AQI & Sunset Timer • Transparent Digital Receipts & Monthly Chart",65,1610);
+  T("🏢 Contact for custom Apartment/Business Smart App: 9891357562",65,1662,"bold 21px sans-serif","#9a3412");
+  let a=document.createElement("a");
+  a.download=(s?S.fl[pi].id:"Chart_"+S.m)+"_A4.png";a.href=c.toDataURL();a.click();
+}
+
+sy();
+</script>
+</body>
+</html><!-- END -->
