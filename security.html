@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>गेट एंट्री, सुरक्षा, वाहन पेपर व स्टाफ ⭐ • देवा अपार्टमेंट</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{max-width:450px;margin:auto;padding:10px;font-size:12px;color:#1e293b;background:#f1f5f9}
+.hd{background:linear-gradient(135deg,#0f172a,#334155);color:#fff;padding:12px;border-radius:16px;margin-bottom:8px;box-shadow:0 3px 10px rgba(15,23,42,.2)}
+.c{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.p{border-radius:8px;border:0;padding:6px 8px;font-weight:700;font-size:10.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.navB{background:#fff;padding:4px 7px;border-radius:8px;text-decoration:none;font-size:13px}
+input,select{width:100%;border:1.5px solid #94a3b8;background:#f8fafc;border-radius:8px;padding:6px;font-size:11.5px;margin-top:4px}
+.bg{background:#059669;color:#fff}.bo{background:#d97706;color:#fff}.bb{background:#2563eb;color:#fff}.br{background:#dc2626;color:#fff}.by{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.tag{display:inline-block;padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:700;margin-top:3px;margin-right:3px}
+.ok{background:#dcfce7;color:#166534}.exp{background:#fee2e2;color:#991b1b}.inB{background:#fef3c7;color:#92400e}.flB{background:#e0f2fe;color:#075985}
+.chk{padding:7px 4px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;text-align:center;cursor:pointer;font-weight:700;font-size:10px}
+.chk.on{background:#dcfce7;border-color:#16a34a;color:#166534}
+.item{padding:8px 0;border-bottom:1px solid #e2e8f0}
+.item:last-child{border-bottom:0;padding-bottom:0}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="rw">
+    <div><b style="font-size:14.5px">🛡️ गेट एंट्री, सुरक्षा व वाहन पेपर</b><div style="font-size:10px;color:#cbd5e1">देवा अपार्टमेंट • नाइट लॉक, Delivery, RC/Challan व स्टाफ</div></div>
+    <div style="display:flex;gap:4px">
+      <a href="./" class="navB">🏠</a><a href="meter.html" class="navB">🧮</a><a href="water.html" class="navB">💧</a><a href="lights.html" class="navB">💡</a><a href="notice.html" class="navB">📢</a><a href="accounts.html" class="navB">🧾</a><a href="help.html" class="navB">🛠️</a>
+    </div>
+  </div>
+  <div class="rw" style="margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.15);font-size:10.5px">
+    <span id="inCnt">🚪 अंदर मौजूद बाहरी व्यक्ति: 0</span><span id="sySt">🔄 Syncing...</span>
+  </div>
+</div>
+
+<div class="c" style="border-color:#818cf8;background:#eef2ff">
+  <div class="rw" style="margin-bottom:5px">
+    <b style="color:#1e1b4b">🌙 नाइट सिक्योरिटी चेकलिस्ट (सोने से पहले)</b>
+    <button onclick="rstNight()" class="p by" style="padding:2px 6px;font-size:9.5px">🔄 रीसेट</button>
+  </div>
+  <div class="g3" id="nlBox"></div>
+  <div id="nlSt" style="font-size:10px;color:#3730a3;margin-top:5px">तीनों लॉक चेक करके नीचे से +10⭐ क्लेम करें।</div>
+</div>
+
+<div class="c" style="background:#fffbeb;border-color:#fde68a">
+  <div class="rw"><b>⭐ सुरक्षा व स्वच्छता सेवा रिवॉर्ड</b><span id="flSt" style="font-size:10px;font-weight:700;color:#b45309">0/750⭐</span></div>
+  <select id="sFl" onchange="rn()"></select>
+  <div class="g3" style="margin-top:6px">
+    <button onclick="addSecStar(10,'🔒 रात में मेन गेट व छत लॉक चेक किया')" class="p bb">🔒 +10⭐ नाइट लॉक</button>
+    <button onclick="addSecStar(10,'🧹 परिसर / सीढ़ी / पार्किंग की सफाई की')" class="p bg">🧹 +10⭐ सफाई</button>
+    <button onclick="addSecStar(5,'📦 पड़ोसी का कूरियर/पार्सल सुरक्षित रखा')" class="p bo">📦 +5⭐ पार्सल</button>
+  </div>
+</div>
+
+<div class="c" style="border-color:#6ee7b7;background:#f0fdf4">
+  <div class="rw" style="margin-bottom:4px">
+    <b>🚗 अपार्टमेंट वाहन, पेपर, चालान व पार्किंग अलर्ट</b>
+    <span id="vCnt" style="font-size:10px;font-weight:700;color:#047857">0 गाड़ियाँ</span>
+  </div>
+  <div class="g2">
+    <select id="vFl"></select>
+    <input id="vMd" placeholder="गाड़ी नाम (जैसे: Maruti Ertiga)">
+  </div>
+  <div class="g2">
+    <input id="vNo" placeholder="गाड़ी नंबर (जैसे: UP16QT4427)" style="text-transform:uppercase">
+    <input id="vIns" placeholder="Insurance वैधता (जैसे: May 2027)">
+  </div>
+  <div class="g3">
+    <input id="vPuc" placeholder="PUC वैधता">
+    <input id="vRc" placeholder="RC वैधता">
+    <input id="vCh" placeholder="चालान (जैसे: 0)">
+  </div>
+  <button onclick="addVeh()" class="p bg" style="width:100%;margin-top:6px">➕ गाड़ी, पेपर व चालान स्टेटस सेव करें</button>
+  <div id="vehBox" style="font-size:11px;margin-top:8px"></div>
+</div>
+
+<div class="c" style="border-color:#93c5fd;background:#f8fafc">
+  <div class="rw" style="margin-bottom:4px">
+    <b>🚪 गेट एंट्री-एग्जिट रजिस्टर (Delivery / Visitor)</b>
+    <span style="font-size:9.5px;color:#1d4ed8;font-weight:700">In / Out लॉग</span>
+  </div>
+  <div class="g2">
+    <select id="gTp">
+      <option value="🛵 Delivery">🛵 डिलीवरी बॉय (Amazon/Swiggy)</option>
+      <option value="👤 Visitor">👤 मेहमान / Visitor</option>
+      <option value="🧹 Staff">🧹 सफाई / मिस्त्री / कामगार</option>
+    </select>
+    <select id="gFl"></select>
+  </div>
+  <div class="g2">
+    <input id="gNm" placeholder="नाम / कंपनी (जैसे: Blinkit / राजू)">
+    <input id="gPh" type="tel" placeholder="मोबाइल नं. / गाड़ी नं. (वैकल्पिक)">
+  </div>
+  <button onclick="addGate()" class="p bb" style="width:100%;margin-top:6px">➕ गेट के अंदर आया (Entry In दर्ज करें)</button>
+  <div id="gateBox" style="font-size:11px;margin-top:7px"></div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:5px">
+    <b>🪪 स्थायी स्टाफ / सफाई कर्मचाारी / Maid रजिस्टर</b>
+    <button onclick="addStf()" class="p bg" style="padding:3px 7px;font-size:10px">➕ स्टाफ जोड़ें</button>
+  </div>
+  <div id="stfBox" style="font-size:11px"></div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:5px"><b>📦 कूरियर / पार्सल व गेस्ट अलर्ट बॉक्स</b><button onclick="addPkg()" class="p bb" style="padding:3px 7px;font-size:10px">➕ पार्सल लिखें</button></div>
+  <div id="pkgBox" style="font-size:11px"></div>
+</div>
+
+<div class="c">
+  <b>🏆 सुरक्षा व सफाई रिवॉर्ड सूची</b>
+  <div id="sLog" style="font-size:11px;margin-top:4px"></div>
+</div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwVGP3wL2vjRldflghZKPtMPPQ-aS1J5_1GM0R_w86gg0XoJ1J5SOLZYToBMd8t3uc6Tw/exec";
+let N=["विष्णु दत्त तिवारी","अनुज राय","अंकुर श्रीवास्तव","राजेंद्र गोसाई","सचिन ठाकुर","बलराम जी","सुमित सिंह","अंकित पांडे","दीक्षित जी","अलीमुद्दीन हुसैन","मुकेश रावत"];
+let S=JSON.parse(localStorage.getItem("dv27"))||{rl:[],fl:N.map((n,k)=>({id:`F-${k<9?'0':''}${k+1}`,n,ph:k?"":"9891357562",a:30,p:0,mp:0,qp:0,y:0}))};
+
+const go=q=>fetch(`${API}?${q}&_=${Date.now()}`,{mode:'no-cors'}).catch(()=>{});
+function sv(){localStorage.setItem("dv27",JSON.stringify(S));go(`action=save&data=${encodeURIComponent(JSON.stringify(S))}`);rn();}
+function sy(){fetch(`${API}?action=get&_=${Date.now()}`).then(r=>r.json()).then(d=>{if(d&&d.fl){S=d;localStorage.setItem("dv27",JSON.stringify(S));}sySt.textContent="✅ Live Sync";rn();}).catch(()=>{sySt.textContent="📴 Offline";rn();});}
+
+function nowT(){return new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});}
+function nowD(){return new Date().toLocaleDateString('hi-IN',{day:'2-digit',month:'short'});}
+
+// Night Lock Checklist
+function togNl(k){
+  S.nl=S.nl||{g:0,r:0,l:0,by:""};
+  S.nl[k]^=1;
+  let f=S.fl[Number(sFl.value)||0];
+  S.nl.by=`${f.id} (${nowT()})`;
+  sv();
+}
+function rstNight(){
+  if(prompt("Admin PIN:")!="4427")return alert("गलत PIN!");
+  S.nl={g:0,r:0,l:0,by:""};sv();
+}
+
+// Vehicles + Papers + Challan + Parking WA Alert
+function addVeh(){
+  let md=vMd.value.trim(),no=vNo.value.trim().toUpperCase();
+  if(!md||!no)return alert("कृपया गाड़ी का नाम और गाड़ी नंबर ज़रूर लिखें!");
+  S.veh=S.veh||[];
+  S.veh.unshift({fl:vFl.value,md,no,ins:(vIns.value.trim()||"Valid"),puc:(vPuc.value.trim()||"Valid"),rc:(vRc.value.trim()||"Valid"),ch:(vCh.value.trim()||"0 Pending")});
+  vMd.value=vNo.value=vIns.value=vPuc.value=vRc.value=vCh.value="";sv();
+  alert("✅ गाड़ी, पेपर व चालान की जानकारी सेव हो गई है!");
+}
+
+function edVeh(i){
+  let v=S.veh[i];
+  if(typeof v==="string")v={fl:"F-01 • विष्णु दत्त तिवारी",md:v,no:"",ins:"Valid",puc:"Valid",rc:"Valid",ch:"0 Pending"};
+  let ins=prompt("🛡️ Insurance वैधता अपडेट करें:",v.ins);if(ins==null)return;
+  let puc=prompt("💨 PUC वैधता अपडेट करें:",v.puc);if(puc==null)return;
+  let rc=prompt("🪪 RC वैधता अपडेट करें:",v.rc);if(rc==null)return;
+  let ch=prompt("🚨 चालान स्थिति अपडेट करें:",v.ch||"0 Pending");if(ch==null)return;
+  S.veh[i]={fl:v.fl,md:v.md,no:v.no,ins:ins.trim()||"Valid",puc:puc.trim()||"Valid",rc:rc.trim()||"Valid",ch:ch.trim()||"0 Pending"};sv();
+}
+function delVeh(i){if(prompt("Admin PIN (4427):")=="4427"&&confirm("क्या यह गाड़ी हटाना चाहते हैं?")){S.veh.splice(i,1);sv();}}
+
+function pkAlert(i){
+  let v=S.veh[i],fid=(v.fl||"").slice(0,4);
+  let f=(S.fl||[]).find(x=>x.id==fid)||{};
+  let msg=`📢 *देवा अपार्टमेंट पार्किंग सूचना*\nनमस्कार (${v.fl}),\nआपकी गाड़ी *${v.md} (${v.no})* से पार्किंग/रास्ते में असुविधा हो रही है। कृपया इसे थोड़ा साइड कर लें। धन्यवाद! 🙏`;
+  window.open(`https://wa.me/${f.ph?'91'+f.ph:''}?text=${encodeURIComponent(msg)}`);
+}
+
+function isExp(dtStr){
+  if(!dtStr||dtStr.toLowerCase()=="valid")return false;
+  let d=new Date(dtStr);return !isNaN(d)&&d<new Date();
+}
+
+// Gate Entry-Exit
+function addGate(){
+  let nm=gNm.value.trim();
+  if(!nm)return alert("कृपया आने वाले व्यक्ति या डिलीवरी कंपनी का नाम लिखें!");
+  S.gt=S.gt||[];
+  S.gt.unshift({tp:gTp.value,fl:gFl.value,nm,ph:gPh.value.trim(),dt:nowD(),inT:nowT(),outT:""});
+  if(S.gt.length>30)S.gt.pop();
+  gNm.value=gPh.value="";sv();
+}
+function outGate(i){S.gt[i].outT=nowT();sv();}
+function delGate(i){if(prompt("Admin PIN:")=="4427"&&confirm("यह गेट एंट्री हटाएँ?")){S.gt.splice(i,1);sv();}}
+
+// Permanent Staff / Maid Register
+function addStf(){
+  if(prompt("Admin PIN:")!="4427")return alert("गलत PIN!");
+  let nm=prompt("स्टाफ का नाम व काम (जैसे: राजू - सफाई कर्मचारी / गीता - Maid):");if(!nm||!nm.trim())return;
+  let ph=prompt("10-अंकों का मोबाइल नंबर:");if(!ph)return;
+  let idOk=confirm("क्या आधार / पहचान पत्र (ID Proof) जमा व वेरिफ़ाई हो चुका है?");
+  S.stf=S.stf||[];S.stf.push({nm:nm.trim(),ph:ph.replace(/\D/g,'').slice(-10),idOk:idOk?1:0});sv();
+}
+function delStf(i){if(prompt("Admin PIN:")=="4427"&&confirm("स्टाफ हटाएँ?")){S.stf.splice(i,1);sv();}}
+
+// Star Rewards & Parcels
+function addSecStar(pts,act){
+  let i=Number(sFl.value),f=S.fl[i];
+  if((f.mp||0)>=250||(f.qp||0)>=750||(f.y||0)>=3000)return alert("इस फ्लैट की स्टार सीमा पूरी हो चुकी है!");
+  let det=prompt(`❓ ${f.id} (${f.n}) — कार्य का विवरण लिखें (+${pts}⭐):`,act);
+  if(!det||!det.trim())return;
+  f.mp=Math.min(250,(f.mp||0)+pts);f.qp=Math.min(750,(f.qp||0)+pts);f.y=Math.min(3000,(f.y||0)+pts);
+  S.rl=S.rl||[];S.rl.unshift({t:`${f.id}(+${pts}⭐): ${det.trim()}`,i,ok:0});
+  sv();alert(`🎉 ${f.id} को +${pts}⭐ रिवॉर्ड मिल गया है! (होम पेज पर भी जुड़ गया)`);
+}
+
+function addPkg(){
+  let t=prompt("किस फ्लैट का पार्सल / कौन-सा कूरियर (जैसे: F-04 का Amazon पार्सल F-01 के पास रखा है):");
+  if(!t||!t.trim())return;
+  S.pkg=S.pkg||[];S.pkg.unshift({t:t.trim(),dt:nowT()});sv();
+}
+function delPkg(i){if(confirm("पार्सल डिलीवर हो गया? हटाएँ?")){S.pkg.splice(i,1);sv();}}
+
+function rn(){
+  if(!sFl.options.length){
+    let opts=(S.fl||[]).map((f,i)=>`<option value="${i}">${f.id} • ${f.n}</option>`).join("");
+    let flOpts=(S.fl||[]).map(f=>`<option value="${f.id} • ${f.n}">${f.id} • ${f.n}</option>`).join("");
+    sFl.innerHTML=opts;vFl.innerHTML=flOpts;
+    gFl.innerHTML=(S.fl||[]).map(f=>`<option value="${f.id}">${f.id} (${f.n.split(" ")[0]})</option>`).join("")+`<option value="Common">🏢 कॉमन एरिया</option>`;
+  }
+  let cf=S.fl[Number(sFl.value)||0]||{};flSt.textContent=`तिमाही: ${cf.qp||0}/750⭐`;
+
+  let nl=S.nl||{g:0,r:0,l:0,by:""};
+  nlBox.innerHTML=`
+    <div onclick="togNl('g')" class="chk ${nl.g?'on':''}">${nl.g?'✅':'⬜'} मेन गेट लॉक</div>
+    <div onclick="togNl('r')" class="chk ${nl.r?'on':''}">${nl.r?'✅':'⬜'} छत दरवाज़ा</div>
+    <div onclick="togNl('l')" class="chk ${nl.l?'on':''}">${nl.l?'✅':'⬜'} पार्किंग लाइट</div>`;
+  nlSt.textContent=(nl.g&&nl.r&&nl.l)?`🛡️ बिल्डिंग पूरी तरह सुरक्षित लॉक! अंतिम जांच: ${nl.by}`:(nl.by?`आंशिक जांच: ${nl.by}`:"तीनों लॉक चेक करके नीचे से +10⭐ क्लेम करें।");
+
+  let vList=S.veh||[{fl:"F-01 • विष्णु दत्त तिवारी",md:"Maruti Ertiga Smart Hybrid",no:"UP16QT4427",ins:"Valid",puc:"Valid",rc:"Valid",ch:"0 Pending"}];
+  vCnt.textContent=`${vList.length} गाड़ियाँ दर्ज`;
+  vehBox.innerHTML=vList.map((raw,i)=>{
+    let v=(typeof raw==="string")?{fl:"F-01 • विष्णु दत्त तिवारी",md:raw,no:"",ins:"Valid",puc:"Valid",rc:"Valid",ch:"0 Pending"}:raw;
+    let iE=isExp(v.ins),pE=isExp(v.puc),rE=isExp(v.rc);
+    let chStr=v.ch||"0 Pending";
+    let cE=/due|pending|₹|[1-9]\d{2,}/i.test(chStr)&&!/^0/.test(chStr);
+    return`<div class="item" style="background:#fff;padding:8px;border-radius:9px;border:1px solid #a7f3d0;margin-bottom:6px">
+      <div class="rw">
+        <div>
+          <span class="tag flB">${v.fl}</span>
+          <div style="margin-top:3px"><b>🚘 ${v.md}</b> ${v.no?`• <b style="color:#047857">${v.no}</b>`:''}</div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center">
+          <button onclick="pkAlert(${i})" class="p by" style="padding:2px 6px;font-size:9.5px" title="पार्किंग हटाने हेतु मैसेज भेजें">📢 अलर्ट</button>
+          <span onclick="edVeh(${i})" style="cursor:pointer;font-size:13px">✏️</span>
+          <span onclick="delVeh(${i})" style="cursor:pointer;color:#dc2626;margin-left:2px">✕</span>
+        </div>
+      </div>
+      <div style="margin-top:4px">
+        <span class="tag ${iE?'exp':'ok'}">${iE?'⚠️':'✅'} Ins: ${v.ins}</span>
+        <span class="tag ${pE?'exp':'ok'}">${pE?'⚠️':'✅'} PUC: ${v.puc}</span>
+        <span class="tag ${rE?'exp':'ok'}">${rE?'⚠️':'✅'} RC: ${v.rc}</span>
+        <span class="tag ${cE?'exp':'ok'}">${cE?'🚨':'✅'} Challan: ${chStr}</span>
+      </div>
+      <div class="g3" style="margin-top:6px">
+        <a href="https://echallan.parivahan.gov.in/index/accused-challan" target="_blank" class="p br" style="padding:3px 5px;font-size:9.5px">🚨 e-Challan</a>
+        <a href="https://parivahan.gov.in/parivahan/" target="_blank" class="p bb" style="padding:3px 5px;font-size:9.5px">🔍 Parivahan</a>
+        <a href="https://puc.parivahan.gov.in/puc/views/PucCertificate.xhtml" target="_blank" class="p bo" style="padding:3px 5px;font-size:9.5px">💨 PUC Check</a>
+      </div>
+    </div>`;
+  }).join("");
+
+  let insNow=(S.gt||[]).filter(g=>!g.outT).length;
+  inCnt.textContent=`🚪 अंदर मौजूद बाहरी व्यक्ति: ${insNow}`;
+
+  gateBox.innerHTML=(S.gt||[]).slice(0,12).map((g,i)=>`<div class="item rw">
+    <div>
+      <b>${g.tp} • ${g.nm}</b> <span class="tag inB">${g.fl}</span>
+      <div style="font-size:10px;color:#475569;margin-top:2px">📅 ${g.dt} • 🟢 In: <b>${g.inT}</b> ${g.outT?`• 🔴 Out: <b>${g.outT}</b>`:''} ${g.ph?`• 📞 ${g.ph}`:''}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px">
+      ${g.outT?'<span class="tag ok">✅ बाहर गए</span>':`<button onclick="outGate(${i})" class="p br" style="padding:3px 6px;font-size:9.5px">🚪 Out</button>`}
+      <span onclick="delGate(${i})" style="cursor:pointer;color:#94a3b8">✕</span>
+    </div>
+  </div>`).join("")||"<div style='color:#64748b'>आज अभी तक कोई डिलीवरी बॉय या विज़िटर एंट्री नहीं है।</div>";
+
+  stfBox.innerHTML=(S.stf||[]).map((s,i)=>`<div class="item rw">
+    <div><b>👤 ${s.nm}</b> <span class="tag ${s.idOk?'ok':'exp'}">${s.idOk?'✅ ID Verified':'⚠️ ID Pending'}</span></div>
+    <div style="display:flex;align-items:center;gap:5px">
+      <a href="tel:+91${s.ph}" class="p bg" style="padding:2px 6px;font-size:9.5px">📞 Call</a>
+      <span onclick="delStf(${i})" style="cursor:pointer;color:#94a3b8">✕</span>
+    </div>
+  </div>`).join("")||"<div style='color:#64748b'>अभी कोई स्थायी स्टाफ या सफाई कर्मचारी दर्ज नहीं है।</div>";
+
+  pkgBox.innerHTML=(S.pkg||[]).map((p,i)=>`<div class="item rw"><span>📦 <b>${p.t}</b> <span style="color:#64748b;font-size:9.5px">(${p.dt})</span></span><button onclick="delPkg(${i})" class="p bg" style="padding:2px 6px;font-size:9.5px">✅ मिला</button></div>`).join("")||"<div style='color:#64748b'>कोई लंबित पार्सल नहीं है।</div>";
+
+  sLog.innerHTML=(S.rl||[]).filter(x=>x.t.includes("🔒")||x.t.includes("🧹")||x.t.includes("📦")||x.t.includes("गेट")||x.t.includes("सफाई")||x.t.includes("नाइट")).slice(0,8).map(x=>`<div class="item rw"><span>• ${x.t}</span><span>${x.ok?'✅':'⏳'}</span></div>`).join("")||"<div style='color:#64748b'>अभी तक कोई सुरक्षा/सफाई एंट्री नहीं है।</div>";
+}
+rn();sy();setInterval(sy,60000);
+</script>
+</body>
+</html><!-- END -->
