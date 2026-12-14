@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>कॉमन लाइट्स व बिजली बचत ⭐ • देवा अपार्टमेंट</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{max-width:450px;margin:auto;padding:10px;font-size:12px;color:#713f12;background:#fefce8}
+.hd{background:linear-gradient(135deg,#854d0e,#ca8a04);color:#fff;padding:12px;border-radius:16px;margin-bottom:8px}
+.c{background:#fff;border:1px solid #fde047;border-radius:12px;padding:10px;margin-bottom:8px}
+.p{border-radius:8px;border:0;padding:6px 9px;font-weight:700;font-size:11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.navB{background:#fff;padding:4px 7px;border-radius:8px;text-decoration:none;font-size:13px}
+select{width:100%;border:1.5px solid #facc15;background:#fefce8;border-radius:8px;padding:6px;font-size:11.5px;margin-top:4px}
+.bg{background:#059669;color:#fff}.br{background:#dc2626;color:#fff}.bo{background:#d97706;color:#fff}.by{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.sw{padding:9px;border-radius:10px;border:1.5px solid #fde68a;background:#fffbeb;cursor:pointer}
+.sw.on{background:#fef08a;border-color:#eab308}
+.item{padding:6px 0;border-bottom:1px solid #fef9c3}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="rw">
+    <div><b style="font-size:14.5px">💡 कॉमन लाइट्स व बिजली बचत</b><div style="font-size:10px;color:#fef9c3">देवा अपार्टमेंट • दिन में लाइट बंद करने पर +5⭐</div></div>
+    <div style="display:flex;gap:4px">
+      <a href="./" class="navB">🏠</a><a href="meter.html" class="navB">🧮</a><a href="water.html" class="navB">💧</a><a href="notice.html" class="navB">📢</a><a href="security.html" class="navB">🛡️</a><a href="accounts.html" class="navB">🧾</a><a href="help.html" class="navB">🛠️</a>
+    </div>
+  </div>
+  <div class="rw" style="margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.2);font-size:10.5px">
+    <span>रात 12 बजे ऑटो-ऑफ • 15m टाइमर</span><span id="sySt">🔄 Syncing...</span>
+  </div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:6px"><b>🪔 4 कॉमन स्विच (होम पेज से सिंक)</b><div><button onclick="allSw(1)" class="p bg" style="padding:3px 7px;font-size:10px">सब ON</button> <button onclick="allSw(0)" class="p br" style="padding:3px 7px;font-size:10px">सब OFF</button></div></div>
+  <div id="swBox" class="g2"></div>
+</div>
+
+<div class="c" style="background:#fffbeb">
+  <div class="rw"><b>⚡ बिजली बचत रिवॉर्ड (+5⭐)</b><span id="flSt" style="font-size:10.5px;font-weight:700;color:#b45309">0/750⭐</span></div>
+  <select id="lFl" onchange="rn()"></select>
+  <button onclick="addLStar()" class="p bo" style="width:100%;margin-top:6px">💡 +5⭐ दिन में फालतू कॉमन लाइट बंद की</button>
+</div>
+
+<div class="c">
+  <b>🏆 बिजली बचत स्टार सूची</b>
+  <div id="lLog" style="font-size:11px;margin-top:4px"></div>
+</div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwVGP3wL2vjRldflghZKPtMPPQ-aS1J5_1GM0R_w86gg0XoJ1J5SOLZYToBMd8t3uc6Tw/exec";
+let N=["विष्णु दत्त तिवारी","अनुज राय","अंकुर श्रीवास्तव","राजेंद्र गोसाई","सचिन ठाकुर","बलराम जी","सुमित सिंह","अंकित पांडे","दीक्षित जी","अलीमुद्दीन हुसैन","मुकेश रावत"];
+let S=JSON.parse(localStorage.getItem("dv27"))||{sw:{sw1:{n:"🪔 SW-1 गेट",o:0,tm:0},sw2:{n:"🛕 SW-2 पार्किंग",o:0,tm:0},sw3:{n:"✨ SW-3 सीढ़ी",o:0,tm:0},sw4:{n:"🔱 SW-4 स्विच",o:0,tm:0}},rl:[],fl:N.map((n,k)=>({id:`F-${k<9?'0':''}${k+1}`,n,a:30,p:0,mp:0,qp:0,y:0}))};
+
+const go=q=>fetch(`${API}?${q}&_=${Date.now()}`,{mode:'no-cors'}).catch(()=>{});
+function sv(){localStorage.setItem("dv27",JSON.stringify(S));go(`action=save&data=${encodeURIComponent(JSON.stringify(S))}`);rn();}
+function sy(){fetch(`${API}?action=get&_=${Date.now()}`).then(r=>r.json()).then(d=>{if(d&&d.fl){S=d;localStorage.setItem("dv27",JSON.stringify(S));}sySt.textContent="✅ Live Sync";rn();}).catch(()=>{sySt.textContent="📴 Offline";rn();});}
+
+function togSw(k){let n=!S.sw[k].o;S.sw[k].o=n?1:0;S.sw[k].tm=(n&&new Date().getHours()<6)?Date.now()+900000:0;go(`action=switch&sw=${k}&state=${n?1:0}`);sv();}
+function allSw(v){if(prompt("Admin PIN:")!="4427")return alert("गलत PIN!");Object.keys(S.sw).forEach(k=>{S.sw[k].o=v;S.sw[k].tm=0;});go(`action=all&state=${v}`);sv();}
+
+function addLStar(){
+  let i=Number(lFl.value),f=S.fl[i];
+  if((f.mp||0)>=250||(f.qp||0)>=750||(f.y||0)>=3000)return alert("सीमा पूरी हो चुकी है!");
+  let det=prompt(`❓ ${f.id} (${f.n}) — कौन-सी लाइट बंद की? (+5⭐):`,"दिन में पार्किंग/सीढ़ी की फालतू लाइट बंद की");
+  if(!det||!det.trim())return;
+  f.mp=Math.min(250,(f.mp||0)+5);f.qp=Math.min(750,(f.qp||0)+5);f.y=Math.min(3000,(f.y||0)+5);
+  S.rl=S.rl||[];S.rl.unshift({t:`${f.id}(+5⭐): 💡 ${det.trim()}`,i,ok:0});
+  sv();alert(`🎉 ${f.id} को +5⭐ बिजली बचत रिवॉर्ड मिला!`);
+}
+
+function rn(){
+  if(!lFl.options.length)lFl.innerHTML=(S.fl||[]).map((f,i)=>`<option value="${i}">${f.id} • ${f.n}</option>`).join("");
+  let cf=S.fl[Number(lFl.value)||0]||{};flSt.textContent=`तिमाही: ${cf.qp||0}/750⭐`;
+  swBox.innerHTML=["sw1","sw2","sw3","sw4"].map(k=>{let x=S.sw[k];return`<div onclick="togSw('${k}')" class="sw ${x.o?'on':''} rw"><b>${x.n}</b><span class="p ${x.o?'bg':'br'}">${x.o?'ON':'OFF'}</span></div>`;}).join("");
+  lLog.innerHTML=(S.rl||[]).filter(x=>x.t.includes("💡")||x.t.includes("लाइट")).slice(0,8).map(x=>`<div class="item rw"><span>• ${x.t}</span><span>${x.ok?'✅':'⏳'}</span></div>`).join("")||"<div style='color:#64748b'>अभी तक कोई बिजली बचत एंट्री नहीं है।</div>";
+}
+rn();sy();setInterval(sy,60000);
+</script>
+</body>
+</html><!-- END -->
