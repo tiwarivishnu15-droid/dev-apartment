@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deva Apartment • Payments (UPI/Cash), Solar & Archive</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui;-webkit-tap-highlight-color:transparent}
+body{max-width:450px;margin:auto;padding:10px;font-size:12px;color:#1c1917;background:#fafaf9}
+.hd{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;padding:11px;border-radius:14px;margin-bottom:8px}
+.c{background:#fff;border:1px solid #d1fae5;border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:0 2px 5px rgba(0,0,0,.04)}
+.p{border-radius:8px;border:0;padding:6px 8px;font-weight:700;font-size:11px;cursor:pointer;text-decoration:none;display:inline-block}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+input,select{width:100%;border:1.5px solid #a7f3d0;background:#f0fdf4;border-radius:7px;padding:5px;font-size:11.5px;margin-top:4px}
+.bg{background:#059669;color:#fff}.bo{background:#d97706;color:#fff}
+.br{background:#dc2626;color:#fff}.by{background:#d1fae5;color:#065f46}
+.bx{padding:7px;border-radius:9px;background:#ecfdf5;border:1px solid #a7f3d0;text-align:center}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="rw">
+    <b style="font-size:14px">🧾 Payments, Solar & Archive</b>
+    <div>
+      <a href="./" class="p by">🏠</a>
+      <a href="meter.html" class="p by">🧮</a>
+      <a href="water.html" class="p by">💧</a>
+      <a href="lights.html" class="p by">💡</a>
+      <a href="notice.html" class="p by">📢</a>
+      <a href="security.html" class="p by">🛡️</a>
+      <a href="help.html" class="p by">🛠️</a>
+    </div>
+  </div>
+  <div class="rw" style="font-size:10.5px;color:#a7f3d0;margin-top:5px">
+    <span>UPI: 9891357562@ptsbi • 3kW Solar</span>
+    <span id="sySt">🔄 Syncing...</span>
+  </div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:6px">
+    <b>☀️ 3 kW Rooftop Solar & Savings</b>
+    <button onclick="edSlr()" class="p by" style="padding:3px 7px;font-size:10px">✏️ Update Reading</button>
+  </div>
+  <div class="g3">
+    <div class="bx"><div style="font-size:10px;color:#065f46">⚡ Generated</div><b id="sGen" style="font-size:13px">0 kWh</b></div>
+    <div class="bx"><div style="font-size:10px;color:#065f46">📤 Grid Export</div><b id="sExp" style="font-size:13px">0 kWh</b></div>
+    <div class="bx"><div style="font-size:10px;color:#065f46">💰 Est. Saved</div><b id="sSav" style="font-size:13px;color:#059669">₹0</b></div>
+  </div>
+  <div id="sNote" style="font-size:10px;color:#065f46;margin-top:5px">6x550W Panels • Common Motor & Lights offset tracker.</div>
+</div>
+
+<div class="c" style="background:#f0fdf4">
+  <b style="color:#065f46">💸 Submit Maintenance Payment (UPI or Cash)</b>
+  <div class="g2">
+    <select id="pFl"></select>
+    <select id="pMd" onchange="togMd()">
+      <option value="UPI">📱 UPI / Online (UTR)</option>
+      <option value="Cash">💵 Cash (Handover)</option>
+    </select>
+  </div>
+  <div class="g2">
+    <input id="pAmt" type="number" placeholder="Amount ₹ (e.g. 500)">
+    <input id="pRef" placeholder="12-digit UPI UTR No.">
+  </div>
+  <button onclick="subPay()" class="p bg" style="width:100%;margin-top:6px">📩 Submit Payment Entry</button>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:6px">
+    <b>📋 Payment Verification Ledger</b>
+    <span id="pTot" style="font-size:10.5px;font-weight:700;color:#059669">UPI ₹0 | Cash ₹0</span>
+  </div>
+  <div id="payBox"></div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:6px">
+    <b>📚 Past Months Balance Archive</b>
+    <button onclick="savArc()" class="p bo" style="padding:3px 7px;font-size:10px">💾 Save Month</button>
+  </div>
+  <div id="arcBox"></div>
+</div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwVGP3wL2vjRldflghZKPtMPPQ-aS1J5_1GM0R_w86gg0XoJ1J5SOLZYToBMd8t3uc6Tw/exec";
+const G=i=>document.getElementById(i);
+let N=["Vishnu Datt Tiwari","Anuj Rai","Ankur Shrivastava","Rajendra Gosai","Sachin Thakur","Balram Ji","Sumit Singh","Ankit Pandey","Dikshit Ji","Alimuddin Hussain","Mukesh Rawat"];
+let S=JSON.parse(localStorage.getItem("dv27"))||{
+  fl:N.map((n,k)=>({id:`F-${k<9?'0':''}${k+1}`,n,pd:0,m:500})),
+  ex:[],
+  ac:{slr:{gen:0,exp:0,imp:0,rt:8,dt:""},py:[],ar:[]}
+};
+
+const go=q=>fetch(`${API}?${q}&_=${Date.now()}`,{mode:'no-cors'}).catch(()=>{});
+const tdStr=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+
+function chkA(){
+  S.ac=S.ac||{slr:{gen:0,exp:0,imp:0,rt:8,dt:""},py:[],ar:[]};
+  S.ac.slr=S.ac.slr||{gen:0,exp:0,imp:0,rt:8,dt:""};
+  S.ac.py=S.ac.py||[];S.ac.ar=S.ac.ar||[];
+}
+
+function initU(){
+  let cur=localStorage.getItem("dvUser")||"0";
+  pFl.innerHTML=(S.fl||[]).map((f,i)=>`<option value="${i}" ${cur==String(i)?'selected':''}>${f.id} • ${f.n}</option>`).join("");
+}
+
+function togMd(){
+  if(pMd.value=="Cash"){
+    pRef.placeholder="Note (e.g. Paid Cash to Vishnu Ji)";
+  }else{
+    pRef.placeholder="12-digit UPI UTR No.";
+  }
+}
+
+function sv(){
+  localStorage.setItem("dv27",JSON.stringify(S));
+  go(`action=save&data=${encodeURIComponent(JSON.stringify(S))}`);
+  rn();
+}
+
+function sy(){
+  fetch(`${API}?action=get&_=${Date.now()}`).then(r=>r.json()).then(d=>{
+    if(d&&d.fl){
+      S=d;chkA();
+      localStorage.setItem("dv27",JSON.stringify(S));
+    }
+    sySt.textContent="✅ Live Sync";initU();rn();
+  }).catch(()=>{sySt.textContent="📴 Offline";chkA();initU();rn();});
+}
+
+function edSlr(){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  chkA();
+  let g=prompt("Total Solar Generated Units (kWh):",S.ac.slr.gen||0);
+  if(g==null)return;
+  let e=prompt("Grid Export Units (kWh):",S.ac.slr.exp||0);
+  let r=prompt("Per Unit Tariff Rate ₹ (e.g. 8):",S.ac.slr.rt||8);
+  S.ac.slr={gen:Number(g)||0,exp:Number(e)||0,rt:Number(r)||8,dt:tdStr()};
+  sv();
+}
+
+function subPay(){
+  chkA();
+  let idx=+pFl.value,f=S.fl[idx],md=pMd.value,amt=Number(pAmt.value),ref=pRef.value.trim();
+  if(!amt||amt<=0)return alert("Please enter valid amount ₹!");
+  if(md=="UPI"&&ref.length<6)return alert("Please enter valid UPI UTR / Ref number!");
+  if(md=="Cash"&&!ref)ref="Handed Cash to Admin";
+  S.ac.py.unshift({
+    idx,id:f.id,nm:f.n,md,amt,ref,dt:tdStr(),ok:0
+  });
+  pAmt.value="";pRef.value="";
+  sv();
+  alert(`✅ ${md} payment of ₹${amt} logged for ${f.id}! Admin will verify shortly.`);
+}
+
+function verPay(i){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  chkA();
+  let p=S.ac.py[i];
+  p.ok^=1;
+  if(S.fl[p.idx])S.fl[p.idx].pd=p.ok?1:0;
+  sv();
+}
+
+function delPay(i){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  if(confirm("Remove this payment entry?")){S.ac.py.splice(i,1);sv();}
+}
+
+function waPay(i){
+  let p=S.ac.py[i];
+  let msg=`🧾 Deva Apartment Payment Receipt\nFlat: ${p.id} • ${p.nm}\nAmount: ₹${p.amt} (${p.md})\nRef/Note: ${p.ref}\nDate: ${p.dt}\nStatus: ${p.ok?'✅ Verified & Paid':'⏳ Pending Verification'}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+}
+
+function savArc(){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  chkA();
+  let mn=prompt("Month Label (e.g. Dec 2026):");
+  if(!mn||!mn.trim())return;
+  let pdCnt=(S.fl||[]).filter(x=>x.pd).length;
+  let exp=(S.ex||[]).reduce((a,b)=>a+(Number(b.a)||0),0);
+  let upi=S.ac.py.filter(x=>x.ok&&x.md=="UPI").reduce((a,b)=>a+b.amt,0);
+  let csh=S.ac.py.filter(x=>x.ok&&x.md=="Cash").reduce((a,b)=>a+b.amt,0);
+  S.ac.ar.unshift({
+    mn:mn.trim(),pdCnt,exp,upi,csh,slr:S.ac.slr.gen||0,dt:tdStr()
+  });
+  sv();
+  alert(`✅ Snapshot saved for ${mn.trim()}!`);
+}
+
+function delArc(i){
+  if(prompt("Enter Admin PIN:")!="4427")return alert("Wrong PIN!");
+  if(confirm("Delete this archive record?")){S.ac.ar.splice(i,1);sv();}
+}
+
+function rn(){
+  chkA();
+  let sl=S.ac.slr,sav=Math.round((Number(sl.gen)||0)*(Number(sl.rt)||8));
+  sGen.textContent=`${sl.gen||0} kWh`;
+  sExp.textContent=`${sl.exp||0} kWh`;
+  sSav.textContent=`₹${sav}`;
+  sNote.textContent=sl.dt?`Last updated: ${sl.dt} (@ ₹${sl.rt||8}/unit)`:"6x550W Solar System • Tap Update Reading to log units.";
+
+  let upi=0,csh=0;
+  S.ac.py.forEach(p=>{if(p.ok){if(p.md=="UPI")upi+=p.amt;else csh+=p.amt;}});
+  pTot.textContent=`Verified: UPI ₹${upi} | Cash ₹${csh}`;
+
+  payBox.innerHTML=S.ac.py.slice(0,25).map((p,i)=>`<div style="padding:7px;border-radius:8px;margin-bottom:5px;background:${p.ok?'#f0fdf4':'#fffbeb'};border:1px solid ${p.ok?'#bbf7d0':'#fde68a'}">
+    <div class="rw">
+      <b>${p.id} • ${p.nm}</b>
+      <b style="color:#065f46">₹${p.amt} (${p.md})</b>
+    </div>
+    <div style="font-size:10.5px;color:#44403c;margin:3px 0">${p.md=="UPI"?'🔢 UTR:':'💵 Note:'} <b>${p.ref}</b> • 📅 ${p.dt}</div>
+    <div class="rw">
+      <button onclick="verPay(${i})" class="p ${p.ok?'bg':'bo'}" style="padding:3px 6px;font-size:10px">${p.ok?'✅ Verified & Paid':'⏳ Verify Payment'}</button>
+      <div>
+        <button onclick="waPay(${i})" class="p by" style="padding:3px 6px;font-size:10px">📲 Receipt</button>
+        <button onclick="delPay(${i})" class="p br" style="padding:3px 6px;font-size:10px">✕</button>
+      </div>
+    </div>
+  </div>`).join("")||"<div style='color:#57534e'>No UPI or Cash payments submitted yet.</div>";
+
+  arcBox.innerHTML=S.ac.ar.map((a,i)=>`<div style="padding:7px;border-bottom:1px solid #d1fae5">
+    <div class="rw">
+      <b>📅 ${a.mn}</b>
+      <button onclick="delArc(${i})" class="p br" style="padding:2px 5px;font-size:9.5px">✕</button>
+    </div>
+    <div style="font-size:10.5px;color:#065f46;margin-top:2px">
+      Flats Paid: <b>${a.pdCnt}/11</b> • Expense: <b>₹${a.exp}</b><br>
+      Verified UPI: <b>₹${a.upi}</b> • Cash: <b>₹${a.csh}</b> • Solar: <b>${a.slr} kWh</b>
+    </div>
+  </div>`).join("")||"<div style='color:#57534e'>No past month snapshots saved yet.</div>";
+}
+
+chkA();initU();rn();sy();setInterval(sy,60000);
+</script>
+</body>
+</html><!-- END -->
