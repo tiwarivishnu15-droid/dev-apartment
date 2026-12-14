@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>लाइव मौसम, बाज़ार व सोना-चांदी • देवा अपार्टमेंट</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{max-width:450px;margin:auto;padding:10px;font-size:12px;color:#0f172a;background:#f0f9ff}
+.hd{background:linear-gradient(135deg,#0c4a6e,#0284c7);color:#fff;padding:13px;border-radius:16px;margin-bottom:9px}
+.c{background:#fff;border:1px solid #bae6fd;border-radius:14px;padding:10px;margin-bottom:9px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.navB{background:#fff;padding:5px 8px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;color:#0c4a6e}
+.box{padding:9px 5px;border-radius:11px;border:1.5px solid #cbd5e1;text-align:center}
+.lbl{font-size:10px;font-weight:700;color:#334155}
+.val{font-size:14.5px;font-weight:800;color:#0f172a;margin:3px 0}
+.sub{font-size:9.5px;color:#475569;font-weight:600}
+.btnL{display:block;text-align:center;padding:7px 5px;border-radius:9px;text-decoration:none;font-weight:700;font-size:10.5px;border:1px solid rgba(0,0,0,.08)}
+.dayRow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e0f2fe;font-size:11.5px}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="rw">
+    <div>
+      <b style="font-size:15px">🌐 लाइव मौसम, बाज़ार व सोना-चांदी</b>
+      <div style="font-size:10px;color:#e0f2fe">देवा अपार्टमेंट • सेक्टर-49, नोएडा</div>
+    </div>
+    <a href="./" class="navB">🏠 वापस ऐप</a>
+  </div>
+  <div class="rw" style="margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.25);font-size:10.5px">
+    <span id="wSt">🔄 लाइव डेटा लोड हो रहा है...</span>
+    <button onclick="ld()" style="background:#fff;color:#0369a1;border:0;padding:4px 8px;border-radius:7px;font-weight:700;font-size:10px">🔄 रिफ्रेश</button>
+  </div>
+</div>
+
+<!-- 1. LIVE MARKET, GOLD, SILVER & USD/INR TICKER -->
+<div class="c" style="border-color:#fde68a;background:#fffdf7;padding:8px">
+  <div class="rw" style="margin-bottom:5px">
+    <b style="color:#92400e">📈 लाइव शेयर बाज़ार, सोना-चांदी व डॉलर</b>
+    <span style="font-size:9.5px;color:#b45309">LIVE TICKER</span>
+  </div>
+  <div class="tradingview-widget-container" style="margin-bottom:6px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"BSE:SENSEX","title":"SENSEX"},{"proName":"NSE:NIFTY","title":"NIFTY 50"},{"proName":"OANDA:XAUUSD","title":"GOLD (सोना)"},{"proName":"OANDA:XAGUSD","title":"SILVER (चांदी)"},{"proName":"FX_IDC:USDINR","title":"USD / ₹"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"light","locale":"in"}
+    </script>
+  </div>
+  <div class="g3">
+    <a href="https://ibjarates.com/" target="_blank" class="btnL" style="background:#fef3c7;color:#92400e">🪙 24K/22K सोना-चांदी (IBJA)</a>
+    <a href="https://www.goodreturns.in/cng-price-in-noida.html" target="_blank" class="btnL" style="background:#dcfce7;color:#166534">⛽ नोएडा CNG / पेट्रोल</a>
+    <a href="https://www.drikpanchang.com/" target="_blank" class="btnL" style="background:#ffedd5;color:#9a3412">🪔 आज का पंचांग/तिथि</a>
+  </div>
+</div>
+
+<!-- 2. 12 LIVE WEATHER & AIR QUALITY BOXES -->
+<div class="c">
+  <div class="rw" style="margin-bottom:7px">
+    <b style="color:#0369a1">🌤️ सेक्टर-49 नोएडा लाइव मौसम (12 बॉक्स)</b>
+    <span id="uTm" style="font-size:10px;color:#64748b">--:--</span>
+  </div>
+  <div class="g3">
+    <div class="box" style="background:#fff7ed;border-color:#fdba74"><div class="lbl">🌡️ तापमान</div><div class="val" id="w1">--°C</div><div class="sub">अभी बाहर</div></div>
+    <div class="box" style="background:#fef2f2;border-color:#fca5a5"><div class="lbl">🥶 महसूस</div><div class="val" id="w2">--°C</div><div class="sub">Feels Like</div></div>
+    <div class="box" style="background:#fffbeb;border-color:#fcd34d"><div class="lbl">📈 कम/ज़्यादा</div><div class="val" id="w3" style="font-size:13px">--/--°</div><div class="sub">आज का पारा</div></div>
+
+    <div class="box" style="background:#fefce8;border-color:#fde047"><div class="lbl">🍃 हवा AQI</div><div class="val" id="w4">--</div><div class="sub" id="w4s">जाँच जारी</div></div>
+    <div class="box" style="background:#f5f3ff;border-color:#c4b5fd"><div class="lbl">🫁 PM2.5</div><div class="val" id="w5">--</div><div class="sub" id="w5s">PM10: --</div></div>
+    <div class="box" style="background:#eff6ff;border-color:#93c5fd"><div class="lbl">💧 हवा नमी</div><div class="val" id="w6">--%</div><div class="sub">Humidity</div></div>
+
+    <div class="box" style="background:#f1f5f9;border-color:#cbd5e1"><div class="lbl">🌫️ दृश्यता</div><div class="val" id="w7">--</div><div class="sub" id="w7s">कोहरा</div></div>
+    <div class="box" style="background:#ecfeff;border-color:#67e8f9"><div class="lbl">🌧️ बारिश %</div><div class="val" id="w8">--%</div><div class="sub" id="w8s">0 mm</div></div>
+    <div class="box" style="background:#f0fdf4;border-color:#86efac"><div class="lbl">💨 हवा गति</div><div class="val" id="w9">-- km/h</div><div class="sub" id="w9s">दिशा</div></div>
+
+    <div class="box" style="background:#f8fafc;border-color:#cbd5e1"><div class="lbl">☁️ बादल</div><div class="val" id="w10">--%</div><div class="sub">Cloud</div></div>
+    <div class="box" style="background:#fffbeb;border-color:#fbbf24"><div class="lbl">☀️ धूप UV</div><div class="val" id="w11">--</div><div class="sub" id="w11s">सोलर</div></div>
+    <div class="box" style="background:#fff7ed;border-color:#fb923c"><div class="lbl">🌅 उदय / 🌇 अस्त</div><div class="val" id="w12" style="font-size:11.5px">-- / --</div><div class="sub">सूर्य समय</div></div>
+  </div>
+</div>
+
+<!-- 3. SMART TIPS & LIVE QUICK LINKS -->
+<div class="c" style="background:#fffbeb;border-color:#fde68a">
+  <b style="color:#92400e">💡 अपार्टमेंट व 3 kW सोलर सलाह</b>
+  <div id="tip" style="font-size:11px;color:#78350f;margin-top:4px;line-height:1.45">मौसम डेटा लोड हो रहा है...</div>
+  <div class="g2" style="margin-top:7px">
+    <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" class="btnL" style="background:#e0f2fe;color:#0369a1">🚂 लाइव ट्रेन स्टेटस</a>
+    <a href="https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZxYUdjU0FtVnVHZ0pWVXlnQVAB?hl=hi&gl=IN&ceid=IN:hi" target="_blank" class="btnL" style="background:#fee2e2;color:#991b1b">📰 ताज़ा लाइव समाचार</a>
+  </div>
+</div>
+
+<!-- 4. 5-DAY FORECAST -->
+<div class="c">
+  <b style="color:#0369a1">📅 अगले 5 दिनों का पूर्वानुमान</b>
+  <div id="fc" style="margin-top:5px"></div>
+</div>
+
+<script>
+function ld(){
+  document.getElementById("wSt").textContent="🔄 ताज़ा डेटा आ रहा है...";
+  Promise.all([
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=28.5624&longitude=77.3755&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,cloud_cover,wind_speed_10m,wind_direction_10m,visibility&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max&timezone=Asia/Kolkata").then(function(r){return r.json();}),
+    fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=28.5624&longitude=77.3755&current=us_aqi,pm2_5,pm10").then(function(r){return r.json();})
+  ]).then(function(res){
+    var w=res[0],a=res[1],c=w.current,d=w.daily,aq=a.current;
+    document.getElementById("w1").textContent=c.temperature_2m+"°C";
+    document.getElementById("w2").textContent=c.apparent_temperature+"°C";
+    document.getElementById("w3").textContent=Math.round(d.temperature_2m_min[0])+"° / "+Math.round(d.temperature_2m_max[0])+"°";
+    document.getElementById("w4").textContent=aq.us_aqi;
+    document.getElementById("w4s").textContent=aq.us_aqi>250?"⚠️ ख़राब":(aq.us_aqi>150?"मध्यम":"✅ साफ़");
+    document.getElementById("w5").textContent=Math.round(aq.pm2_5)+" µg";
+    document.getElementById("w5s").textContent="PM10: "+Math.round(aq.pm10);
+    document.getElementById("w6").textContent=c.relative_humidity_2m+"%";
+    var vis=c.visibility||0;
+    document.getElementById("w7").textContent=vis>=1000?(vis/1000).toFixed(1)+" km":vis+" m";
+    document.getElementById("w7s").textContent=vis<1000?"⚠️ कोहरा":"✅ साफ़";
+    var rp=d.precipitation_probability_max[0]||0;
+    document.getElementById("w8").textContent=rp+"%";
+    document.getElementById("w8s").textContent=(c.precipitation||0)+" mm";
+    document.getElementById("w9").textContent=Math.round(c.wind_speed_10m)+" km/h";
+    var dirs=["N","NE","E","SE","S","SW","W","NW"];
+    document.getElementById("w9s").textContent="दिशा: "+dirs[Math.round((c.wind_direction_10m||0)/45)%8];
+    var cld=c.cloud_cover||0;
+    document.getElementById("w10").textContent=cld+"%";
+    document.getElementById("w11").textContent=(d.uv_index_max[0]||0).toFixed(1);
+    document.getElementById("w11s").textContent=cld<35?"☀️ तेज़ धूप":"⛅ सामान्य";
+    var sr=d.sunrise[0].slice(-5),ss=d.sunset[0].slice(-5);
+    document.getElementById("w12").textContent=sr+" / "+ss;
+
+    var t=[];
+    if(vis<1000)t.push("🌫️ कोहरा अधिक है—गाड़ी निकालते समय फॉग लाइट ऑन रखें।");
+    if(aq.us_aqi>250)t.push("😷 प्रदूषण (AQI "+aq.us_aqi+") ज़्यादा है—सुबह-शाम बाहर टहलने से बचें।");
+    if(cld<35)t.push("☀️ आसमान साफ़ है—3 kW सोलर पैनल से बढ़िया बिजली बनेगी।");
+    if(!t.length)t.push("✅ मौसम सामान्य है। शाम "+ss+" बजे के बाद कॉमन लाइट्स चालू करें।");
+    document.getElementById("tip").innerHTML=t.join("<br>");
+
+    var days=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],h="";
+    for(var i=0;i<5;i++){
+      var dt=new Date(d.time[i]),dn=i===0?"आज":days[dt.getDay()]+" ("+dt.getDate()+"/"+(dt.getMonth()+1)+")";
+      h+="<div class='dayRow'><b>"+dn+"</b><span style='color:#0284c7'>🌧️ "+(d.precipitation_probability_max[i]||0)+"%</span><span><b>"+Math.round(d.temperature_2m_min[i])+"°</b> — <b>"+Math.round(d.temperature_2m_max[i])+"°C</b></span></div>";
+    }
+    document.getElementById("fc").innerHTML=h;
+    document.getElementById("uTm").textContent=new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById("wSt").textContent="✅ लाइव मौसम व बाज़ार चालू";
+  }).catch(function(){
+    document.getElementById("wSt").textContent="⚠️ नेटवर्क धीमा है, रिफ्रेश दबाएँ";
+  });
+}
+ld();
+</script>
+</body>
+</html>
