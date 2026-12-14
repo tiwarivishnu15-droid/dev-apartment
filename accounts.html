@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>हिसाब, खरीदारी लिस्ट व निर्माण फंड • देवा अपार्टमेंट</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{max-width:450px;margin:auto;padding:10px;font-size:12px;color:#064e3b;background:#ecfdf5}
+.hd{background:linear-gradient(135deg,#064e3b,#047857,#059669);color:#fff;padding:12px;border-radius:16px;margin-bottom:8px;box-shadow:0 3px 10px rgba(6,78,59,.2)}
+.c{background:#fff;border:1px solid #a7f3d0;border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.p{border-radius:8px;border:0;padding:6px 9px;font-weight:700;font-size:11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.navB{background:#fff;padding:4px 7px;border-radius:8px;text-decoration:none;font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+input,select{width:100%;border:1.5px solid #6ee7b7;background:#f0fdf4;border-radius:8px;padding:6px;font-size:11.5px;margin-top:4px}
+.bg{background:#059669;color:#fff}.bo{background:#d97706;color:#fff}.br{background:#dc2626;color:#fff}
+.by{background:#fef3c7;color:#92400e;border:1px solid #fde68a}.bb{background:#0284c7;color:#fff}
+.bx{padding:7px;border-radius:9px;text-align:center}
+.tag{display:inline-block;padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:700}
+.item{padding:7px 0;border-bottom:1px solid #d1fae5}
+.item:last-child{border-bottom:0;padding-bottom:0}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="rw">
+    <div>
+      <b style="font-size:14.5px">🧾 हिसाब, खरीदारी लिस्ट व फंड</b>
+      <div style="font-size:10px;color:#d1fae5">देवा अपार्टमेंट • होम पेज से लाइव जुड़ा</div>
+    </div>
+    <div style="display:flex;gap:4px">
+      <a href="./" class="navB" title="Home">🏠</a>
+      <a href="meter.html" class="navB" title="Meter">🧮</a>
+      <a href="water.html" class="navB" title="Water">💧</a>
+      <a href="lights.html" class="navB" title="Lights">💡</a>
+      <a href="notice.html" class="navB" title="Notice">📢</a>
+      <a href="security.html" class="navB" title="Security">🛡️</a>
+      <a href="help.html" class="navB" title="Help">🛠️</a>
+    </div>
+  </div>
+  <div class="rw" style="margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.2);font-size:10.5px">
+    <span>UPI: <b>9891357562@ptsbi</b></span>
+    <span id="sySt">🔄 Syncing...</span>
+  </div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:6px">
+    <b>🏦 सोसायटी कुल फंड व निर्माण बचत</b>
+    <button onclick="shRep()" class="p bb" style="padding:3px 7px;font-size:10px">📲 ग्रुप रिपोर्ट</button>
+  </div>
+  <div class="g3">
+    <div class="bx" style="background:#ecfdf5;border:1px solid #6ee7b7">
+      <div style="font-size:9.5px;color:#065f46">💰 कुल जमा</div>
+      <b id="bIn" style="font-size:13.5px;color:#059669">₹0</b>
+    </div>
+    <div class="bx" style="background:#fef2f2;border:1px solid #fecaca">
+      <div style="font-size:9.5px;color:#991b1b">💸 कुल खर्च</div>
+      <b id="bOut" style="font-size:13.5px;color:#dc2626">₹0</b>
+    </div>
+    <div class="bx" style="background:#fffbeb;border:1px solid #fde68a">
+      <div style="font-size:9.5px;color:#92400e">🏗️ निर्माण फंड</div>
+      <b id="bPrj" style="font-size:13.5px;color:#d97706">₹0</b>
+    </div>
+  </div>
+  <div class="g2" style="margin-top:7px">
+    <a href="upi://pay?pa=9891357562@ptsbi&pn=Deva%20Apartment&cu=INR" class="p bg">💳 Pay via UPI App</a>
+    <button onclick="cpUpi()" class="p by">📋 Copy UPI ID</button>
+  </div>
+</div>
+
+<div class="c" style="border-color:#93c5fd;background:#f8fafc">
+  <div class="rw" style="margin-bottom:4px">
+    <b style="color:#1e3a8a">🛒 बिल्डिंग व पार्किंग कॉमन सामान लिस्ट</b>
+    <button onclick="shShop()" class="p bb" style="padding:3px 7px;font-size:10px">📲 लिस्ट भेजें</button>
+  </div>
+  <select id="shSel" onchange="if(this.value)shIt.value=this.value">
+    <option value="">-- बिल्डिंग / पार्किंग सामान चुनें (1-टैप) --</option>
+    <optgroup label="⚡ बिजली, पैनल, फ्यूज़ व लाइटिंग">
+      <option value="नया मेन बिजली पैनल (12-मीटर)">नया मेन बिजली पैनल (12-मीटर)</option>
+      <option value="मेन कटआउट फ्यूज़ / HRC फ्यूज़ व फ्यूज़ वायर">मेन कटआउट फ्यूज़ / HRC फ्यूज़ व फ्यूज़ वायर</option>
+      <option value="MCB / बसबार / चेंजओवर स्विच">MCB / बसबार / चेंजओवर स्विच</option>
+      <option value="मेन सर्विस वायर / केबल व टेप">मेन सर्विस वायर / केबल व टेप</option>
+      <option value="अर्थिंग पाइप व कॉपर तार">अर्थिंग पाइप व कॉपर तार</option>
+      <option value="पार्किंग / सीढ़ी LED ट्यूबलाइट या बल्ब">पार्किंग / सीढ़ी LED ट्यूबलाइट या बल्ब</option>
+      <option value="वाटरप्रूफ गेट लाइट / होल्डर / स्विच">वाटरप्रूफ गेट लाइट / होल्डर / स्विच</option>
+      <option value="स्मार्ट वाई-फाई स्विच / टाइमर">स्मार्ट वाई-फाई स्विच / टाइमर</option>
+    </optgroup>
+    <optgroup label="💧 पानी, टंकी व 2 HP मोटर">
+      <option value="2 HP मोटर कैपेसिटर / स्टार्टर">2 HP मोटर कैपेसिटर / स्टार्टर</option>
+      <option value="टंकी फ्लोट स्विच / ऑटो यूनिट">टंकी फ्लोट स्विच / ऑटो यूनिट</option>
+      <option value="फुट वॉल्व / बॉल वॉल्व / NRV">फुट वॉल्व / बॉल वॉल्व / NRV</option>
+      <option value="PVC / CPVC पाइप, एल्बो, टी व सॉल्वेंट">PVC / CPVC पाइप, एल्बो, टी व सॉल्वेंट</option>
+      <option value="पानी टंकी का नया ढक्कन">पानी टंकी का नया ढक्कन</option>
+    </optgroup>
+    <optgroup label="🏗️ निर्माण, सीलन व पार्किंग सुरक्षा">
+      <option value="काला बिटुमिन पेंट (सीलन के लिए)">काला बिटुमिन पेंट (सीलन के लिए)</option>
+      <option value="Dr. Fixit / वाटरप्रूफिंग केमिकल">Dr. Fixit / वाटरप्रूफिंग केमिकल</option>
+      <option value="पार्किंग / सीढ़ी टाइल्स व व्हाइट सीमेंट">पार्किंग / सीढ़ी टाइल्स व व्हाइट सीमेंट</option>
+      <option value="पार्किंग रबर व्हील स्टॉपर / रिफ़्लेक्टर">पार्किंग रबर व्हील स्टॉपर / रिफ़्लेक्टर</option>
+      <option value="मेन गेट / छत दरवाज़े का भारी ताला-चाबी">मेन गेट / छत दरवाज़े का भारी ताला-चाबी</option>
+      <option value="गेट कब्ज़े, चिटकनी व ग्रीस">गेट कब्ज़े, चिटकनी व ग्रीस</option>
+    </optgroup>
+    <optgroup label="🧹 कॉमन एरिया सफ़ाई सामान">
+      <option value="पार्किंग सींक झाड़ू व फूल झाड़ू">पार्किंग सींक झाड़ू व फूल झाड़ू</option>
+      <option value="बड़ा वाइपर (Wiper) व मॉप">बड़ा वाइपर (Wiper) व मॉप</option>
+      <option value="कॉमन डस्टबिन व कचरा बैग">कॉमन डस्टबिन व कचरा बैग</option>
+      <option value="फ़िनाइल, क्लीनर व ब्लीचिंग पाउडर">फ़िनाइल, क्लीनर व ब्लीचिंग पाउडर</option>
+      <option value="पानी छिड़काव पाइप (Hose Pipe)">पानी छिड़काव पाइप (Hose Pipe)</option>
+    </optgroup>
+  </select>
+  <div class="g2">
+    <input id="shIt" placeholder="सामान का नाम व मात्रा (जैसे: 32A फ्यूज़ 4 पीस)">
+    <input id="shBy" placeholder="किसने लिखा (जैसे: F-01)">
+  </div>
+  <button onclick="addShop()" class="p bb" style="width:100%;margin-top:6px">➕ खरीदारी लिस्ट में जोड़ें</button>
+  <div id="shopBox" style="font-size:11px;margin-top:8px"></div>
+</div>
+
+<div class="c" style="border-color:#fecaca;background:#fffbfb">
+  <div class="rw" style="margin-bottom:4px">
+    <b style="color:#991b1b">⏳ इस माह का बाकी मेंटेनेंस (Pending)</b>
+    <span id="duCnt" style="font-size:10px;font-weight:700;color:#dc2626">0 बाकी</span>
+  </div>
+  <div id="duBox" style="font-size:10.5px;color:#7f1d1d"></div>
+</div>
+
+<div class="c">
+  <b>💸 पेमेंट एंट्री जमा करें (होम पेज पर ऑटो-अपडेट होगा)</b>
+  <div class="g2">
+    <select id="pFl"></select>
+    <select id="pTp">
+      <option value="Maint">🧾 मासिक मेंटेनेंस</option>
+      <option value="Project">🏗️ निर्माण फंड (पैनल/टाइल्स/पेंट)</option>
+    </select>
+  </div>
+  <div class="g2">
+    <select id="pMd">
+      <option value="UPI">📱 UPI ट्रांसफर</option>
+      <option value="Cash">💵 नकद (Cash)</option>
+    </select>
+    <input id="pAm" type="number" placeholder="रकम ₹ (जैसे: 30 या 500)">
+  </div>
+  <input id="pUt" placeholder="12-अंकों का UTR नंबर / नकद लेने वाले का नाम">
+  <button onclick="addPay()" class="p bg" style="width:100%;margin-top:6px">📩 पेमेंट प्रूफ जमा करें</button>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:5px">
+    <b>📋 पेमेंट वेरिफ़िकेशन लेजर</b>
+    <span id="vTot" style="font-size:10px;font-weight:700;color:#047857">Verified: ₹0</span>
+  </div>
+  <div id="payBox" style="font-size:11px"></div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:5px">
+    <b>🏗️ निर्माण व दुकान खर्च रिकॉर्ड (पैनल / टाइल्स / काला पेंट)</b>
+    <button onclick="addPrjEx()" class="p bo" style="padding:3px 7px;font-size:10px">➕ सामान खर्च</button>
+  </div>
+  <div id="prjBox" style="font-size:11px"></div>
+</div>
+
+<div class="c">
+  <div class="rw" style="margin-bottom:5px">
+    <b>📚 पिछले महीनों का पक्का रिकॉर्ड (Archive)</b>
+    <button onclick="svArc()" class="p bb" style="padding:3px 7px;font-size:10px">💾 माह सेव करें</button>
+  </div>
+  <div id="arcBox" style="font-size:11px"></div>
+</div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwVGP3wL2vjRldflghZKPtMPPQ-aS1J5_1GM0R_w86gg0XoJ1J5SOLZYToBMd8t3uc6Tw/exec";
+let N=["विष्णु दत्त तिवारी","अनुज राय","अंकुर श्रीवास्तव","राजेंद्र गोसाई","सचिन ठाकुर","बलराम जी","सुमित सिंह","अंकित पांडे","दीक्षित जी","अलीमुद्दीन हुसैन","मुकेश रावत"];
+let S=JSON.parse(localStorage.getItem("dv27"))||{m:"दिसंबर 2026",ex:[],fl:N.map((n,k)=>({id:`F-${k<9?'0':''}${k+1}`,n,ph:k?"":"9891357562",a:30,p:0,mp:0,qp:0,y:0,lr:0,d:"फिक्स ₹30"}))};
+
+const go=q=>fetch(`${API}?${q}&_=${Date.now()}`,{mode:'no-cors'}).catch(()=>{});
+function sv(){localStorage.setItem("dv27",JSON.stringify(S));go(`action=save&data=${encodeURIComponent(JSON.stringify(S))}`);rn();}
+function sy(){fetch(`${API}?action=get&_=${Date.now()}`).then(r=>r.json()).then(d=>{if(d&&d.fl){S=d;localStorage.setItem("dv27",JSON.stringify(S));}sySt.textContent="✅ Live Sync";rn();}).catch(()=>{sySt.textContent="📴 Offline";rn();});}
+
+function cpUpi(){
+  navigator.clipboard?.writeText("9891357562@ptsbi");
+  alert("✅ UPI ID कॉपी हो गई: 9891357562@ptsbi\nपेमेंट करने के बाद नीचे UTR नंबर डालकर जमा करें।");
+}
+
+function addShop(){
+  let it=shIt.value.trim();
+  if(!it)return alert("कृपया सामान चुनें या नाम लिखें!");
+  S.shop=S.shop||[];
+  S.shop.unshift({
+    it,
+    by:shBy.value.trim()||"निवासी",
+    ok:0,
+    am:0,
+    dt:new Date().toLocaleDateString('hi-IN',{day:'2-digit',month:'short'})
+  });
+  shIt.value=shBy.value=shSel.value="";sv();
+}
+
+function buyShop(i){
+  let x=S.shop[i];
+  let am=Number(prompt(`✅ '${x.it}' कितने रुपये (₹) में खरीदा गया? (अगर पता नहीं तो 0 लिखें):`,"0"));
+  if(isNaN(am)||am<0)return;
+  let who=prompt("किसने खरीदा? (जैसे: F-01 विष्णु जी):","F-01")||"Admin";
+  x.ok=1;x.am=am;x.by=who.trim();
+  if(am>0 && confirm(`क्या ₹${am} का यह सामान खर्च होम पेज के 11 फ्लैट्स में भी जोड़ना है?`)){
+    let s=Math.ceil(am/11);
+    S.ex=S.ex||[];
+    S.ex.push({t:`🛒 ${x.it} (${x.by})`,a:am,s});
+    S.fl.forEach(f=>{f.a=Number(f.a)+s;f.d+=`+सामान₹${s}`;});
+  }
+  sv();
+}
+
+function delShop(i){
+  if(prompt("Admin PIN (4427):")=="4427"&&confirm("इस सामान को लिस्ट से हटाएँ?")){S.shop.splice(i,1);sv();}
+}
+
+function shShop(){
+  let pend=(S.shop||[]).filter(x=>!x.ok).map((x,i)=>`${i+1}. ${x.it} (${x.by})`);
+  if(!pend.length)return alert("अभी खरीदने के लिए कोई सामान बाकी नहीं है!");
+  let msg=`🛒 *देवा अपार्टमेंट कॉमन खरीदारी लिस्ट*\n\n${pend.join("\n")}\n\nकृपया दुकान से आते समय यह सामान ले आएँ। 🙏`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+}
+
+function addPay(){
+  let idx=Number(pFl.value),f=S.fl[idx];
+  let a=Number(pAm.value),ut=pUt.value.trim();
+  if(!a||a<=0)return alert("कृपया सही रकम ₹ दर्ज करें!");
+  if(!ut)return alert("कृपया UPI UTR नंबर या Cash विवरण लिखें!");
+  S.utr=S.utr||[];
+  S.utr.unshift({
+    idx,fl:`${f.id} • ${f.n}`,tp:pTp.value,md:pMd.value,a,ut,ok:0,
+    dt:new Date().toLocaleDateString('hi-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})
+  });
+  pAm.value=pUt.value="";sv();
+  alert("✅ आपकी पेमेंट एंट्री दर्ज हो गई है! एडमिन वेरिफ़ाई करते ही होम पेज पर अपने आप अपडेट हो जाएगी।");
+}
+
+function verPay(i){
+  if(prompt("Admin PIN दर्ज करें:")!="4427")return alert("गलत PIN!");
+  let x=S.utr[i];if(x.ok)return;x.ok=1;
+  if(x.tp!="Project" && S.fl[x.idx]){
+    let f=S.fl[x.idx];
+    if(!f.p){
+      let dt=new Date().getDate(),r=dt<=10?(11-dt)*10:-Math.min(750,10*Math.pow(2,dt-11));
+      f.p=1;
+      let st=r>0?Math.min(250-(f.mp||0),750-(f.qp||0),r):r;
+      f.lr=st;f.mp=(f.mp||0)+st;f.qp=(f.qp||0)+st;
+      f.y=Math.max(-3000,Math.min(3000,(f.y||0)+st));
+    }
+  }
+  sv();
+  alert(`✅ वेरिफ़ाई हो गया! ${x.fl} का स्टेटस होम पेज पर भी अपडेट कर दिया गया है।`);
+}
+
+function delPay(i){if(prompt("Admin PIN:")=="4427"&&confirm("क्या यह एंट्री हटाना चाहते हैं?")){S.utr.splice(i,1);sv();}}
+
+function waRec(i){
+  let x=S.utr[i],f=S.fl[x.idx]||{};
+  let msg=`🧾 *देवा अपार्टमेंट डिजिटल रसीद*\nफ्लैट: ${x.fl}\nमद: ${x.tp=="Project"?"निर्माण/मरम्मत फंड":"मासिक मेंटेनेंस ("+(S.m||"")+")"}\nरकम: ₹${x.a} (${x.md})\nRef/UTR: ${x.ut}\nस्थिति: ${x.ok?"✅ वेरिफ़ाई व जमा":"⏳ जांच में"}\nधन्यवाद! 🙏`;
+  window.open(`https://wa.me/${f.ph?'91'+f.ph:''}?text=${encodeURIComponent(msg)}`);
+}
+
+function addPrjEx(){
+  if(prompt("Admin PIN:")!="4427")return alert("गलत PIN!");
+  let t=prompt("काम व दुकान का नाम (जैसे: नया बिजली पैनल / काला बिटुमिन पेंट):");if(!t||!t.trim())return;
+  let a=Number(prompt("कुल बिल रकम ₹:"));if(!a||a<=0)return;
+  let sh=confirm("क्या इस खर्च का बराबर हिस्सा (₹"+Math.ceil(a/11)+"/फ्लैट) होम पेज के सभी 11 फ्लैट्स में भी जोड़ना है?");
+  S.pex=S.pex||[];S.pex.unshift({t:t.trim(),a,dt:new Date().toLocaleDateString('hi-IN',{day:'2-digit',month:'short'})});
+  if(sh){
+    let s=Math.ceil(a/11);S.ex=S.ex||[];S.ex.push({t:"🏗️ "+t.trim(),a,s});
+    S.fl.forEach(f=>{f.a=Number(f.a)+s;f.d+=`+निर्माण₹${s}`;});
+  }
+  sv();
+}
+function delPrjEx(i){if(prompt("Admin PIN:")=="4427"&&confirm("यह रिकॉर्ड हटाएँ?")){S.pex.splice(i,1);sv();}}
+
+function svArc(){
+  if(prompt("Admin PIN:")!="4427")return alert("गलत PIN!");
+  let mn=prompt("महीने का नाम लिखें:",S.m||"दिसंबर 2026");if(!mn)return;
+  let col=0,pdC=0;(S.fl||[]).forEach(f=>{if(f.p){col+=(Number(f.a)||30);pdC++;}});
+  let exp=(S.ex||[]).reduce((x,y)=>x+(Number(y.a)||0),0);
+  S.arc=S.arc||[];S.arc.unshift({mn:mn.trim(),col,exp,net:col-exp,pdC});sv();
+}
+
+function shRep(){
+  let col=0,pdC=0,du=[];(S.fl||[]).forEach(f=>{if(f.p){col+=(Number(f.a)||30);pdC++;}else du.push(f.id);});
+  let exp=(S.ex||[]).reduce((x,y)=>x+(Number(y.a)||0),0);
+  let msg=`📊 *देवा अपार्टमेंट मासिक हिसाब (${S.m||""})*\n✅ जमा फ्लैट्स: ${pdC}/11 (कुल जमा: ₹${col})\n💸 कुल खर्च: ₹${exp}\n🏦 शुद्ध शेष फंड: ₹${col-exp}\n⏳ बाकी फ्लैट्स: ${du.join(", ")||"कोई नहीं"}\nUPI: 9891357562@ptsbi\nपोर्टल: https://tiwarivishnu15-droid.github.io/dev-apartment/`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+}
+
+function rn(){
+  if(!pFl.options.length)pFl.innerHTML=(S.fl||[]).map((f,i)=>`<option value="${i}">${f.id} • ${f.n}</option>`).join("");
+  let col=0,duList=[];
+  (S.fl||[]).forEach(f=>{if(f.p)col+=(Number(f.a)||30);else duList.push(`${f.id} (${f.n.split(" ")[0]} ₹${f.a})`);});
+  let exp=(S.ex||[]).reduce((x,y)=>x+(Number(y.a)||0),0);
+  let pIn=0,uTot=0,cTot=0;
+  (S.utr||[]).forEach(x=>{if(x.ok){if(x.tp=="Project")pIn+=x.a;if(x.md=="UPI")uTot+=x.a;else cTot+=x.a;}});
+  let pOut=(S.pex||[]).reduce((x,y)=>x+(Number(y.a)||0),0);
+
+  bIn.textContent=`₹${col}`;bOut.textContent=`₹${exp}`;bPrj.textContent=`₹${pIn-pOut}`;
+  vTot.textContent=`Verified: UPI ₹${uTot} | Cash ₹${cTot}`;
+
+  shopBox.innerHTML=(S.shop||[]).map((x,i)=>`<div class="item rw">
+    <div>
+      <b style="${x.ok?'text-decoration:line-through;color:#64748b':''}">${x.ok?'✅':'🛒'} ${x.it}</b>
+      <div style="font-size:10px;color:#475569">${x.ok?`खरीदा: <b>${x.by}</b> ${x.am?`• <b>₹${x.am}</b>`:''}`:`मांग: ${x.by} (${x.dt})`}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px">
+      ${x.ok?'<span class="tag" style="background:#dcfce7;color:#166534">आ गया</span>':`<button onclick="buyShop(${i})" class="p bg" style="padding:3px 6px;font-size:9.5px">✅ खरीदा</button>`}
+      <span onclick="delShop(${i})" style="cursor:pointer;color:#94a3b8;margin-left:2px">✕</span>
+    </div>
+  </div>`).join("")||"<div style='color:#64748b'>अभी खरीदारी के लिए कोई सामान नहीं लिखा गया है।</div>";
+
+  duCnt.textContent=`${duList.length} बाकी`;
+  duBox.innerHTML=duList.length?duList.join(" • "):"<span style='color:#059669;font-weight:700'>🎉 सभी 11 फ्लैट्स का मेंटेनेंस जमा हो चुका है!</span>";
+
+  payBox.innerHTML=(S.utr||[]).map((x,i)=>`<div class="item rw">
+    <div>
+      <b>${x.fl}</b> • <span style="color:#047857;font-weight:700">₹${x.a}</span>
+      <span style="font-size:9.5px;background:#e0f2fe;color:#075985;padding:1px 5px;border-radius:5px">${x.tp=="Project"?"🏗️ निर्माण":"🧾 बिल"} (${x.md})</span>
+      <div style="font-size:10px;color:#475569;margin-top:2px">Ref: <b>${x.ut}</b> • ${x.dt}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px">
+      <button onclick="waRec(${i})" class="p bg" style="padding:3px 6px;font-size:10px">📲</button>
+      ${x.ok?'<span style="color:#059669;font-weight:700;font-size:10px">✅</span>':`<button onclick="verPay(${i})" class="p by" style="padding:3px 6px;font-size:10px">⏳ Verify</button>`}
+      <span onclick="delPay(${i})" style="cursor:pointer;color:#dc2626;margin-left:2px">✕</span>
+    </div>
+  </div>`).join("")||"<div style='color:#64748b'>अभी तक कोई UPI या Cash एंट्री जमा नहीं हुई है।</div>";
+
+  prjBox.innerHTML=(S.pex||[]).map((e,i)=>`<div class="item rw">
+    <span>• <b>${e.t}</b> <span style="color:#64748b;font-size:9.5px">(${e.dt})</span></span>
+    <div><b style="color:#d97706">₹${e.a}</b><span onclick="delPrjEx(${i})" style="cursor:pointer;color:#dc2626;margin-left:6px">✕</span></div>
+  </div>`).join("")||"<div style='color:#64748b'>पैनल, टाइल्स या काले पेंट का कोई खर्च अभी दर्ज नहीं है।</div>";
+
+  arcBox.innerHTML=(S.arc||[]).map(a=>`<div class="item rw">
+    <div><b>🗓️ ${a.mn}</b> <span style="font-size:10px;color:#475569">(${a.pdC}/11 जमा)</span></div>
+    <div style="text-align:right"><span style="color:#059669">जमा: ₹${a.col}</span> • <span style="color:#dc2626">खर्च: ₹${a.exp}</span><br><b>शेष: ₹${a.net}</b></div>
+  </div>`).join("")||"<div style='color:#64748b'>अभी पिछले महीनों का कोई रिकॉर्ड सेव नहीं है।</div>";
+}
+rn();sy();setInterval(sy,60000);
+</script>
+</body>
+</html><!-- END -->
