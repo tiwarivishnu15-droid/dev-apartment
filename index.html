@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>देवा अपार्टमेंट</title><script>let U=JSON.parse(localStorage.getItem("dvUser")||"null");if(!U)location.replace("login.html");</script><style>*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}body{max-width:450px;margin:auto;padding:8px;font-size:12px;color:#291d12;background:#fdf8f3}.hd{background:linear-gradient(135deg,#6b1414,#b45309);color:#fff;padding:10px;border-radius:14px;margin-bottom:6px}.c{background:#fff;border:1px solid #f3e8d8;border-radius:10px;padding:7px;margin-bottom:6px}.p{border-radius:7px;border:0;padding:5px 7px;font-weight:700;font-size:11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.rw{display:flex;justify-content:space-between;align-items:center;gap:4px}.navG{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px}.navB{padding:7px 3px;border-radius:9px;text-align:center;font-weight:700;font-size:11px;display:flex;flex-direction:column;align-items:center;border:1px solid #0001;cursor:pointer}.navB span{font-size:16px}input{width:100%;border:1.5px solid #fcd34d;background:#fffdf9;border-radius:7px;padding:5px;font-size:12px;margin-top:4px}.h{display:none!important}.bo{background:#c2410c;color:#fff}.bg{background:#059669;color:#fff}.br{background:#dc2626;color:#fff}.by{background:#fef3c7;color:#92400e;border:1px solid #fde68a}.nt{border-left:4px solid #d97706;padding:5px 7px;background:#fffbeb;border-radius:6px;margin-bottom:4px;font-size:11px;font-weight:600;color:#78350f}#pM{position:fixed;inset:0;background:#000b;z-index:50;padding:9px;overflow:auto}@media print{body>*:not(#pM){display:none!important}#pM{position:static!important;background:#fff!important;padding:0!important}.np{display:none!important}}</style></head><body>
+<div class="hd"><div class="rw"><div><div style="font-size:19px;font-weight:900">🛕 देवा अपार्टमेंट</div><div style="font-size:10px;color:#fde68a">हनुमान विहार, बरौला, Sec-49, नोएडा</div><div id="uBar" style="font-size:10px;font-weight:700"></div></div><div style="display:flex;flex-direction:column;gap:3px"><button onclick="tA()" id="aB" class="p by">🔒</button><button onclick="localStorage.removeItem('dvUser');location.replace('login.html')" class="p br">🚪</button></div></div><div style="text-align:center;background:#0004;border-radius:10px;padding:6px;margin:6px 0 4px"><div id="dT" style="font-size:11px;color:#fde68a">🪔</div><div id="ck" style="font-size:24px;font-weight:900;color:#fef08a">--:--:--</div></div><div class="rw" style="font-size:10px"><span onclick="location.href='weather.html'">🍃AQI <b id="aq">--</b> • 🌡️<b id="tm">--</b></span><b id="sy" style="color:#86efac">● Live</b><b id="qB"></b><span>✨10⭐=₹1</span></div></div>
+<div id="p1" class="nt" style="border-left-color:#c2410c;background:#fff7ed"></div><div id="p2" class="nt" style="border-left-color:#059669;background:#ecfdf5"></div><div id="p3" class="nt" style="border-left-color:#2563eb;background:#eff6ff"></div>
+<div class="ad h c"><b>✏️ सूचनाएँ:</b><input id="i1"><input id="i2"><input id="i3"><button onclick="sP()" class="p bo" style="width:100%;margin-top:4px">💾 सेव</button></div>
+<div id="navBox" class="navG"></div><div id="hidBox" class="ad h c" style="font-size:10px"></div>
+<div class="c rw" style="background:#fffbeb"><b id="mN"></b><b id="sm" style="color:#b45309"></b><div style="display:flex;gap:3px"><button onclick="addFl()" class="ad h p bg">➕</button><button onclick="oH()" class="p by">📜</button><button onclick="oP(-1)" class="p by">📊</button><button onclick="qSt()" class="ad h p bo">🎁</button><button onclick="nM()" class="ad h p br">🔄</button></div></div>
+<div id="fL"></div><div class="c"><b>🏆 रेटिंग सूची</b><div id="rL" style="font-size:11px;margin-top:3px"></div></div>
+<div id="pM" class="h"><div style="background:#fff;max-width:430px;margin:auto;border-radius:10px;padding:7px"><div class="rw np" style="margin-bottom:5px"><button onclick="window.print()" class="p bg">🖨️ PDF</button><button onclick="pM.classList.add('h')" class="p br">✖</button></div><div id="pS"></div></div></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyTXdHgg4PoHkyDA_ssiwyG3PPSekj5N1BiGYDhEQQkEnxnE3W4lvhxZRjfwUjyXlab/exec",G=i=>document.getElementById(i),UPI="9891357562@ptsbi",TD='style="border:1px solid #f59e0b;padding:3px"';
+let ad=localStorage.getItem("dvAd")=="1"?1:0,N=["विष्णु दत्त तिवारी","अनुज राय","अंकुर श्रीवास्तव","राजेंद्र गोसाई","सचिन ठाकुर","बलराम जी","सुमित सिंह","अंकित पांडे","दीक्षित जी","अलीमुद्दीन हुसैन","मुकेश रावत"];
+const DP=[
+  "मीटर का ₹30 चार्ज मीटर में है; यहाँ साझा खर्च, बिजली बिल व रेटिंग दिखेगी।",
+  "📱 लॉगिन +1⭐/दिन (20⭐), वोटिंग +30⭐, नोटिस पढ़ना +25⭐, लाइट +20⭐।",
+  "🚗 गाड़ी +30⭐, समय पर बिल +100⭐, सफाई/पार्सल +25⭐ (250⭐/माह, 10⭐=₹1)।"
+];
+const DN=[{id:"lt",ic:"💡",t:"लाइट्स",u:"lights.html",bg:"#fef9c3",c:"#854d0e",v:1},{id:"kh",ic:"📒",t:"खर्च",u:"kharch.html",bg:"#ffedd5",c:"#9a3412",v:1},{id:"nt",ic:"📢",t:"नोटिस",u:"notice.html",bg:"#ede9fe",c:"#5b21b6",v:1},{id:"mt",ic:"🧮",t:"मीटर",u:"meter.html",bg:"#fef3c7",c:"#78350f",v:1},{id:"wt",ic:"💧",t:"पानी",u:"water.html",bg:"#e0f2fe",c:"#075985",v:1},{id:"tk",ic:"🚰",t:"टंकी",u:"water.html#tank",bg:"#cffafe",c:"#155e75",v:1},{id:"sc",ic:"🛡️",t:"सुरक्षा",u:"security.html",bg:"#e2e8f0",c:"#1e293b",v:1},{id:"wr",ic:"🌤️",t:"AQI",u:"weather.html",bg:"#e0f2fe",c:"#0369a1",v:1},{id:"hl",ic:"🛠️",t:"हेल्प",u:"help.html",bg:"#fce7f3",c:"#9d174d",v:1}];
+let S=JSON.parse(localStorage.getItem("dv27")||"{}");
+function normS(){
+  if(!Array.isArray(S.fl)||S.fl.length<1)S.fl=N.map((n,k)=>({id:`F-${k<9?0:''}${k+1}`,n,ph:k?"":"9891357562",a:0,jm:0,p:0,mp:0,qp:0,y:0,lr:0,lgM:0,lgD:"",ptNote:"",d:"साझा व रेटिंग"}));
+  S.nv=(Array.isArray(S.nv)?S.nv:[]).filter(x=>!["lg","py","so","ac"].includes(x.id));DN.forEach(d=>{if(!S.nv.some(x=>x.id==d.id))S.nv.push({...d});});
+  let t3=JSON.parse(localStorage.getItem("dvTop3")||"null");S.p=S.p?.length==3?S.p:(t3?.length==3?t3:[...DP]);S.m=S.m||"दिसंबर 2026";S.qm=S.qm||1;S.rl=S.rl||[];S.ml=S.ml||[];S.hist=S.hist||[];S.ex=S.ex||[];
+  S.fl.forEach((f,k)=>{f.n=f.n&&f.n!="undefined"?f.n:(N[k]||`सदस्य ${k+1}`);f.id=f.id||`F-${k<9?0:''}${k+1}`;f.a=+f.a||0;f.jm=+f.jm||0;});
+}
+normS();
+const FC=()=>Math.max(1,S.fl.length);
+const dtTm=()=>new Date().toLocaleString('hi-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),gE=()=>{let lx=JSON.parse(localStorage.getItem("dvKharch")||"[]");if(Array.isArray(S.ex)&&S.ex.length){return S.ex.filter(x=>x.sh!==0);}return lx.filter(x=>x.sh);};
+setInterval(()=>{let n=new Date();ck.textContent=n.toLocaleTimeString('hi-IN');dT.textContent="🪔 "+n.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});},1000);
+
+let lastSave=0;
+function syncFromServer(){
+  if(Date.now()-lastSave<15000)return;
+  sy.textContent="● Sync...";
+  fetch(`${API}?action=get&_=${Date.now()}`).then(r=>r.json()).then(d=>{
+    if(d&&typeof d==="object"&&Array.isArray(d.fl)&&d.fl.length>=1){
+      S=d;normS();
+      localStorage.setItem("dv27",JSON.stringify(S));
+      if(Array.isArray(S.ex)&&S.ex.length){localStorage.setItem("dvKharch",JSON.stringify(S.ex));}
+      if(Array.isArray(S.p)&&S.p.length==3){localStorage.setItem("dvTop3",JSON.stringify(S.p));}
+      sy.textContent="● Synced";
+      rn();
+    }else{sy.textContent="● Local";}
+  }).catch(()=>{sy.textContent="● Local";});
+}
+
+function sv(){
+  lastSave=Date.now();
+  localStorage.setItem("dv27",JSON.stringify(S));
+  localStorage.setItem("dvTop3",JSON.stringify(S.p));
+  sy.textContent="● Saving...";
+  fetch(API,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain"},
+    body:JSON.stringify(S)
+  }).then(()=>{sy.textContent="● Saved";}).catch(()=>{sy.textContent="● Local";});
+  rn();
+}
+
+function sP(){if(ad){S.p=[i1.value.trim(),i2.value.trim(),i3.value.trim()];sv();alert("✅ सेव!");}}
+function addFl(){if(!ad)return;let n=prompt("नए सदस्य का नाम लिखें:");if(!n||!n.trim())return;let ph=(prompt("मोबाइल नंबर (वैकल्पिक):")||"").replace(/\D/g,'');let num=S.fl.length+1,id=`F-${num<10?0:''}${num}`;S.fl.push({id,n:n.trim(),ph,a:0,jm:0,p:0,mp:0,qp:0,y:0,lr:0,lgM:0,lgD:"",ptNote:"",d:"साझा व रेटिंग"});sv();alert(`✅ ${id} • ${n.trim()} जुड़ गए! (कुल ${S.fl.length} सदस्य)`);}
+function delFl(i){if(!ad||S.fl.length<=1)return;let f=S.fl[i];if(!confirm(`क्या ${f.id} • ${f.n} को हटाना चाहते हैं?`))return;S.fl.splice(i,1);sv();}
+fetch("https://api.open-meteo.com/v1/forecast?latitude=28.5624&longitude=77.3755&current=temperature_2m&timezone=Asia/Kolkata").then(r=>r.json()).then(w=>tm.textContent=w.current.temperature_2m+"°C").catch(()=>{});
+fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=28.5624&longitude=77.3755&current=us_aqi").then(r=>r.json()).then(a=>aq.textContent=a.current.us_aqi).catch(()=>{});
+(()=>{if(!U||!S.fl[U.idx])return;let f=S.fl[U.idx],td=new Date().toISOString().slice(0,10);if(f.lgD!=td&&(f.lgM||0)<20&&(f.mp||0)<250&&(f.qp||0)<750){f.lgD=td;f.lgM=(f.lgM||0)+1;f.mp=(f.mp||0)+1;f.qp=(f.qp||0)+1;f.y=(f.y||0)+1;let t=dtTm();f.ptNote=(f.ptNote?f.ptNote+", ":"")+`लॉगिन+1⭐(${t})`;S.rl.unshift({t:`${f.id}(+1⭐): लॉगिन [${t}]`,i:U.idx,ok:1});sv();}})();
+function mvB(i,d){if(!ad)return;let v=S.nv.map((x,k)=>x.v?k:-1).filter(k=>k>=0),p=v.indexOf(i),n=p+d;if(n>=0&&n<v.length){[S.nv[v[p]],S.nv[v[n]]]=[S.nv[v[n]],S.nv[v[p]]];sv();}}
+function edB(i){if(!ad)return;let t=prompt("नाम:",S.nv[i].t);if(t)S.nv[i].t=t.trim();let u=prompt("URL:",S.nv[i].u);if(u)S.nv[i].u=u.trim();sv();}
+function tgB(i){if(ad){S.nv[i].v^=1;sv();}}
+function gtF(f,i){let cnt=FC(),sh=gE().reduce((s,x)=>s+Math.ceil((+x.a||0)/cnt),0),elec=Math.max(0,+f.a||0),gross=elec+sh,rtRs=Math.round(Math.max(-750,Math.min(750,f.qp||0))/10),uP=(S.utr||[]).filter(u=>u.ok&&u.idx==i&&u.tp!="Project").reduce((s,u)=>s+(+u.a||0),0),paid=Math.max(0,(+f.jm||0)+uP),net=Math.max(0,gross-rtRs-paid);return{sh,elec,gross,rtRs,paid,net,short:paid>0&&net>0?net:0};}
+const shBox=(m,shE,shT,cnt)=>`<div style="background:#fffbeb;border:1px solid #fcd34d;padding:4px;margin:4px 0;font-size:10px"><b>1️⃣ साझा खर्च (${m}):</b><br>${shE.map(x=>`• ${x.t}: ₹${x.a}`).join("<br>")||"कोई नहीं"}<br><b>कुल: ₹${shT} ÷ ${cnt} = ₹${Math.ceil(shT/cnt)}/फ्लैट</b></div>`;
+function oP(i){let cnt=FC(),shE=gE(),shT=shE.reduce((s,x)=>s+(+x.a||0),0),shB=shBox(S.m,shE,shT,cnt),ft=`<div style="font-size:10px;margin-top:4px;background:#fef3c7;padding:4px">UPI: <b>${UPI}</b></div>`;
+ if(i>=0){let f=S.fl[i],g=gtF(f,i),ml=(S.ml||[]).filter(m=>m.i==i||m.i==-1).map(m=>`• ${m.dt}: ${m.txt}`).join("<br>")||(g.elec?`• पिछला/अन्य: ₹${g.elec}`:"कोई अलग बिजली बिल नहीं"),why=(S.rl||[]).filter(r=>r.i==i).map(r=>r.t.replace(/^F-\d+\([^)]+\):\s*/,'')).join(" | ")||f.ptNote||"-";
+  pS.innerHTML=`<div style="border:2px solid #b45309;padding:6px"><b>🛕 देवा अपार्टमेंट • बिल (${S.m})</b><br><b>${f.id} • ${f.n}</b> (${dtTm()})${shB}<table style="width:100%;border-collapse:collapse;font-size:10.5px"><tr><td ${TD}><b>2️⃣ बिजली/मीटर</b><br><small>R:${f.mr||0}</small></td><td ${TD}>${ml}<br><b>कुल: ₹${g.elec}</b></td></tr><tr><td ${TD}><b>3️⃣ कुल देय</b></td><td ${TD}>साझा ₹${g.sh} + बिजली ₹${g.elec} = <b>₹${g.gross}</b></td></tr><tr><td ${TD}><b>4️⃣ रेटिंग (${f.qp||0}⭐)</b></td><td ${TD}>${why}<br><b>${g.rtRs>=0?`-₹${g.rtRs}`:`+₹${-g.rtRs}`}</b></td></tr>${g.paid?`<tr><td ${TD}><b>5️⃣ जमा</b></td><td ${TD}>₹${g.paid}${g.short?` • <b style="color:#dc2626">कम: ₹${g.short}</b>`:''}</td></tr>`:''}<tr style="background:#fef3c7"><td ${TD}><b>शुद्ध देय</b></td><td ${TD}><b style="font-size:13px;color:${f.p||!g.net?'#059669':'#dc2626'}">₹${g.net} (${f.p||!g.net?'✅ जमा':'⏳ बाकी'})</b></td></tr></table>${ft}</div>`;
+ }else{pS.innerHTML=`<div style="border:2px solid #b45309;padding:6px"><b>📊 मासिक चार्ट (${S.m})</b>${shB}<table style="width:100%;border-collapse:collapse;font-size:9.5px"><tr style="background:#fde68a"><th ${TD}>फ्लैट</th><th ${TD}>साझा+बिजली</th><th ${TD}>रेटिंग</th><th ${TD}>जमा</th><th ${TD}>शेष</th></tr>${S.fl.map((f,k)=>{let g=gtF(f,k);return`<tr><td ${TD}><b>${f.id}</b> ${f.n.split(" ")[0]}</td><td ${TD}><b>₹${g.gross}</b><br><small>₹${g.sh}+₹${g.elec}</small></td><td ${TD}>${f.qp||0}⭐(${g.rtRs>=0?`-₹${g.rtRs}`:`+₹${-g.rtRs}`})</td><td ${TD}>${g.paid?`₹${g.paid}`:(f.p?'पूरा':'-')}</td><td ${TD}><b>₹${g.net}</b>${f.p||!g.net?'✅':'⏳'}</td></tr>`;}).join("")}</table>${ft}</div>`;}pM.classList.remove("h");}
+function oH(){let h=S.hist||[];pS.innerHTML=`<div style="border:2px solid #b45309;padding:6px"><b>📜 पिछले महीनों का हिसाब</b>${h.length?h.map((x,i)=>{let cnt=Math.max(1,(x.fl||[]).length||FC());return`<div class="rw" style="background:#fffbeb;border:1px solid #fcd34d;padding:5px;border-radius:6px;margin-top:4px"><div><b>${x.m}</b><div style="font-size:10px">साझा: ₹${x.shT} (₹${Math.ceil((x.shT||0)/cnt)}/फ्लैट) • कुल: ₹${x.tot}</div></div><button onclick="vH(${i})" class="p bo">देखें</button></div>`;}).join(""):'<p style="margin-top:6px;color:#78350f">अभी कोई पुराना महीना सेव नहीं है। 🔄 से नया महीना शुरू करने पर यहाँ सेव होगा।</p>'}</div>`;pM.classList.remove("h");}
+function vH(i){let h=S.hist[i],cnt=Math.max(1,(h.fl||[]).length||FC());pS.innerHTML=`<div style="border:2px solid #b45309;padding:6px"><div class="rw np"><button onclick="oH()" class="p by">⬅️ सभी</button><small>${h.dt||""}</small></div><b>📜 ${h.m}</b>${shBox(h.m,h.shE||[],h.shT||0,cnt)}<table style="width:100%;border-collapse:collapse;font-size:9.5px"><tr style="background:#fde68a"><th ${TD}>फ्लैट</th><th ${TD}>साझा+बिजली</th><th ${TD}>⭐</th><th ${TD}>जमा</th><th ${TD}>शेष</th></tr>${(h.fl||[]).map(f=>`<tr><td ${TD}><b>${f.id}</b> ${f.n.split(" ")[0]}</td><td ${TD}><b>₹${f.gross}</b><br><small>₹${f.sh}+₹${f.elec}</small></td><td ${TD}>${f.qp||0}⭐</td><td ${TD}>₹${f.paid||0}</td><td ${TD}><b>₹${f.net}</b>${f.p||!f.net?'✅':'⏳'}</td></tr>`).join("")}</table><div style="margin-top:4px;background:#fef3c7;padding:4px"><b>कुल: ₹${h.tot} • जमा: ₹${h.pd}</b></div></div>`;}
+function tA(){if(!ad&&prompt("PIN:")!="4427")return 0;ad^=1;localStorage.setItem("dvAd",ad);rn();return ad;}
+function ed(i,t){if(!ad)return;let v=prompt(t?"नंबर:":"नाम:",t?S.fl[i].ph:S.fl[i].n);if(v!=null){t?S.fl[i].ph=v.replace(/\D/g,''):S.fl[i].n=v.trim()||S.fl[i].n;sv();}}
+function admSt(i){if(!ad)return;let f=S.fl[i],pt=+prompt(`⭐ ${f.id} (+ या -):`,"20");if(!pt||isNaN(pt))return;let rs=prompt(`कारण (ज़रूरी):`);if(!rs||rs.trim().length<3)return alert("⚠️ कारण लिखें!");let t=dtTm();f.mp=Math.max(-250,Math.min(250,(f.mp||0)+pt));f.qp=Math.max(-750,Math.min(750,(f.qp||0)+pt));f.y=Math.max(-3000,Math.min(3000,(f.y||0)+pt));f.ptNote=(f.ptNote?f.ptNote+", ":"")+`${rs.trim()}${pt>0?'+':''}${pt}⭐`;S.rl.unshift({t:`${f.id}(${pt>0?'+':''}${pt}⭐): ${rs.trim()} [${t}]`,i,ok:1});sv();}
+function edJm(i){if(!ad)return;let f=S.fl[i],v=+prompt(`💰 ${f.id} जमा (+ या -):`,0);if(!v||isNaN(v))return;f.jm=Math.max(0,(+f.jm||0)+v);f.p=gtF(f,i).net==0?1:0;sv();}
+function vR(x,o){let r=S.rl[x];if(o)r.ok=1;else if(ad&&confirm("हटाएँ?")){let f=S.fl[r.i];if(f){f.mp=Math.max(0,(f.mp||0)-10);f.qp=Math.max(0,(f.qp||0)-10);}S.rl.splice(x,1);}sv();}
+function qSt(){if(ad&&confirm("तिमाही ⭐ बिल में जोड़ें?")){S.fl.forEach(f=>{let j=Math.round(Math.max(-750,Math.min(750,f.qp||0))/10);f.a=Math.max(0,+f.a-j);f.qp=f.mp=f.lgM=0;f.ptNote="";});S.qm=1;sv();}}
+function nM(){if(!ad)return;let m=prompt("नया महीना (पुराना History में सेव होगा):",S.m);if(!m)return;let shE=gE(),shT=shE.reduce((s,x)=>s+(+x.a||0),0),tot=0,pd=0,snapFl=S.fl.map((f,k)=>{let g=gtF(f,k);tot+=g.gross;pd+=f.p||!g.net?g.gross:g.paid;return{id:f.id,n:f.n,sh:g.sh,elec:g.elec,gross:g.gross,qp:f.qp||0,rtRs:g.rtRs,paid:g.paid,net:g.net,p:f.p};});S.hist.unshift({m:S.m,dt:dtTm(),shE,shT,tot,pd,fl:snapFl});let q=S.qm>=3;S.m=m;S.fl.forEach(f=>{f.a=q?Math.max(0,-Math.round((f.qp||0)/10)):0;f.jm=f.p=f.mp=f.lgM=0;if(q)f.qp=0;f.d="साझा व रेटिंग";});S.ml=[];S.ex=[];S.qm=q?1:S.qm+1;localStorage.removeItem("dvKharch");sv();alert("✅ History (📜) में सेव!");}
+function wa(i){let f=S.fl[i],g=gtF(f,i);window.open(`https://wa.me/${f.ph?'91'+f.ph:''}?text=${encodeURIComponent(`🕉️ देवा अपार्टमेंट (${S.m})\n${f.id} ${f.n}\nसाझा: ₹${g.sh} | बिजली: ₹${g.elec}\nकुल: ₹${g.gross} | छूट: ₹${g.rtRs}${g.paid?` | जमा: ₹${g.paid}`:''}\nशेष: ₹${g.net}\nUPI: ${UPI}`)}`);}
+function tPy(i){if(!ad&&!tA())return;let f=S.fl[i],d=new Date().getDate(),r=d<=10?(11-d)*10:-Math.min(750,10*Math.pow(2,d-11));f.p^=1;if(f.p){let a=r>0?Math.min(250-(f.mp||0),750-(f.qp||0),r):r;f.lr=a;f.mp=(f.mp||0)+a;f.qp=(f.qp||0)+a;}else{f.mp=(f.mp||0)-(f.lr||0);f.qp=(f.qp||0)-(f.lr||0);f.lr=0;}sv();}
+function rn(){
+ if(U&&S.fl[U.idx])uBar.textContent=`👤 ${S.fl[U.idx].id} • ${S.fl[U.idx].n} (${S.fl[U.idx].lgM||0}/20⭐)`;
+ document.querySelectorAll(".ad").forEach(e=>e.classList.toggle("h",!ad));aB.textContent=ad?"🔓":"🔒";qB.textContent=`🗓️ ${S.qm}/3`;mN.textContent="🛕 "+S.m+` (${S.fl.length})`;
+ [p1,p2,p3].forEach((e,k)=>{let t=S.p[k]||"";e.textContent=t;e.classList.toggle("h",!t);let inp=G("i"+(k+1));if(inp&&document.activeElement!=inp)inp.value=t;});
+ navBox.innerHTML=S.nv.map((b,i)=>b.v?`<div class="navB" style="background:${b.bg};color:${b.c}" onclick="${ad?'':`location.href='${b.u}'`}"><span>${b.ic}</span><b>${b.t}</b>${ad?`<div style="display:flex;gap:2px"><button onclick="mvB(${i},-1)" class="p by" style="padding:1px 3px;font-size:9px">◀</button><button onclick="edB(${i})" class="p by" style="padding:1px 3px;font-size:9px">✏️</button><button onclick="tgB(${i})" class="p br" style="padding:1px 3px;font-size:9px">👁️</button><button onclick="mvB(${i},1)" class="p by" style="padding:1px 3px;font-size:9px">▶</button></div>`:''}</div>`:'').join("");
+ let hid=S.nv.map((b,i)=>!b.v?`<button onclick="tgB(${i})" class="p by">+${b.ic}${b.t}</button>`:'').join("");hidBox.innerHTML=hid||"◀▶ क्रम • ✏️ नाम/URL • 👁️ छिपाएँ";
+ let tot=0,pd=0;fL.innerHTML=S.fl.map((f,i)=>{let g=gtF(f,i);tot+=g.gross;pd+=f.p||!g.net?g.gross:g.paid;return`<div class="c" style="border-left:4px solid ${f.p||!g.net?'#059669':'#dc2626'}"><div class="rw" style="margin-bottom:3px"><div><b>${f.id} • ${f.n}</b>${ad?` <span onclick="ed(${i},0)">✏️</span><span onclick="ed(${i},1)">📱</span><span onclick="delFl(${i})">🗑️</span>`:''}<div style="font-size:10px;color:#78350f">साझा ₹${g.sh} + बिजली ₹${g.elec}${g.rtRs?` -⭐₹${g.rtRs}`:''}${g.paid?` -जमा ₹${g.paid}`:''}</div></div><div style="text-align:right"><span class="p by">${f.qp||0}/750⭐</span><div style="font-weight:800;color:${f.p||!g.net?'#059669':'#dc2626'}">₹${g.net}</div></div></div><div class="rw" style="border-top:1px dashed #f3e8d8;padding-top:3px">${ad?`<button onclick="admSt(${i})" class="p bo">⭐±</button><button onclick="edJm(${i})" class="p by">💰</button>`:''}<button onclick="wa(${i})" class="p bg">📲</button><a href="${f.ph?'tel:'+f.ph:`javascript:alert('नंबर जोड़ें')`}" class="p bo">📞</a><button onclick="oP(${i})" class="p by">📄</button>${!f.p&&g.net>0&&!ad?`<button onclick="location.href='upi://pay?pa=${UPI}&pn=Deva&am=${g.net}'" class="p br">Pay</button>`:''}<button onclick="tPy(${i})" class="p ${f.p||!g.net?'bg':'br'}">${f.p||!g.net?'✅':'⏳'}</button></div></div>`;}).join("");
+ rL.innerHTML=S.rl.slice(0,10).map((x,i)=>`<div class="rw" style="padding:2px 0;border-bottom:1px solid #faf6f0"><span>• ${x.t}</span><span>${!x.ok?`<button onclick="vR(${i},1)" class="p bg">✅</button>`:'✅'}${ad?`<button onclick="vR(${i},0)" class="p br">❌</button>`:''}</span></div>`).join("")||"कोई नहीं";
+ sm.textContent=`कुल: ₹${tot} • जमा: ₹${pd}`;
+}
+rn();
+syncFromServer();
+setInterval(syncFromServer,60000);
+</script></body></html>
